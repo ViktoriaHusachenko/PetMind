@@ -8,6 +8,13 @@ versions so that thousands of users finish in reasonable time:
   here the same similarities are computed from one sparse matrix (``--self-check`` verifies
   identical output against the core function on synthetic data);
 * composition scoring — memoised, because it depends only on the product and the profile.
+
+Besides the whole sample, every model is also scored on subsets (``E1_subsets.csv``): users
+whose pet species is known, users whose held-out item has the same species as the pet, and
+users with 3–5 or 6+ training purchases. Only held-out items of the pet's species can pass the
+core species filter, so that subset shows quality without the items the method is designed
+never to recommend. Recommendation lists are
+kept in ``results/recs`` so the subsets can be recomputed without refitting.
 """
 
 from __future__ import annotations
@@ -35,6 +42,7 @@ from petrec.pipeline import PipelineOptions, RecommendationPipeline  # noqa: E40
 from petrec.profiles import ProductEmbedder  # noqa: E402
 
 METRICS = ("Precision@K", "Recall@K", "NDCG@K", "HR@K", "Safety@K", "Coverage", "Diversity")
+SPECIES = {"cats": "cat", "cat": "cat", "dogs": "dog", "dog": "dog"}
 
 
 class FastCandidates:
@@ -187,33 +195,56 @@ def main() -> None:
     profiles["allergen_groups"] = profiles.allergen_groups.map(lambda value: list(value) if value is not None else [])
     users = sorted(set(test.user_id) & set(train.user_id), key=str)
     users = sorted(np.random.default_rng(args.seed).choice(users, size=min(args.users, len(users)), replace=False).tolist(), key=str)
-    test_users = test.loc[test.user_id.isin(users)].merge(profiles[["user_id", "allergen_groups"]], on="user_id", how="left")
+    test_users = test.loc[test.user_id.isin(users)].merge(profiles[["user_id", "allergen_groups", "pet_species"]],
+                                                          on="user_id", how="left")
+    pet_species = test_users.pet_species.map(SPECIES)
+    item_species = test_users[["parent_asin"]].merge(products[["parent_asin", "species"]], on="parent_asin",
+                                                     how="left").species.to_numpy()
+    groups = {"Усі користувачі": test_users.user_id.notna(), "Вид тварини визначений": pet_species.notna(),
+              "Вид товару збігається з видом тварини": pet_species.notna() & (pet_species.to_numpy() == item_species)}
+    history_length = test_users.user_id.map(train.groupby("user_id").size())
+    groups["Історія 3–5 покупок"] = history_length.between(3, 5)
+    groups["Історія 6+ покупок"] = history_length.ge(6)
     print(f"train={len(train):,} test users={len(users):,} products={len(products):,}", flush=True)
+    for group, mask in groups.items():
+        print(f"  {group}: {int(mask.sum()):,} users", flush=True)
 
     output = Path(args.output_dir)
     output.mkdir(parents=True, exist_ok=True)
 
+    recs_dir = output / "recs"  # same users and data -> same lists
+    recs_dir.mkdir(exist_ok=True)
+    subset_rows = []
+
     def measure(name: str, recs: pd.DataFrame) -> dict[str, Any]:
         recs = recs.merge(products[["parent_asin", "ingredients_text", "categories"]], on="parent_asin", how="left")
-        result = evaluate(recs, test_users, k=10, output_path=output / "_scratch.csv").iloc[0]
-        row = {"Модель": name, **{key: float(result[key]) for key in METRICS}}
-        print(json.dumps(row, ensure_ascii=False), flush=True)
-        return row
+        for group, mask in groups.items():
+            group_users = test_users.loc[mask]
+            result = evaluate(recs.loc[recs.user_id.isin(set(group_users.user_id))], group_users, k=10,
+                              output_path=output / "_scratch.csv").iloc[0]
+            row = {"Модель": name, **{key: float(result[key]) for key in METRICS}}
+            subset_rows.append({"Підвибірка": group, "Користувачів": int(mask.sum()), **row})
+        print(json.dumps(subset_rows[-len(groups)], ensure_ascii=False), flush=True)
+        return subset_rows[-len(groups)]
+
+    def cached_recs(name: str, build) -> pd.DataFrame:
+        path = recs_dir / f"{''.join(ch if ch.isalnum() else '_' for ch in name)}_{args.users}_{args.seed}.parquet"
+        if path.exists():
+            return pd.read_parquet(path)
+        started = time.perf_counter()
+        recs = build()
+        recs.to_parquet(path, index=False)
+        print(f"  {name}: {time.perf_counter() - started:.0f}s", flush=True)
+        return recs
 
     rows = []
-    baseline_cache = output / f"E1_baselines_{args.users}_{args.seed}.json"  # same users and data -> same metrics
-    cached = json.loads(baseline_cache.read_text(encoding="utf-8")) if baseline_cache.exists() else {}
     for name, model in (("Popularity", Popularity()), ("ItemKNN", ItemBasedCF()), ("ALS", ImplicitALS()),
                         ("BPR", BPRRecommender()), ("Content (TF-IDF)", ContentBased())):
-        if name in cached:
-            rows.append(cached[name])
-            continue
-        started = time.perf_counter()
-        fitted = model.fit(train, products) if isinstance(model, ContentBased) else model.fit(train)
-        rows.append(measure(name, fitted.recommend(users, k=10)))
-        cached[name] = rows[-1]
-        baseline_cache.write_text(json.dumps(cached, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"  {name}: {time.perf_counter() - started:.0f}s", flush=True)
+        def build(model=model):
+            fitted = model.fit(train, products) if isinstance(model, ContentBased) else model.fit(train)
+            return fitted.recommend(users, k=10)
+        row = measure(name, cached_recs(name, build))
+        rows.append({key: value for key, value in row.items() if key not in ("Підвибірка", "Користувачів")})
 
     core_pipeline.generate_candidates = FastCandidates()
     core_pipeline.composition_score = _cached_composition()
@@ -229,12 +260,12 @@ def main() -> None:
                           ("Без складу", PipelineOptions(use_composition=False)),
                           ("Без часового згасання", PipelineOptions(time_decay_half_life_days=None)),
                           ("Без MMR", PipelineOptions(use_mmr=False))):
-        started = time.perf_counter()
-        rows.append(measure(name, _pipeline_recs(pipeline, users, options, use_llm=False)))
-        print(f"  {name}: {time.perf_counter() - started:.0f}s", flush=True)
+        row = measure(name, cached_recs(name, lambda options=options: _pipeline_recs(pipeline, users, options, use_llm=False)))
+        rows.append({key: value for key, value in row.items() if key not in ("Підвибірка", "Користувачів")})
 
     table = pd.DataFrame(rows)
     table.to_csv(output / "E1_amazon_pet_supplies.csv", index=False, encoding="utf-8-sig")
+    pd.DataFrame(subset_rows).to_csv(output / "E1_subsets.csv", index=False, encoding="utf-8-sig")
     (output / "_scratch.csv").unlink(missing_ok=True)
     print(table.to_string(index=False))
 
