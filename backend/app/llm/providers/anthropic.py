@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from petrec.llm import AnthropicClient, LLMClient
+from petmind.llm import AnthropicClient, LLMClient
 
 from ...config import LLMSettings
 from ..errors import LLMConfigurationError

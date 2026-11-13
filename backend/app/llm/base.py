@@ -1,6 +1,6 @@
 """Response types and small protocols shared by all PetMind LLM providers.
 
-Every provider is a `petrec.llm.LLMClient` subclass, so it can replace any other client in the
+Every provider is a `petmind.llm.LLMClient` subclass, so it can replace any other client in the
 core pipeline and the agent (Liskov substitution). Extra capabilities are opt-in protocols.
 """
 
@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Any, Protocol, runtime_checkable
 
-from petrec.llm import LLMResponse, ToolCall
+from petmind.llm import LLMResponse, ToolCall
 
 
 @dataclass(frozen=True)

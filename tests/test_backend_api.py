@@ -13,8 +13,8 @@ sys.path.insert(0, str(ROOT / "backend"))
 sys.path.insert(0, str(ROOT / "src"))
 
 from fastapi.testclient import TestClient
-from petrec.llm import MockLLM
-from petrec.rerank import RecommendationItem
+from petmind.llm import MockLLM
+from petmind.rerank import RecommendationItem
 from app.auth import TokenAuthMixin
 from app.main import create_app
 

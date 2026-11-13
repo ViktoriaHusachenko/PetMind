@@ -1,6 +1,6 @@
 import pandas as pd
 
-from petrec.candidates import generate_candidates, item_cosine
+from petmind.candidates import generate_candidates, item_cosine
 
 
 def test_binary_item_cosine_and_safe_recent_purchase_filters():

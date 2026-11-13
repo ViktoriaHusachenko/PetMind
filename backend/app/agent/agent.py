@@ -7,7 +7,7 @@ import logging
 import time
 from typing import Any, Callable
 
-from petrec.llm import LLMClient, LLMResponse
+from petmind.llm import LLMClient, LLMResponse
 
 from ..llm import LLMQuotaExceeded, tool_calls_of
 from ..llm.base import assistant_tool_message
@@ -21,7 +21,7 @@ from .tools import ToolArgumentError, ToolRegistry, default_tools
 logger = logging.getLogger("petmind.agent")
 
 REFUSAL = "Не можу рекомендувати цей товар для вашої тварини. Можу підібрати інші варіанти, перевірені за її профілем."
-STEP_LIMIT = "Перевищено ліміт кроків. Можу допомогти пошуком перевірених товарів або нагадувань."
+STEP_LIMIT_WITH_CARDS = "Ось товари, перевірені за профілем вашої тварини."
 MAX_CALLS_PER_STEP = 6
 
 
@@ -66,7 +66,8 @@ class PetMindAgent:
                 trace.append({"step": step, "tool": "llm", "ok": False, "error": type(exc).__name__})
                 if not isinstance(exc, LLMQuotaExceeded):
                     logger.warning("chat LLM call failed: %s", type(exc).__name__)
-                if step == 1:
+                if not ctx.approved:
+                    # Nothing verified yet (e.g. reminders were read): answer the request deterministically.
                     return self._fallback(last_user, ctx, trace)
                 break
             logger.info("step=agent_llm latency_ms=%.1f", (time.perf_counter() - started) * 1000)
@@ -82,7 +83,10 @@ class PetMindAgent:
                 encoded = self._run_tool(step, call.name, call.arguments, ctx, trace)
                 conversation.append({"role": "tool", "tool_call_id": call_id, "content": encoded})
         else:
-            reply = STEP_LIMIT
+            if not ctx.approved:
+                logger.info("agent step limit reached without verified products; deterministic answer")
+                return self._fallback(last_user, ctx, trace)
+            reply = STEP_LIMIT_WITH_CARDS
 
         if reply is None:
             reply = "Зараз не знайшов перевірених рекомендацій." if not ctx.approved else \

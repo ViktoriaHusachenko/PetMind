@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable
 
-from petrec.llm import LLMClient
+from petmind.llm import LLMClient
 
 from ..config import LLMSettings
 from .base import Purpose

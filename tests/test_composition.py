@@ -1,4 +1,4 @@
-from petrec.composition import composition_score, ingredient_list, load_dictionary, tokenize
+from petmind.composition import composition_score, ingredient_list, load_dictionary, tokenize
 
 
 def test_tokenize_removes_percentages_and_numeric_parentheses():

@@ -2,7 +2,7 @@ from datetime import date, timedelta
 
 import pytest
 
-from petrec.reminders import (
+from petmind.reminders import (
     estimate_food_stock_days,
     predict_purchase_date,
     reminder_priority,

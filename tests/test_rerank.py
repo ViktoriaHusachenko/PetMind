@@ -1,7 +1,7 @@
 import pandas as pd
 
-from petrec.llm import MockLLM
-from petrec.rerank import rerank_candidates, rerank_recommendations
+from petmind.llm import MockLLM
+from petmind.rerank import rerank_candidates, rerank_recommendations
 
 
 def _candidates():

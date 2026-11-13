@@ -106,7 +106,7 @@ class NumpyVectorStore(VectorStore):
 class PgVectorStore(VectorStore):
     """PostgreSQL pgvector implementation; takes a psycopg-compatible connection."""
 
-    def __init__(self, connection: Any, table: str = "petrec_chunks") -> None:
+    def __init__(self, connection: Any, table: str = "petmind_chunks") -> None:
         if not table.replace("_", "").isalnum():
             raise ValueError("table must be a valid identifier")
         self.connection, self.table = connection, table

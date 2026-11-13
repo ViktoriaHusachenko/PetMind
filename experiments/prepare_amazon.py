@@ -6,7 +6,7 @@ Inputs (data/raw/):
   opff.csv.gz                 Open Pet Food Facts export (tab-separated)
 
 Writes data/processed/{reviews,products,profiles,train,val,test}.parquet using the thesis
-data-preparation functions from petrec.data_prep (user sampling, OPFF matching, profiles,
+data-preparation functions from petmind.data_prep (user sampling, OPFF matching, profiles,
 leave-last-out temporal split). The metadata file is streamed so only sampled items are kept.
 """
 
@@ -23,7 +23,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from petrec.data_prep import (  # noqa: E402
+from petmind.data_prep import (  # noqa: E402
     OPFF_COLUMNS, PRODUCT_COLUMNS, build_pet_profiles, clean_reviews, match_open_pet_food_facts,
     print_statistics, sample_users, save_processed_data, temporal_split,
 )

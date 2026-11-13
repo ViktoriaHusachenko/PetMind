@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 sys.path.insert(0, str(ROOT / "src"))
 
-from petrec.llm import LLMClient, MockLLM
+from petmind.llm import LLMClient, MockLLM
 
 from app.config import LLMSettings, RateLimitSettings
 from app.llm import (
@@ -130,6 +130,17 @@ def test_gemini_text_completion_is_deterministic_and_cached(tmp_path):
     assert client.complete("sys", "user") == '{"items": []}'
     assert client.complete("sys", "user") == '{"items": []}'
     assert len(sdk.requests) == 1 and sdk.requests[0]["temperature"] == 0
+
+
+def test_gemini_fenced_json_reaches_core_rerank_as_bare_json():
+    import pandas as pd
+    from petmind.rerank import rerank_candidates
+
+    fenced = '```json\n{"items": [{"id": "a", "score": 5, "reason": "ok"}]}\n```'
+    client, _ = gemini(text_reply(fenced))
+    candidates = pd.DataFrame({"item_id": ["a"], "s_cand": [0.5], "safe": [True]})
+    ranked = rerank_candidates(candidates, client, k=1)
+    assert ranked.reason.tolist() == ["ok"]  # accepted, not the deterministic fallback
 
 
 def test_gemini_returns_every_tool_call_and_keeps_thought_signature():

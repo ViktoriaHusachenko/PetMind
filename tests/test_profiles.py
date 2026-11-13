@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from petrec.profiles import (
+from petmind.profiles import (
     AnimalProfile,
     ProductEmbedder,
     build_user_preference_vector,

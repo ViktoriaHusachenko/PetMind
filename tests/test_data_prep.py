@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from petrec.data_prep import (
+from petmind.data_prep import (
     build_pet_profiles,
     extract_ingredients,
     filter_5_core,

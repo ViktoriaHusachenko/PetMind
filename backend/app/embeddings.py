@@ -14,8 +14,8 @@ from typing import Any, Iterable
 import numpy as np
 import pandas as pd
 
-from petrec.profiles import ProductEmbedder
-from petrec.rag import Embedder
+from petmind.profiles import ProductEmbedder
+from petmind.rag import Embedder
 
 logger = logging.getLogger("petmind.embeddings")
 

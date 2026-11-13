@@ -34,6 +34,12 @@ _RULES: tuple[tuple[Intent, re.Pattern[str]], ...] = (
 )
 
 
+# "Порадь ласощі" asks for a kind of product, so it is searched before generic recommendations.
+_PRODUCT_KIND = re.compile(r"ласощ\w*|вологи\w*|консерв\w*|пауч\w*|сух\w+\s+корм\w*|лікувальн\w*|догляд\w*|"
+                           r"шерст\w*|гігієн\w*|вітамін\w*|добавк\w*|бліх\w*|кліщ\w*|гельмінт\w*|глист\w*|"
+                           r"наповнювач\w*|кошен\w*|цуцен\w*|стерилізован\w*", re.I)
+
+
 def _bullets(titles: list[str]) -> str:
     return "\n".join(f"• «{title}»" for title in titles)
 
@@ -62,6 +68,8 @@ class DeterministicIntentRouter:
     def classify(self, text: str) -> Intent:
         for intent, pattern in _RULES:
             if pattern.search(text or ""):
+                if intent is Intent.RECOMMENDATIONS and _PRODUCT_KIND.search(text):
+                    return Intent.SEARCH
                 return intent
         return Intent.SEARCH if len((text or "").split()) >= 2 else Intent.RECOMMENDATIONS
 

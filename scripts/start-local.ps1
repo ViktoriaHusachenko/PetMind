@@ -50,7 +50,7 @@ $apiListening = Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort $apiPort
 if ($apiListening) {
     $owner = Get-Process -Id $apiListening.OwningProcess -ErrorAction SilentlyContinue
     $started = if ($owner) { $owner.StartTime } else { $null }
-    $latestChange = (Get-ChildItem (Join-Path $projectRoot "backend\app"), (Join-Path $projectRoot "src\petrec") -Recurse -Filter *.py | Measure-Object LastWriteTime -Maximum).Maximum
+    $latestChange = (Get-ChildItem (Join-Path $projectRoot "backend\app"), (Join-Path $projectRoot "src\petmind") -Recurse -Filter *.py | Measure-Object LastWriteTime -Maximum).Maximum
     if ($started -and $latestChange -gt $started) {
         Write-Warning "API на порту $apiPort (PID $($apiListening.OwningProcess)) запущено до останніх змін коду. Зупиніть його: Stop-Process -Id $($apiListening.OwningProcess), і запустіть скрипт знову."
     } else {

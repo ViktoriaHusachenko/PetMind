@@ -19,8 +19,8 @@ pattern,variant
 \bwheat\b,wheat
 \bпшени\w*,wheat
 \bпшенич\w*,wheat
-\bgluten\b,wheat gluten
-\bглютен\w*,wheat gluten
+(?<!corn )(?<!maize )\bgluten\b,wheat gluten
+(?<!кукурудзяний )(?<!кукурудзяного )\bглютен\w*,wheat gluten
 \bbarley\b,barley
 \bячм\w*,barley
 \bячмін\w*,barley
@@ -78,8 +78,8 @@ pattern,variant
 \bкукурудз\w*,corn
 \bliver\b,liver
 \bпечін\w*,liver
-\b(?:animal\s+)?derivatives?\b,animal derivatives
-\bпохідн\w*,animal derivatives
+(?<!vegetable )\b(?:animal\s+)?derivatives?\b(?!\s+of\s+vegetable),animal derivatives
+(?<!рослинні )\bпохідн\w*\b(?!\s+рослинн),animal derivatives
 \b(?:meat|by-?products?)\b,meat meal
 \bм'яс\w*,meat meal
 \banimal\s+fats?\b,animal fat

@@ -1,1 +1,1 @@
-"""Application services that orchestrate petrec and database operations."""
+"""Application services that orchestrate petmind and database operations."""

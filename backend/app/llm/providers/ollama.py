@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from petrec.llm import LLMClient, OllamaClient
+from petmind.llm import LLMClient, OllamaClient
 
 from ...config import LLMSettings
 from ..registry import ProviderSpec

@@ -9,8 +9,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-import petrec.pipeline as pipeline_module
-from petrec.pipeline import RecommendationPipeline
+import petmind.pipeline as pipeline_module
+from petmind.pipeline import RecommendationPipeline
 
 
 class FakeModel:
@@ -36,7 +36,7 @@ def test_preference_vector_ignores_other_users(monkeypatch):
     ])
     profile = pd.DataFrame([{"user_id": "me", "pet_species": "cat", "age_group": "adult", "allergen_groups": [],
                              "lifestyle": None, "diet_restrictions": [], "preference_state": {}}])
-    from petrec.profiles import ProductEmbedder
+    from petmind.profiles import ProductEmbedder
 
     vectors = {f"P{i}": np.eye(384, dtype=np.float32)[i] for i in range(3)}
     pipeline = RecommendationPipeline(interactions, products, profile, item_embeddings=vectors,

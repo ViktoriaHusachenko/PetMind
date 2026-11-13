@@ -12,7 +12,7 @@ import time
 from collections import deque
 from typing import Any, Callable
 
-from petrec.llm import LLMClient, LLMResponse
+from petmind.llm import LLMClient, LLMResponse
 
 from ..config import RateLimitSettings
 from .base import ProviderState

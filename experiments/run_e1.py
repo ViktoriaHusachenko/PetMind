@@ -1,7 +1,7 @@
 """Experiment E1: proposed method vs. baselines on Amazon Reviews 2023 Pet Supplies (NDCG@10 etc.).
 
 Uses data/processed/*.parquet from prepare_amazon.py. The recommendation pipeline is the
-unchanged petrec core; two pure functions are swapped for numerically identical fast
+unchanged petmind core; two pure functions are swapped for numerically identical fast
 versions so that thousands of users finish in reasonable time:
 
 * candidate generation — the core rebuilds a dense item×item cosine matrix for every user;
@@ -34,19 +34,19 @@ from scipy.sparse import csr_matrix
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-import petrec.pipeline as core_pipeline  # noqa: E402
-from petrec.baselines import BPRRecommender, ContentBased, ImplicitALS, ItemBasedCF, Popularity  # noqa: E402
-from petrec.candidates import generate_candidates as core_generate_candidates  # noqa: E402
-from petrec.evaluate import evaluate  # noqa: E402
-from petrec.pipeline import PipelineOptions, RecommendationPipeline  # noqa: E402
-from petrec.profiles import ProductEmbedder  # noqa: E402
+import petmind.pipeline as core_pipeline  # noqa: E402
+from petmind.baselines import BPRRecommender, ContentBased, ImplicitALS, ItemBasedCF, Popularity  # noqa: E402
+from petmind.candidates import generate_candidates as core_generate_candidates  # noqa: E402
+from petmind.evaluate import evaluate  # noqa: E402
+from petmind.pipeline import PipelineOptions, RecommendationPipeline  # noqa: E402
+from petmind.profiles import ProductEmbedder  # noqa: E402
 
 METRICS = ("Precision@K", "Recall@K", "NDCG@K", "HR@K", "Safety@K", "Coverage", "Diversity")
 SPECIES = {"cats": "cat", "cat": "cat", "dogs": "dog", "dog": "dog"}
 
 
 class FastCandidates:
-    """Same result as petrec.candidates.generate_candidates for a fixed interaction table."""
+    """Same result as petmind.candidates.generate_candidates for a fixed interaction table."""
 
     def __init__(self) -> None:
         self._key: int | None = None
@@ -125,7 +125,7 @@ class FastCandidates:
         return result.head(top_n).reset_index(drop=True)[["item_id", "s_cf", "s_content", "s_cand", "safe"]]
 
 
-from petrec.candidates import _minmax as core_pipeline_minmax  # noqa: E402
+from petmind.candidates import _minmax as core_pipeline_minmax  # noqa: E402
 
 
 def _cached_composition():
@@ -144,7 +144,7 @@ def _cached_composition():
 
 
 def self_check() -> None:
-    from petrec.data_prep import generate_synthetic_data
+    from petmind.data_prep import generate_synthetic_data
     reviews, _, _ = generate_synthetic_data(n_users=30, n_items=25, interactions_per_user=7)
     interactions = reviews.rename(columns={"parent_asin": "item_id"})
     rng = np.random.default_rng(0)
@@ -249,7 +249,7 @@ def main() -> None:
     core_pipeline.generate_candidates = FastCandidates()
     core_pipeline.composition_score = _cached_composition()
     started = time.perf_counter()
-    # RAG passages only enter the LLM prompt (petrec.rerank), so without the LLM the index does
+    # RAG passages only enter the LLM prompt (petmind.rerank), so without the LLM the index does
     # not change any score; skipping it saves hours of CPU encoding. Product vectors are cached.
     embedder = ProductEmbedder(cache_path=data / "product_embeddings.npy")
     pipeline = RecommendationPipeline(train, products, profiles, llm_client=None, product_embedder=embedder,

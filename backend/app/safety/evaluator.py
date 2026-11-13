@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Iterable
 
-from petrec.composition import Ingredient, composition_score, ingredient_list, is_safe, safety_explanation
+from petmind.composition import Ingredient, composition_score, ingredient_list, is_safe, safety_explanation
 
 from .ingredients import IngredientNormalizer, default_normalizer
 
@@ -39,8 +39,17 @@ class SafetyEvaluator:
         if pet_species and product_species and pet_species != product_species:
             return SafetyDecision(False, SPECIES_MISMATCH, items, groups)
         safe = bool(is_safe(items, groups))
-        reason = None if safe else (safety_explanation(items, groups) or "Склад не пройшов перевірку безпечності.")
+        reason = None if safe else (self._named_allergens(items, groups) or safety_explanation(items, groups)
+                                    or "Склад не пройшов перевірку безпечності.")
         return SafetyDecision(safe, reason, items, groups)
+
+    @staticmethod
+    def _named_allergens(items: list[Ingredient | str], groups: list[str]) -> str | None:
+        # A named allergen ("chicken") explains better than the generic unspecified-derivatives rule.
+        wanted = {group.lower() for group in groups}
+        found = sorted({item.allergen_group for item in items
+                        if isinstance(item, Ingredient) and item.allergen_group.lower() in wanted})
+        return "Склад містить групу алергенів: " + ", ".join(found) + "." if found else None
 
     def is_allergen(self, item: Ingredient | str, allergens: Iterable[str] | None) -> bool:
         return bool(safety_explanation([item], self.allergen_groups(allergens)))

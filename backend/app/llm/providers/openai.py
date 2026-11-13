@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from petrec.llm import LLMClient, OpenAIClient
+from petmind.llm import LLMClient, OpenAIClient
 
 from ...config import LLMSettings
 from ..errors import LLMConfigurationError

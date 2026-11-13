@@ -57,7 +57,7 @@ class LLMSettings(BaseModel):
     anthropic_api_key: str | None = None
     ollama_host: str = "http://localhost:11434"
     ollama_model: str = "llama3.1"
-    cache_path: str | None = ".cache/petrec_llm_cache.json"
+    cache_path: str | None = ".cache/petmind_llm_cache.json"
     timeout_seconds: float = Field(default=20.0, gt=0)
     max_retries: int = Field(default=2, ge=0)
     breaker_failures: int = Field(default=3, ge=1)
@@ -114,7 +114,7 @@ class Settings(BaseModel):
             anthropic_api_key=env.get("ANTHROPIC_API_KEY") or None,
             ollama_host=env.get("OLLAMA_HOST") or env.get("OLLAMA_BASE_URL") or "http://localhost:11434",
             ollama_model=env.get("OLLAMA_MODEL") or "llama3.1",
-            cache_path=env.get("LLM_CACHE_PATH") or ".cache/petrec_llm_cache.json",
+            cache_path=env.get("LLM_CACHE_PATH") or ".cache/petmind_llm_cache.json",
             timeout_seconds=_float(env, "LLM_TIMEOUT_SECONDS", 20.0),
             max_retries=_int(env, "LLM_MAX_RETRIES", 2),
             breaker_failures=_int(env, "LLM_BREAKER_FAILURES", 3),

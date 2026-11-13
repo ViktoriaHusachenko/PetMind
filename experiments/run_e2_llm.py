@@ -30,11 +30,11 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "backend"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import petrec.pipeline as core_pipeline  # noqa: E402
-from petrec.evaluate import evaluate  # noqa: E402
-from petrec.pipeline import RecommendationPipeline  # noqa: E402
-from petrec.profiles import ProductEmbedder  # noqa: E402
-from petrec.rag import Embedder, RAGIndex  # noqa: E402
+import petmind.pipeline as core_pipeline  # noqa: E402
+from petmind.evaluate import evaluate  # noqa: E402
+from petmind.pipeline import RecommendationPipeline  # noqa: E402
+from petmind.profiles import ProductEmbedder  # noqa: E402
+from petmind.rag import Embedder, RAGIndex  # noqa: E402
 from run_e1 import METRICS, SPECIES, FastCandidates, _cached_composition  # noqa: E402
 
 

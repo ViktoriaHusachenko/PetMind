@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from petrec.rag import NumpyVectorStore, chunk_text
+from petmind.rag import NumpyVectorStore, chunk_text
 
 
 def test_chunking_and_numpy_cosine_retrieval():

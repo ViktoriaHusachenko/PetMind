@@ -39,7 +39,7 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1}
-      LLM_CACHE_PATH: ${LLM_CACHE_PATH:-/app/.cache/petrec_llm_cache.json}
+      LLM_CACHE_PATH: ${LLM_CACHE_PATH:-/app/.cache/petmind_llm_cache.json}
       RECOMMENDATION_TTL_SECONDS: ${RECOMMENDATION_TTL_SECONDS:-600}
       PETMIND_CORS_ORIGINS: ${PETMIND_CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
       PETMIND_DEMO_PASSWORD: ${PETMIND_DEMO_PASSWORD:-PetMindDemo2026!}

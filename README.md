@@ -1,6 +1,6 @@
 # PetMind
 
-PetMind is a monorepo for a Ukrainian pet food recommendation service. The `src/petrec/` package holds the recommendation method; FastAPI imports and uses that package, and the React client calls the API.
+PetMind is a monorepo for a Ukrainian pet food recommendation service. The `src/petmind/` package holds the recommendation method; FastAPI imports and uses that package, and the React client calls the API.
 
 ## Prerequisites
 
@@ -47,7 +47,7 @@ Demo owners use `PETMIND_DEMO_PASSWORD` (default `PetMindDemo2026!`); the admini
 
 ## LLM providers
 
-`backend/app/llm/` is a provider layer over the core `petrec.llm.LLMClient`:
+`backend/app/llm/` is a provider layer over the core `petmind.llm.LLMClient`:
 
 - **Gemini** (active by default) talks to Gemini's OpenAI-compatible endpoint through the `openai` package. Set `GEMINI_API_KEY`; models are configured with `LLM_CHAT_MODEL` / `LLM_RERANK_MODEL`.
 - **OpenAI, Anthropic, Ollama** are implemented but disabled. To switch, list the provider in `LLM_ENABLED_PROVIDERS`, set `LLM_PROVIDER` and the provider credentials, then restart the API.
@@ -89,7 +89,7 @@ Copy `.env.example` to `.env`; it documents every variable. The most important o
 
 | Path | Responsibility | KRM subsection |
 |---|---|---|
-| `src/petrec/` | Ranking, safety, composition scoring, RAG, LLM orchestration, reminders, and recommendation pipeline | 3.3 — recommendation method implementation |
+| `src/petmind/` | Ranking, safety, composition scoring, RAG, LLM orchestration, reminders, and recommendation pipeline | 3.3 — recommendation method implementation |
 | `backend/app/` | FastAPI routes/schemas, SQLAlchemy persistence, API orchestration; `agent/` (PetMind agent), `llm/` (providers), `safety/` (allergen normalization) | 3.4 — service and API integration |
 | `backend/alembic/`, `backend/scripts/seed.py` | PostgreSQL schema migrations and loading processed data/demo pets | 3.4 — data layer and initialization |
 | `frontend/src/` | React pages and API-driven PetMind interface | 3.4 — user interface |
@@ -97,7 +97,7 @@ Copy `.env.example` to `.env`; it documents every variable. The most important o
 | `experiments/e2e/table_3_5_e2e.py` | HTTP acceptance scenarios and CSV outcomes for the manual-check cases | 3.5 — practical verification |
 | `docker-compose.yml` | Local deployment of PostgreSQL/pgvector, API, and web client | 3.4–3.5 — deployment and reproducible verification |
 
-The `src/petrec/` method is the source of truth for recommendation and safety decisions. Backend routes adapt database records and call the package; frontend compatibility badges and percentages are based on deterministic API fields.
+The `src/petmind/` method is the source of truth for recommendation and safety decisions. Backend routes adapt database records and call the package; frontend compatibility badges and percentages are based on deterministic API fields.
 
 ## Manual verification checklist (KRM 3.5)
 

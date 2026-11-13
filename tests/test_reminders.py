@@ -1,7 +1,7 @@
 from datetime import date
 
-from petrec.llm import MockLLM
-from petrec.reminders import get_reminders
+from petmind.llm import MockLLM
+from petmind.reminders import get_reminders
 
 
 def test_get_reminders_uses_llm_and_calculates_severity():

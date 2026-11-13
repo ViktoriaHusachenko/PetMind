@@ -17,7 +17,7 @@ from .profiles import AnimalProfile, ProductEmbedder, build_user_preference_vect
 from .rag import Embedder, RAGIndex
 from .rerank import RecommendationItem, rerank_recommendations
 
-logger = logging.getLogger("petrec.pipeline")
+logger = logging.getLogger("petmind.pipeline")
 
 
 def _log_latency(step: str, started: float) -> None:

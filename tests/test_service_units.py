@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 sys.path.insert(0, str(ROOT / "src"))
 
-from petrec.profiles import ProductEmbedder
-from petrec.rag import SearchResult
+from petmind.profiles import ProductEmbedder
+from petmind.rag import SearchResult
 
 from app.embeddings import EmbeddingService
 from app.service import _with_item_id

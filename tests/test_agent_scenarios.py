@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 sys.path.insert(0, str(ROOT / "src"))
 
-from petrec.llm import MockLLM, ToolCall
+from petmind.llm import MockLLM, ToolCall
 
 from app.agent import MedicalGuard, PetMindAgent
 from app.agent.memory import ConversationWindow
@@ -192,10 +192,18 @@ def test_invalid_json_arguments_are_traced():
     assert result["tool_trace"][0]["ok"] is False and result["reply"] == "Уточніть запит."
 
 
-def test_step_limit_is_enforced():
+def test_step_limit_without_verified_products_answers_deterministically():
     llm = MockLLM([ToolCall("get_reminders", {})] * 5)
+    result, _ = run(llm, "Покажи нагадування", Service(reminders=[]))
+    assert len([row for row in result["tool_trace"] if row.get("mode") != "fallback"]) == 5
+    assert result["mode"] == "fallback" and "немає нагадувань" in result["reply"]
+
+
+def test_step_limit_after_verified_products_shows_them():
+    llm = MockLLM([ToolCall("get_recommendations", {"k": 1})] + [ToolCall("get_reminders", {})] * 4)
     result, _ = run(llm)
-    assert result["reply"].startswith("Перевищено ліміт кроків") and len(result["tool_trace"]) == 5
+    assert result["mode"] == "llm" and result["reply"] == "Ось товари, перевірені за профілем вашої тварини."
+    assert [p["item_id"] for p in result["products"]] == [SALMON]
 
 
 class QuotaLLM(MockLLM):
@@ -209,6 +217,17 @@ def test_quota_on_first_step_switches_to_simplified_mode_that_reads_the_message(
     result, _ = run(QuotaLLM(), "Коли закінчиться корм? Покажи нагадування", service)
     assert result["mode"] == "fallback" and "Через 3 дні" in result["reply"]
     assert result["tool_trace"][0]["tool"] == "llm" and result["tool_trace"][1]["tool"] == "get_reminders"
+
+
+def test_failure_after_reading_reminders_answers_the_request_deterministically():
+    class FailSecond(MockLLM):
+        def complete_with_tools(self, messages, tools):
+            if self.tool_calls:
+                raise LLMQuotaExceeded("quota")
+            return super().complete_with_tools(messages, tools)
+
+    result, _ = run(FailSecond([ToolCall("get_reminders", {})]), "Покажи нагадування", Service(reminders=[]))
+    assert result["mode"] == "fallback" and "немає нагадувань" in result["reply"]
 
 
 def test_failure_after_tools_keeps_verified_cards():
@@ -233,6 +252,16 @@ def test_no_llm_composition_intent_warns_about_allergen():
     result, _ = run(None, "Який склад у корму з куркою?")
     assert "chicken" in result["reply"] and "Увага" in result["reply"]
     assert result["products"] == []
+
+
+@pytest.mark.parametrize("text, intent", [
+    ("Порадь ласощі без алергенів", "search"),
+    ("Що купити для догляду за шерстю?", "search"),
+    ("Порадь щось для мого кота", "recommendations"),
+])
+def test_no_llm_request_for_a_product_kind_is_searched_first(text, intent):
+    from app.agent.intents import DeterministicIntentRouter
+    assert DeterministicIntentRouter(None, None).classify(text).value == intent
 
 
 def test_no_llm_search_shows_only_safe_products():

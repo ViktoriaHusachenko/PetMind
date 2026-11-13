@@ -1,6 +1,6 @@
 """Ingredient and allergen normalization in front of the core safety equation.
 
-The core (`petrec.composition`) matches ingredients to its dictionary by exact variant only, and its
+The core (`petmind.composition`) matches ingredients to its dictionary by exact variant only, and its
 tokenizer drops parentheses containing numbers ("animal derivatives (4% chicken)"). This adapter maps
 free-form English/Ukrainian declarations onto dictionary variants first, so the unchanged core `Safe`
 sees every allergen. Matching data lives in `data/` (dictionary + regex patterns), not in code.
@@ -16,7 +16,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Iterable, Mapping
 
-from petrec.composition import DEFAULT_DICTIONARY, UNSPECIFIED_RISK, Ingredient, load_dictionary
+from petmind.composition import DEFAULT_DICTIONARY, UNSPECIFIED_RISK, Ingredient, load_dictionary
 
 logger = logging.getLogger("petmind.safety")
 DEFAULT_PATTERNS = DEFAULT_DICTIONARY.parent / "ingredient_patterns.csv"
@@ -86,14 +86,15 @@ class IngredientNormalizer:
         return variants
 
     def parts(self, text: str | None) -> list[str]:
-        """Split a declaration at commas/semicolons and also look inside parentheses."""
+        """Split a declaration at commas/semicolons and sentence ends, and also look inside parentheses."""
         if not text:
             return []
         value = str(text).translate(_APOSTROPHES)
         pieces: list[str] = []
         for part in re.split(r"[,;]", value):
             outer = re.sub(r"\([^)]*\)", " ", part)
-            pieces.append(outer)
+            # "seeds. Prebiotic blend": a period before a space ends an item; "9.6" has no space.
+            pieces.extend(re.split(r"\.\s+", outer))
             pieces.extend(re.findall(r"\(([^)]*)\)", part))
         return [piece for piece in (p.strip() for p in pieces) if _clean(piece)]
 

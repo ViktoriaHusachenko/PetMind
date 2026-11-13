@@ -1,4 +1,4 @@
-"""Database-backed API operations; ranking and safety algorithms stay in petrec."""
+"""Database-backed API operations; ranking and safety algorithms stay in petmind."""
 
 from __future__ import annotations
 
@@ -16,10 +16,10 @@ from apscheduler.schedulers.background import BackgroundScheduler
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session, sessionmaker
 
-from petrec.feedback import update_preference_state
-from petrec.llm import LLMClient
-from petrec.pipeline import RecommendationPipeline
-from petrec.rag import RAGIndex, SearchResult, VectorStore, search_pg_chunks
+from petmind.feedback import update_preference_state
+from petmind.llm import LLMClient
+from petmind.pipeline import RecommendationPipeline
+from petmind.rag import RAGIndex, SearchResult, VectorStore, search_pg_chunks
 
 from .auth import TokenAuthMixin, password_hasher
 from .config import get_settings
@@ -586,7 +586,7 @@ class APIService(TokenAuthMixin):
 
     def refresh_reminders(self) -> int:
         """Recompute purchase-plus-stock forecasts, preserving completed reminder history."""
-        from petrec.reminders import (
+        from petmind.reminders import (
             CATEGORY_RULES, estimate_food_stock_days, get_reminders, predict_purchase_date,
             reminder_priority,
         )
@@ -704,7 +704,7 @@ def _with_item_id(result: SearchResult) -> SearchResult:
 
 
 class _DatabaseKBStore(VectorStore):
-    """VectorStore adapter that delegates vector ranking to petrec.rag."""
+    """VectorStore adapter that delegates vector ranking to petmind.rag."""
 
     def __init__(self, database_engine):
         self.database_engine = database_engine

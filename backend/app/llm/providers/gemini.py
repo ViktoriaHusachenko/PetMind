@@ -11,7 +11,7 @@ import logging
 from dataclasses import asdict
 from typing import Any
 
-from petrec.llm import LLMClient, LLMResponse
+from petmind.llm import LLMClient, LLMResponse
 
 from ...config import LLMSettings
 from ..base import MultiToolResponse, ProviderToolCall
@@ -33,6 +33,15 @@ def _sanitize_schema(value: Any) -> Any:
     return value
 
 
+def _strip_code_fence(text: str) -> str:
+    """Gemini often wraps JSON in a ```json block; the core rerank parser accepts bare JSON only."""
+    stripped = text.strip()
+    if not stripped.startswith("```"):
+        return text
+    body = stripped.split("\n", 1)[1] if "\n" in stripped else ""
+    return body.rsplit("```", 1)[0].strip()
+
+
 def _parse_arguments(raw: str | None) -> dict[str, Any]:
     try:
         value = json.loads(raw or "{}")
@@ -45,7 +54,7 @@ def _parse_arguments(raw: str | None) -> dict[str, Any]:
 class GeminiClient(LLMClient):
     def __init__(self, model: str = DEFAULT_MODEL, api_key: str | None = None, *,
                  base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/",
-                 timeout: float = 20.0, cache_path: str | None = ".cache/petrec_llm_cache.json",
+                 timeout: float = 20.0, cache_path: str | None = ".cache/petmind_llm_cache.json",
                  sdk_client: Any | None = None) -> None:
         super().__init__(cache_path)
         if not api_key and sdk_client is None:
@@ -82,6 +91,10 @@ class GeminiClient(LLMClient):
     def _complete(self, system: str, user: str) -> str:
         result = self._create(messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
         return result.choices[0].message.content or ""
+
+    def complete(self, system: str, user: str) -> str:
+        # Stripped after the cache too, so fenced answers cached before this fix are still accepted.
+        return _strip_code_fence(super().complete(system, user))
 
     def complete_with_tools(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]]) -> LLMResponse:
         native_tools = _sanitize_schema(tools) if tools else None

@@ -31,7 +31,7 @@ class LLMResponse:
 class LLMClient(ABC):
     """Base API for text completions and function/tool calls."""
 
-    def __init__(self, cache_path: str | Path | None = ".cache/petrec_llm_cache.json") -> None:
+    def __init__(self, cache_path: str | Path | None = ".cache/petmind_llm_cache.json") -> None:
         self.cache_path = Path(cache_path) if cache_path is not None else None
         self._cache: dict[str, Any] = {}
         if self.cache_path and self.cache_path.exists():
@@ -104,7 +104,7 @@ class MockLLM(LLMClient):
 
 class OpenAIClient(LLMClient):
     def __init__(self, model: str = "gpt-4o-mini", api_key: str | None = None,
-                 cache_path: str | Path | None = ".cache/petrec_llm_cache.json") -> None:
+                 cache_path: str | Path | None = ".cache/petmind_llm_cache.json") -> None:
         super().__init__(cache_path)
         self.model, self.api_key = model, api_key or os.getenv("OPENAI_API_KEY")
         if not self.api_key:
@@ -141,7 +141,7 @@ class OpenAIClient(LLMClient):
 
 class AnthropicClient(LLMClient):
     def __init__(self, model: str = "claude-3-5-haiku-latest", api_key: str | None = None,
-                 cache_path: str | Path | None = ".cache/petrec_llm_cache.json") -> None:
+                 cache_path: str | Path | None = ".cache/petmind_llm_cache.json") -> None:
         super().__init__(cache_path)
         self.model, self.api_key = model, api_key or os.getenv("ANTHROPIC_API_KEY")
         if not self.api_key:
@@ -211,7 +211,7 @@ class AnthropicClient(LLMClient):
 
 class OllamaClient(LLMClient):
     def __init__(self, model: str = "llama3.1", host: str | None = None,
-                 cache_path: str | Path | None = ".cache/petrec_llm_cache.json") -> None:
+                 cache_path: str | Path | None = ".cache/petmind_llm_cache.json") -> None:
         super().__init__(cache_path)
         self.model, self.host = model, host or os.getenv("OLLAMA_HOST", "http://localhost:11434")
 

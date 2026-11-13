@@ -27,9 +27,9 @@ from app.db.models import KBChunk, Pet, Product, ProductIngredient, Purchase, Us
 from app.embeddings import EmbeddingService
 from app.safety import default_evaluator
 from demo_catalog import demo_catalog
-from petrec.composition import load_dictionary, tokenize
-from petrec.profiles import ProductEmbedder
-from petrec.rag import Embedder, chunk_text
+from petmind.composition import load_dictionary, tokenize
+from petmind.profiles import ProductEmbedder
+from petmind.rag import Embedder, chunk_text
 
 NAMESPACE = uuid.UUID("f6d4197b-6338-4a82-a96f-1019607b23d2")
 

@@ -6,7 +6,7 @@ import logging
 from dataclasses import dataclass, field
 from typing import Any
 
-from petrec.llm import LLMClient
+from petmind.llm import LLMClient
 
 from ..config import LLMSettings
 from .base import ProviderState, Purpose

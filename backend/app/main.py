@@ -250,7 +250,7 @@ def create_app(service: Any | None = None, *, enable_scheduler: bool = True) -> 
             raise HTTPException(status_code=403, detail="Немає доступу до профілю цієї тварини.")
         service_obj = request.app.state.service
         try:
-            # Provider HTTP calls have a 20s timeout; petrec retries once and falls back safely.
+            # Provider HTTP calls have a 20s timeout; petmind retries once and falls back safely.
             import anyio
             call = partial(service_obj.recommend, user_id, pet_id, k=k, use_llm=use_llm)
             return await anyio.to_thread.run_sync(call)

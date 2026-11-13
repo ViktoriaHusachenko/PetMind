@@ -24,11 +24,11 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from petrec.baselines import BPRRecommender, ContentBased, ImplicitALS, ItemBasedCF, Popularity
-from petrec.evaluate import evaluate
-from petrec.llm import AnthropicClient, OllamaClient, OpenAIClient
-from petrec.pipeline import PipelineOptions, RecommendationPipeline
-from petrec.reminders import estimate_food_stock_days, smoothed_purchase_interval
+from petmind.baselines import BPRRecommender, ContentBased, ImplicitALS, ItemBasedCF, Popularity
+from petmind.evaluate import evaluate
+from petmind.llm import AnthropicClient, OllamaClient, OpenAIClient
+from petmind.pipeline import PipelineOptions, RecommendationPipeline
+from petmind.reminders import estimate_food_stock_days, smoothed_purchase_interval
 
 
 GRID_COLUMNS = {

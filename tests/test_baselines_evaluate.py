@@ -5,8 +5,8 @@ import math
 import pandas as pd
 import pytest
 
-from petrec.baselines import BPRRecommender, ContentBased, ImplicitALS, ItemBasedCF, Popularity
-from petrec.evaluate import evaluate
+from petmind.baselines import BPRRecommender, ContentBased, ImplicitALS, ItemBasedCF, Popularity
+from petmind.evaluate import evaluate
 
 
 @pytest.fixture
