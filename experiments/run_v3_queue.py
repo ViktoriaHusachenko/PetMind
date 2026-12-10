@@ -347,9 +347,16 @@ def main() -> int:
     parser.add_argument("--results", default=None, help="verify plan only: its results folder")
     parser.add_argument("--deadline-hours", type=float, default=36.0)
     parser.add_argument("--status", action="store_true")
+    parser.add_argument("--detached", action="store_true",
+                        help="started by resume_v3.ps1 without a console: write stdout/stderr to run_v3")
     args = parser.parse_args()
     plan = (main_plan(args.deadline_hours) if args.plan == "main"
             else verify_plan(args.deadline_hours, Path(args.results) if args.results else None))
+    if args.detached:
+        plan.run_dir.mkdir(parents=True, exist_ok=True)
+        console = (plan.run_dir / f"queue_console_{datetime.now():%Y%m%d_%H%M%S}.log").open(
+            "a", encoding="utf-8", buffering=1)
+        sys.stdout = sys.stderr = console
     queue = Queue(plan, default_backup_dirs(plan))
     if args.status:
         for name, entry in queue.state["jobs"].items():

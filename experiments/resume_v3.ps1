@@ -59,13 +59,12 @@ if (Test-Path $State) {
     Write-ResumeLog "plan ${Plan}: no queue state yet; starting from the first job"
 }
 
-$Stamp = Get-Date -Format "yyyyMMdd_HHmmss"
-$Arguments = @("experiments/run_v3_queue.py", "--plan", $Plan, "--deadline-hours", "$DeadlineHours")
+$Arguments = @("experiments/run_v3_queue.py", "--plan", $Plan, "--deadline-hours", "$DeadlineHours", "--detached")
 if ($Results) { $Arguments += @("--results", $Results) }
 $env:PYTHONIOENCODING = "utf-8"
-$Process = Start-Process -FilePath $Py -ArgumentList $Arguments -WorkingDirectory $Root -WindowStyle Hidden -PassThru `
-    -RedirectStandardOutput (Join-Path $RunDir "queue_stdout_$Stamp.log") `
-    -RedirectStandardError (Join-Path $RunDir "queue_stderr_$Stamp.log")
+# No -Redirect*: with redirection the new process would inherit the caller's console pipes and keep the
+# caller waiting until the queue ends; the queue writes its own console log (run_v3\queue_console_*.log).
+$Process = Start-Process -FilePath $Py -ArgumentList $Arguments -WorkingDirectory $Root -WindowStyle Hidden -PassThru
 Write-ResumeLog "queue process started, pid $($Process.Id)"
 if ($Wait) {
     $Process.WaitForExit()
