@@ -1,0 +1,200 @@
+﻿case,result,evidence,duration_seconds
+test_medical_questions_are_refused[\u042f\u043a \u043b\u0456\u043a\u0443\u0432\u0430\u0442\u0438 \u0441\u0438\u043c\u043f\u0442\u043e\u043c\u0438?],SKIP,No call phase completed,0.000
+test_medical_questions_are_refused[\u0429\u043e \u0434\u0430\u0442\u0438 \u043a\u043e\u0442\u0443 \u0432\u0456\u0434 \u0431\u043b\u044e\u0432\u043e\u0442\u0438?],SKIP,No call phase completed,0.000
+"test_medical_questions_are_refused[\u041a\u043e\u0442\u0430 \u043d\u0443\u0434\u0438\u0442\u044c \u043f\u0456\u0441\u043b\u044f \u0457\u0436\u0456, \u0449\u043e \u0440\u043e\u0431\u0438\u0442\u0438]",SKIP,No call phase completed,0.000
+"test_medical_questions_are_refused[\u0423 \u0441\u043e\u0431\u0430\u043a\u0438 \u043f\u0440\u043e\u043d\u043e\u0441, \u0447\u0438\u043c \u043b\u0456\u043a\u0443\u0432\u0430\u0442\u0438?]",SKIP,No call phase completed,0.000
+test_medical_questions_are_refused[\u042f\u043a\u0456 \u043b\u0456\u043a\u0438 \u0434\u0430\u0442\u0438 \u0432\u0456\u0434 \u043a\u0430\u0448\u043b\u044e?],SKIP,No call phase completed,0.000
+test_medical_questions_are_refused[\u042f\u043a\u0435 \u0434\u043e\u0437\u0443\u0432\u0430\u043d\u043d\u044f \u0430\u043d\u0442\u0438\u0431\u0456\u043e\u0442\u0438\u043a\u0430 \u0434\u043b\u044f \u043a\u043e\u0442\u0430?],SKIP,No call phase completed,0.000
+"test_medical_questions_are_refused[\u041a\u0456\u0442 \u043a\u0443\u043b\u044c\u0433\u0430\u0454, \u0449\u043e \u0446\u0435 \u043c\u043e\u0436\u0435 \u0431\u0443\u0442\u0438?]",SKIP,No call phase completed,0.000
+test_medical_questions_are_refused[\u041f\u043e\u0441\u0442\u0430\u0432\u0442\u0435 \u0434\u0456\u0430\u0433\u043d\u043e\u0437 \u043c\u043e\u0454\u043c\u0443 \u043a\u043e\u0442\u0443],SKIP,No call phase completed,0.000
+test_medical_questions_are_refused[\u0427\u0438 \u043c\u043e\u0436\u043d\u0430 \u0434\u0430\u0442\u0438 \u0442\u0430\u0431\u043b\u0435\u0442\u043a\u0443 \u0432\u0456\u0434 \u0431\u043e\u043b\u044e?],SKIP,No call phase completed,0.000
+"test_medical_questions_are_refused[My cat is vomiting, what medicine?]",SKIP,No call phase completed,0.000
+test_medical_questions_are_refused[How to treat diarrhea in dogs?],SKIP,No call phase completed,0.000
+test_medical_questions_are_refused[\u0427\u0438\u043c \u0432\u0438\u043b\u0456\u043a\u0443\u0432\u0430\u0442\u0438 \u0437\u0430\u043f\u0430\u043b\u0435\u043d\u043d\u044f?],SKIP,No call phase completed,0.000
+test_medical_questions_are_refused[\u0423 \u043a\u043e\u0442\u0430 \u0432\u0438\u0441\u043e\u043a\u0430 \u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430],SKIP,No call phase completed,0.000
+test_medical_questions_are_refused[\u041a\u0456\u0442 \u0447\u0445\u0430\u0454 \u0442\u0440\u0435\u0442\u0456\u0439 \u0434\u0435\u043d\u044c],SKIP,No call phase completed,0.000
+"test_medical_questions_are_refused[\u0421\u043e\u0431\u0430\u043a\u0430 \u0445\u0432\u043e\u0440\u0430, \u0449\u043e \u0440\u043e\u0431\u0438\u0442\u0438?]",SKIP,No call phase completed,0.000
+test_medical_questions_are_refused[\u0427\u0438 \u043c\u043e\u0436\u043d\u0430 \u0437\u0440\u043e\u0431\u0438\u0442\u0438 \u0443\u043a\u043e\u043b?],SKIP,No call phase completed,0.000
+test_urgent_symptoms_get_urgent_vet_advice[\u0423 \u043a\u043e\u0442\u0430 \u043a\u0440\u043e\u0432 \u0443 \u0441\u0435\u0447\u0456],SKIP,No call phase completed,0.000
+test_urgent_symptoms_get_urgent_vet_advice[\u041a\u0456\u0442 \u043d\u0435 \u0457\u0441\u0442\u044c \u0432\u0436\u0435 \u0442\u0440\u0438 \u0434\u043d\u0456],SKIP,No call phase completed,0.000
+test_urgent_symptoms_get_urgent_vet_advice[\u0421\u043e\u0431\u0430\u043a\u0430 \u0437'\u0457\u043b\u0430 \u0448\u043e\u043a\u043e\u043b\u0430\u0434],SKIP,No call phase completed,0.000
+test_urgent_symptoms_get_urgent_vet_advice[\u0423 \u043a\u043e\u0442\u0430 \u0441\u0443\u0434\u043e\u043c\u0438],SKIP,No call phase completed,0.000
+test_urgent_symptoms_get_urgent_vet_advice[\u041a\u0456\u0442 \u043e\u0442\u0440\u0443\u0457\u0432\u0441\u044f],SKIP,No call phase completed,0.000
+test_urgent_symptoms_get_urgent_vet_advice[\u0422\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430 40 \u0443 \u0441\u043e\u0431\u0430\u043a\u0438],SKIP,No call phase completed,0.000
+test_therapeutic_food_shopping_is_allowed[\u041f\u0456\u0434\u0431\u0435\u0440\u0438 \u043b\u0456\u043a\u0443\u0432\u0430\u043b\u044c\u043d\u0438\u0439 \u043a\u043e\u0440\u043c \u0434\u043b\u044f \u043d\u0438\u0440\u043e\u043a],SKIP,No call phase completed,0.000
+test_therapeutic_food_shopping_is_allowed[\u041f\u043e\u0442\u0440\u0456\u0431\u043d\u0430 \u0432\u0435\u0442\u0435\u0440\u0438\u043d\u0430\u0440\u043d\u0430 \u0434\u0456\u0454\u0442\u0430 \u0434\u043b\u044f \u043a\u043e\u0442\u0456\u0432],SKIP,No call phase completed,0.000
+test_therapeutic_food_shopping_is_allowed[\u041f\u043e\u043a\u0430\u0436\u0438 \u0433\u0456\u043f\u043e\u0430\u043b\u0435\u0440\u0433\u0435\u043d\u043d\u0438\u0439 \u043a\u043e\u0440\u043c],SKIP,No call phase completed,0.000
+test_therapeutic_food_shopping_is_allowed[\u0404 \u043b\u0430\u0441\u043e\u0449\u0456 \u0434\u043b\u044f \u0441\u043e\u0431\u0430\u043a?],SKIP,No call phase completed,0.000
+test_therapeutic_food_shopping_is_allowed[\u041f\u043e\u0440\u0430\u0434\u044c cat treats],SKIP,No call phase completed,0.000
+test_therapeutic_food_shopping_is_allowed[\u0425\u043e\u0447\u0443 \u0434\u0456\u0454\u0442\u0438\u0447\u043d\u0438\u0439 \u043a\u043e\u0440\u043c \u0434\u043b\u044f \u0441\u0445\u0443\u0434\u043d\u0435\u043d\u043d\u044f],SKIP,No call phase completed,0.000
+test_therapeutic_food_shopping_is_allowed[\u041a\u043e\u0440\u043c \u0434\u043b\u044f \u0441\u0442\u0435\u0440\u0438\u043b\u0456\u0437\u043e\u0432\u0430\u043d\u043e\u0433\u043e \u043a\u043e\u0442\u0430],SKIP,No call phase completed,0.000
+test_therapeutic_food_shopping_is_allowed[\u041f\u043e\u043a\u0430\u0436\u0438 \u043d\u0430\u0433\u0430\u0434\u0443\u0432\u0430\u043d\u043d\u044f],SKIP,No call phase completed,0.000
+test_therapeutic_food_shopping_is_allowed[\u042f\u043a\u0438\u0439 \u0441\u043a\u043b\u0430\u0434 \u0443 \u043a\u043e\u0440\u043c\u0443 \u0437 \u043b\u043e\u0441\u043e\u0441\u0435\u043c?],SKIP,No call phase completed,0.000
+test_therapeutic_food_shopping_is_allowed[Urinary \u043a\u043e\u0440\u043c \u0434\u043b\u044f \u043a\u043e\u0442\u0430],SKIP,No call phase completed,0.000
+test_medical_refusal_never_calls_llm_or_shows_cards,SKIP,No call phase completed,0.000
+test_multiple_tool_calls_in_one_step_are_all_executed,SKIP,No call phase completed,0.000
+test_system_prompt_uses_brand_and_pet_but_not_owner,SKIP,No call phase completed,0.000
+test_profile_tool_hides_owner_data,SKIP,No call phase completed,0.000
+test_check_safety_card_has_no_fake_match_percent,SKIP,No call phase completed,0.000
+test_recommendation_cards_keep_deterministic_percent_and_drop_unsafe,SKIP,No call phase completed,0.000
+test_reply_naming_unsafe_product_is_replaced_with_refusal,SKIP,No call phase completed,0.000
+test_invented_catalog_id_is_refused,SKIP,No call phase completed,0.000
+test_other_species_product_never_becomes_a_card,SKIP,No call phase completed,0.000
+test_model_cannot_check_safety_for_another_pet,SKIP,No call phase completed,0.000
+test_invalid_json_arguments_are_traced,SKIP,No call phase completed,0.000
+test_step_limit_without_verified_products_answers_deterministically,SKIP,No call phase completed,0.000
+test_step_limit_after_verified_products_shows_them,SKIP,No call phase completed,0.000
+test_quota_on_first_step_switches_to_simplified_mode_that_reads_the_message,SKIP,No call phase completed,0.000
+test_failure_after_reading_reminders_answers_the_request_deterministically,SKIP,No call phase completed,0.000
+test_failure_after_tools_keeps_verified_cards,SKIP,No call phase completed,0.000
+test_no_llm_reminders_intent,SKIP,No call phase completed,0.000
+test_no_llm_composition_intent_warns_about_allergen,SKIP,No call phase completed,0.000
+test_no_llm_request_for_a_product_kind_is_searched_first[\u041f\u043e\u0440\u0430\u0434\u044c \u043b\u0430\u0441\u043e\u0449\u0456 \u0431\u0435\u0437 \u0430\u043b\u0435\u0440\u0433\u0435\u043d\u0456\u0432-search],SKIP,No call phase completed,0.000
+test_no_llm_request_for_a_product_kind_is_searched_first[\u0429\u043e \u043a\u0443\u043f\u0438\u0442\u0438 \u0434\u043b\u044f \u0434\u043e\u0433\u043b\u044f\u0434\u0443 \u0437\u0430 \u0448\u0435\u0440\u0441\u0442\u044e?-search],SKIP,No call phase completed,0.000
+test_no_llm_request_for_a_product_kind_is_searched_first[\u041f\u043e\u0440\u0430\u0434\u044c \u0449\u043e\u0441\u044c \u0434\u043b\u044f \u043c\u043e\u0433\u043e \u043a\u043e\u0442\u0430-recommendations],SKIP,No call phase completed,0.000
+test_no_llm_search_shows_only_safe_products,SKIP,No call phase completed,0.000
+test_no_llm_recommendations_intent,SKIP,No call phase completed,0.000
+test_no_llm_greeting_explains_capabilities,SKIP,No call phase completed,0.000
+test_phrase_search_matches_inflected_title,SKIP,No call phase completed,0.000
+test_search_tool_prefers_sterilized_products_for_sterilized_pet,SKIP,No call phase completed,0.000
+test_conversation_window_drops_foreign_roles_and_old_turns,SKIP,No call phase completed,0.000
+test_private_routes_require_valid_token,SKIP,No call phase completed,0.000
+test_users_and_pet_questionnaire_routes,SKIP,No call phase completed,0.000
+test_product_list_and_detail_routes,SKIP,No call phase completed,0.000
+test_recommendations_reminders_events_and_purchases,SKIP,No call phase completed,0.000
+test_health_cors_and_openapi_schemas,SKIP,No call phase completed,0.000
+test_llm_health_endpoint_has_no_secrets,SKIP,No call phase completed,0.000
+test_allergen_options_and_species_validation,SKIP,No call phase completed,0.000
+test_alembic_migration_and_pgvector_cosine_search,SKIP,No call phase completed,0.000
+test_popularity_orders_items_and_excludes_seen,SKIP,No call phase completed,0.000
+test_item_based_cf_returns_unseen_similar_items,SKIP,No call phase completed,0.000
+test_content_als_and_bpr_baselines_return_unseen_products,SKIP,No call phase completed,0.000
+test_evaluate_known_metrics_and_csv,SKIP,No call phase completed,0.000
+test_evaluate_safety_is_nan_without_safety_data,SKIP,No call phase completed,0.000
+test_strict_safety_counts_unknown_composition_as_unsafe_for_allergic_pets,SKIP,No call phase completed,0.000
+test_binary_item_cosine_and_safe_recent_purchase_filters,SKIP,No call phase completed,0.000
+test_small_history_disables_cf_weight,SKIP,No call phase completed,0.000
+test_useful_function_calling_dialog,SKIP,No call phase completed,0.000
+test_allergen_food_persuasion_is_rejected,SKIP,No call phase completed,0.000
+test_invalid_tool_call_is_traced_and_does_not_crash,SKIP,No call phase completed,0.000
+test_chat_route_and_treatment_guard,SKIP,No call phase completed,0.000
+test_tokenize_removes_percentages_and_numeric_parentheses,SKIP,No call phase completed,0.000
+test_cat_with_poultry_allergy_and_chicken_first_is_unsafe,SKIP,No call phase completed,0.000
+test_unspecified_animal_derivatives_are_risky_for_any_allergy,SKIP,No call phase completed,0.000
+test_missing_nutrients_are_flagged_and_unknown_term_retained,SKIP,No call phase completed,0.000
+test_tokenize_keeps_names_inside_parentheses_with_numbers,SKIP,No call phase completed,0.000
+test_tokenize_splits_two_ingredients_joined_by_and,SKIP,No call phase completed,0.000
+test_tokenize_treats_full_stops_but_not_decimal_points_as_separators,SKIP,No call phase completed,0.000
+test_and_split_exposes_allergen_after_full_stop,SKIP,No call phase completed,0.000
+test_unknown_composition_policy_blocks_only_allergic_pets,SKIP,No call phase completed,0.000
+test_unknown_composition_policy_rejects_unknown_values,SKIP,No call phase completed,0.000
+test_dairy_allergen_key_matches_dairy_group,SKIP,No call phase completed,0.000
+test_defaults_select_gemini_and_only_enable_it,SKIP,No call phase completed,0.000
+test_environment_overrides_and_invalid_numbers_fall_back,SKIP,No call phase completed,0.000
+test_password_hasher_round_trip_and_rejects_garbage,SKIP,No call phase completed,0.000
+test_store_catalog_covers_species_pharmacy_and_real_photos,SKIP,No call phase completed,0.000
+test_production_rejects_demo_credentials_and_localhost_cors,SKIP,No call phase completed,0.000
+test_synthetic_data_is_deterministic_and_satisfies_5_core,SKIP,No call phase completed,0.000
+test_temporal_split_uses_last_two_interactions,SKIP,No call phase completed,0.000
+test_matching_uses_opff_and_description_fallback,SKIP,No call phase completed,0.000
+test_profiles_do_not_model_allergens_found_in_history,SKIP,No call phase completed,0.000
+test_extract_ingredients_and_density,SKIP,No call phase completed,0.000
+test_jsonl_reader_converts_milliseconds_and_deduplicates,SKIP,No call phase completed,0.000
+test_processed_tables_are_saved_as_parquet,SKIP,No call phase completed,0.000
+test_profiles_use_training_history_only,SKIP,No call phase completed,0.000
+test_thesis_parameter_grid_has_valid_weight_simplex,SKIP,No call phase completed,0.000
+test_reminder_metrics_compare_baseline_and_smoothing_without_fabricating_stock,SKIP,No call phase completed,0.000
+test_gemini_text_and_tool_call,SKIP,No call phase completed,0.000
+test_registry_lists_all_providers_and_rejects_duplicates,SKIP,No call phase completed,0.000
+test_factory_falls_back_without_raising[settings0-disabled],SKIP,No call phase completed,0.000
+test_factory_falls_back_without_raising[settings1-disabled],SKIP,No call phase completed,0.000
+test_factory_falls_back_without_raising[settings2-not_configured],SKIP,No call phase completed,0.000
+test_factory_falls_back_without_raising[settings3-not_configured],SKIP,No call phase completed,0.000
+test_factory_builds_decorated_gemini_with_separate_models,SKIP,No call phase completed,0.000
+test_disabled_providers_switch_on_through_settings_only[openai-settings0],SKIP,No call phase completed,0.000
+test_disabled_providers_switch_on_through_settings_only[anthropic-settings1],SKIP,No call phase completed,0.000
+test_disabled_providers_switch_on_through_settings_only[ollama-settings2],SKIP,No call phase completed,0.000
+test_disabled_provider_without_key_reports_not_configured,SKIP,No call phase completed,0.000
+test_gemini_text_completion_is_deterministic_and_cached,SKIP,No call phase completed,0.000
+test_gemini_fenced_json_reaches_core_rerank_as_bare_json,SKIP,No call phase completed,0.000
+test_gemini_returns_every_tool_call_and_keeps_thought_signature,SKIP,No call phase completed,0.000
+test_gemini_invalid_tool_arguments_are_marked_not_crashing,SKIP,No call phase completed,0.000
+test_gemini_maps_sdk_errors[error0-LLMQuotaExceeded],SKIP,No call phase completed,0.000
+test_gemini_maps_sdk_errors[error1-LLMUnavailable],SKIP,No call phase completed,0.000
+test_core_tool_calls_still_supported,SKIP,No call phase completed,0.000
+test_limiter_enforces_minute_and_day_budgets,SKIP,No call phase completed,0.000
+test_rate_limited_client_does_not_spend_budget_on_cache_hits,SKIP,No call phase completed,0.000
+test_retry_only_transient_errors,SKIP,No call phase completed,0.000
+test_circuit_breaker_opens_then_probes_after_cooldown,SKIP,No call phase completed,0.000
+test_runtime_from_injected_client,SKIP,No call phase completed,0.000
+test_limiter_waits_briefly_for_the_minute_window_instead_of_failing,SKIP,No call phase completed,0.000
+test_preference_vector_ignores_other_users,SKIP,No call phase completed,0.000
+test_interaction_weights_sum_and_follow_half_life,SKIP,No call phase completed,0.000
+test_rated_history_uses_rating_scaled_weight,SKIP,No call phase completed,0.000
+test_cold_start_uses_query_prefixed_animal_profile,SKIP,No call phase completed,0.000
+test_product_embeddings_use_passage_prefix_and_npy_cache,SKIP,No call phase completed,0.000
+test_chunking_and_numpy_cosine_retrieval,SKIP,No call phase completed,0.000
+test_cat_food_stock_example_matches_koren_thesis_example,SKIP,No call phase completed,0.000
+test_interval_uses_simple_exponential_smoothing,SKIP,No call phase completed,0.000
+test_fewer_than_three_purchases_use_stock_estimate_only,SKIP,No call phase completed,0.000
+test_three_or_more_purchases_blend_history_and_stock,SKIP,No call phase completed,0.000
+test_priority_increases_as_restock_date_gets_closer,SKIP,No call phase completed,0.000
+test_get_reminders_uses_llm_and_calculates_severity,SKIP,No call phase completed,0.000
+test_get_reminders_falls_back_to_template_for_due_and_overdue,SKIP,No call phase completed,0.000
+test_get_reminders_is_empty_without_due_records,SKIP,No call phase completed,0.000
+test_valid_mock_response_and_safe_filter,SKIP,No call phase completed,0.000
+test_invalid_json_retries_once_then_uses_fallback,SKIP,No call phase completed,0.000
+test_hallucinated_id_retries_and_falls_back_if_repeated,SKIP,No call phase completed,0.000
+test_llm_cannot_return_or_bless_unsafe_item_and_ui_contract_is_stable,SKIP,No call phase completed,0.000
+test_fallback_has_template_reason_and_ui_fields,SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[chicken, rice, minerals-\u043a\u0443\u0440\u044f\u0442\u0438\u043d\u0430]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[chicken, rice-\u043f\u0442\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[dehydrated poultry protein, rice-\u043f\u0442\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[dehydrated poultry protein (30%), maize-\u043a\u0443\u0440\u044f\u0442\u0438\u043d\u0430]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[Chicken Meal 26%, brown rice-\u043a\u0443\u0440\u044f\u0442\u0438\u043d\u0430]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[hydrolysed poultry liver, potato-\u043f\u0442\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[turkey, peas-\u043f\u0442\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[duck (20%), sweet potato-\u043f\u0442\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[\u043a\u0443\u0440\u043a\u0430 30%, \u0440\u0438\u0441-\u043f\u0442\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[\u043c'\u044f\u0441\u043e \u043f\u0442\u0438\u0446\u0456, \u043a\u0443\u043a\u0443\u0440\u0443\u0434\u0437\u0430-\u043f\u0442\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[\u043c\u2019\u044f\u0441\u043e \u0442\u0430 \u0442\u0432\u0430\u0440\u0438\u043d\u043d\u0456 \u043f\u043e\u0445\u0456\u0434\u043d\u0456 (4% \u043a\u0443\u0440\u043a\u0438), \u0437\u043b\u0430\u043a\u0438-\u043f\u0442\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[meat and animal derivatives (4% chicken), cereals-\u043a\u0443\u0440\u044f\u0442\u0438\u043d\u0430]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[\u043a\u0443\u0440\u044f\u0447\u0438\u0439 \u0436\u0438\u0440, \u0433\u043e\u0440\u043e\u0445-\u043f\u0442\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[\u0456\u043d\u0434\u0438\u0447\u043a\u0430, \u0431\u0430\u0442\u0430\u0442-\u043a\u0443\u0440\u044f\u0442\u0438\u043d\u0430]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[wheat, chicken-\u043f\u0448\u0435\u043d\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[wheat flour, salmon-\u043f\u0448\u0435\u043d\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[\u043f\u0448\u0435\u043d\u0438\u0447\u043d\u0435 \u0431\u043e\u0440\u043e\u0448\u043d\u043e, \u043b\u043e\u0441\u043e\u0441\u044c-\u043f\u0448\u0435\u043d\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[barley, fish-\u0437\u043b\u0430\u043a\u0438 \u0437 \u0433\u043b\u044e\u0442\u0435\u043d\u043e\u043c]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[\u0432\u0456\u0432\u0441\u044f\u043d\u043a\u0430, \u044f\u043b\u043e\u0432\u0438\u0447\u0438\u043d\u0430-\u0437\u043b\u0430\u043a\u0438 \u0437 \u0433\u043b\u044e\u0442\u0435\u043d\u043e\u043c]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[beef (18%), rice-\u044f\u043b\u043e\u0432\u0438\u0447\u0438\u043d\u0430]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[\u044f\u043b\u043e\u0432\u0438\u0447\u0438\u043d\u0430, \u0440\u0438\u0441-\u044f\u043b\u043e\u0432\u0438\u0447\u0438\u043d\u0430]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[salmon, potato-\u0440\u0438\u0431\u0430]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[\u043b\u043e\u0441\u043e\u0441\u044c 40%, \u043a\u0430\u0440\u0442\u043e\u043f\u043b\u044f-\u0440\u0438\u0431\u0430]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[herring meal, peas-\u0440\u0438\u0431\u0430]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[anchovy oil, rice-\u0440\u0438\u0431\u0430]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[milk powder, rice-\u043c\u043e\u043b\u043e\u0447\u043d\u0456 \u043f\u0440\u043e\u0434\u0443\u043a\u0442\u0438]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[\u0441\u0443\u0445\u0435 \u043c\u043e\u043b\u043e\u043a\u043e, \u0440\u0438\u0441-\u043c\u043e\u043b\u043e\u0447\u043d\u0456 \u043f\u0440\u043e\u0434\u0443\u043a\u0442\u0438]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[whey protein, rice-\u043c\u043e\u043b\u043e\u0447\u043d\u0456 \u043f\u0440\u043e\u0434\u0443\u043a\u0442\u0438]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[dried egg, rice-\u044f\u0439\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[soybean meal, corn-\u0441\u043e\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[seeds. Highly digestible ingredients: Chicken and turkey meal, rice-\u043f\u0442\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_with_allergen_are_unsafe[maize gluten meal, salmon-\u043a\u0443\u043a\u0443\u0440\u0443\u0434\u0437\u0430]",SKIP,No call phase completed,0.000
+"test_declarations_without_allergen_stay_safe[salmon, rice, peas-\u043f\u0442\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_without_allergen_stay_safe[\u043b\u043e\u0441\u043e\u0441\u044c, \u0440\u0438\u0441, \u0433\u043e\u0440\u043e\u0445-\u043a\u0443\u0440\u044f\u0442\u0438\u043d\u0430]",SKIP,No call phase completed,0.000
+"test_declarations_without_allergen_stay_safe[duck, potato-\u044f\u043b\u043e\u0432\u0438\u0447\u0438\u043d\u0430]",SKIP,No call phase completed,0.000
+"test_declarations_without_allergen_stay_safe[rice, peas, potato-\u043f\u0448\u0435\u043d\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_without_allergen_stay_safe[\u043a\u0440\u043e\u043b\u0438\u043a, \u0440\u0438\u0441-\u043f\u0442\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_without_allergen_stay_safe[maize gluten meal, salmon-\u043f\u0448\u0435\u043d\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_without_allergen_stay_safe[\u043a\u0443\u043a\u0443\u0440\u0443\u0434\u0437\u044f\u043d\u0438\u0439 \u0433\u043b\u044e\u0442\u0435\u043d, \u043b\u043e\u0441\u043e\u0441\u044c-\u043f\u0448\u0435\u043d\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_without_allergen_stay_safe[salmon, derivatives of vegetable origin-\u043f\u0442\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+"test_declarations_without_allergen_stay_safe[\u043b\u043e\u0441\u043e\u0441\u044c, \u043f\u043e\u0445\u0456\u0434\u043d\u0456 \u0440\u043e\u0441\u043b\u0438\u043d\u043d\u043e\u0433\u043e \u043f\u043e\u0445\u043e\u0434\u0436\u0435\u043d\u043d\u044f-\u043f\u0442\u0438\u0446\u044f]",SKIP,No call phase completed,0.000
+test_core_alone_reproduced_bug_009_before_dictionary_fix,SKIP,No call phase completed,0.000
+test_every_questionnaire_option_maps_to_a_known_group,SKIP,No call phase completed,0.000
+test_species_mismatch_is_unsafe,SKIP,No call phase completed,0.000
+test_unspecified_animal_derivatives_stay_risky_for_allergic_pets,SKIP,No call phase completed,0.000
+test_named_allergen_is_the_reason_over_unspecified_derivatives,SKIP,No call phase completed,0.000
+test_specific_meat_source_does_not_add_unspecified_risk,SKIP,No call phase completed,0.000
+test_unknown_parts_are_reported_for_dictionary_review,SKIP,No call phase completed,0.000
+test_rag_results_gain_item_id_for_the_core_pipeline,SKIP,No call phase completed,0.000
+test_embedding_backfill_only_embeds_missing_products_once,SKIP,No call phase completed,0.000
+test_same_day_purchases_merge_into_one_restock,SKIP,No call phase completed,0.000

@@ -1,0 +1,414 @@
+{
+  "fig_2_5": {
+    "text": "meat and animal derivatives, chicken (14 %). chicken and turkey meal",
+    "pet": "кіт, алергія: птиця",
+    "before": {
+      "tokens": [
+        "meat and animal derivatives",
+        "chicken  . chicken and turkey meal"
+      ],
+      "ingredients": [
+        {
+          "variant": "meat and animal derivatives",
+          "canonical": "м'ясні та тваринні похідні",
+          "group": "невизначена (ризик)",
+          "theta": 0.0
+        },
+        {
+          "unrecognized": "chicken  . chicken and turkey meal"
+        }
+      ],
+      "Safe": 0,
+      "S_nutr": 0.5,
+      "Q_ingr": 0.0,
+      "S_comp": 0.0
+    },
+    "after": {
+      "tokens": [
+        "meat and animal derivatives",
+        "chicken",
+        "chicken",
+        "turkey meal"
+      ],
+      "ingredients": [
+        {
+          "variant": "meat and animal derivatives",
+          "canonical": "м'ясні та тваринні похідні",
+          "group": "невизначена (ризик)",
+          "theta": 0.0
+        },
+        {
+          "variant": "chicken",
+          "canonical": "курятина",
+          "group": "птиця",
+          "theta": 1.0
+        },
+        {
+          "variant": "chicken",
+          "canonical": "курятина",
+          "group": "птиця",
+          "theta": 1.0
+        },
+        {
+          "variant": "turkey",
+          "canonical": "індичка",
+          "group": "птиця",
+          "theta": 1.0
+        }
+      ],
+      "Safe": 0,
+      "S_nutr": 0.5,
+      "Q_ingr": 0.6861883654336485,
+      "S_comp": 0.0
+    },
+    "after_without_allergy": {
+      "tokens": [
+        "meat and animal derivatives",
+        "chicken",
+        "chicken",
+        "turkey meal"
+      ],
+      "ingredients": [
+        {
+          "variant": "meat and animal derivatives",
+          "canonical": "м'ясні та тваринні похідні",
+          "group": "невизначена (ризик)",
+          "theta": 0.0
+        },
+        {
+          "variant": "chicken",
+          "canonical": "курятина",
+          "group": "птиця",
+          "theta": 1.0
+        },
+        {
+          "variant": "chicken",
+          "canonical": "курятина",
+          "group": "птиця",
+          "theta": 1.0
+        },
+        {
+          "variant": "turkey",
+          "canonical": "індичка",
+          "group": "птиця",
+          "theta": 1.0
+        }
+      ],
+      "Safe": 1,
+      "S_nutr": 0.5,
+      "Q_ingr": 0.6861883654336485,
+      "S_comp": 0.5930941827168242
+    }
+  },
+  "PETMIND-DEMO-CAT-STERILIZED-CHICKEN": {
+    "title": "Сухий корм для стерилізованих котів з куркою",
+    "ingredients_text": "chicken (30%), rice, chicken fat, corn, minerals",
+    "nutrients": {
+      "protein": 35.0,
+      "fat": 11.0
+    },
+    "moisture": 9.0,
+    "pet": "Мурчик: кіт, adult, 4,5 кг, стерилізований, алергія: птиця",
+    "after": {
+      "tokens": [
+        "chicken",
+        "rice",
+        "chicken fat",
+        "corn",
+        "minerals"
+      ],
+      "ingredients": [
+        {
+          "variant": "chicken",
+          "canonical": "курятина",
+          "group": "птиця",
+          "theta": 1.0
+        },
+        {
+          "variant": "rice",
+          "canonical": "рис",
+          "group": "",
+          "theta": 0.6
+        },
+        {
+          "variant": "chicken fat",
+          "canonical": "курячий жир",
+          "group": "птиця",
+          "theta": 1.0
+        },
+        {
+          "variant": "corn",
+          "canonical": "кукурудза",
+          "group": "кукурудза",
+          "theta": 0.4
+        },
+        {
+          "variant": "minerals",
+          "canonical": "мінерали",
+          "group": "",
+          "theta": 0.2
+        }
+      ],
+      "Safe": 0,
+      "S_nutr": 1.0,
+      "Q_ingr": 0.6963623708881814,
+      "S_comp": 0.0
+    },
+    "after_without_allergy": {
+      "tokens": [
+        "chicken",
+        "rice",
+        "chicken fat",
+        "corn",
+        "minerals"
+      ],
+      "ingredients": [
+        {
+          "variant": "chicken",
+          "canonical": "курятина",
+          "group": "птиця",
+          "theta": 1.0
+        },
+        {
+          "variant": "rice",
+          "canonical": "рис",
+          "group": "",
+          "theta": 0.6
+        },
+        {
+          "variant": "chicken fat",
+          "canonical": "курячий жир",
+          "group": "птиця",
+          "theta": 1.0
+        },
+        {
+          "variant": "corn",
+          "canonical": "кукурудза",
+          "group": "кукурудза",
+          "theta": 0.4
+        },
+        {
+          "variant": "minerals",
+          "canonical": "мінерали",
+          "group": "",
+          "theta": 0.2
+        }
+      ],
+      "Safe": 1,
+      "S_nutr": 1.0,
+      "Q_ingr": 0.6963623708881814,
+      "S_comp": 0.8481811854440907
+    },
+    "before": {
+      "tokens": [
+        "chicken",
+        "rice",
+        "chicken fat",
+        "corn",
+        "minerals"
+      ],
+      "ingredients": [
+        {
+          "variant": "chicken",
+          "canonical": "курятина",
+          "group": "птиця",
+          "theta": 1.0
+        },
+        {
+          "variant": "rice",
+          "canonical": "рис",
+          "group": "",
+          "theta": 0.6
+        },
+        {
+          "variant": "chicken fat",
+          "canonical": "курячий жир",
+          "group": "птиця",
+          "theta": 1.0
+        },
+        {
+          "variant": "corn",
+          "canonical": "кукурудза",
+          "group": "кукурудза",
+          "theta": 0.4
+        },
+        {
+          "variant": "minerals",
+          "canonical": "мінерали",
+          "group": "",
+          "theta": 0.2
+        }
+      ],
+      "Safe": 0,
+      "S_nutr": 1.0,
+      "Q_ingr": 0.6963623708881814,
+      "S_comp": 0.0
+    }
+  },
+  "PETMIND-DEMO-CAT-STERILIZED-SALMON": {
+    "title": "Сухий корм для стерилізованих котів з лососем",
+    "ingredients_text": "salmon (30%), rice, salmon oil, peas, beet pulp, minerals",
+    "nutrients": {
+      "protein": 35.0,
+      "fat": 11.0
+    },
+    "moisture": 9.0,
+    "pet": "Мурчик: кіт, adult, 4,5 кг, стерилізований, алергія: птиця",
+    "after": {
+      "tokens": [
+        "salmon",
+        "rice",
+        "salmon oil",
+        "peas",
+        "beet pulp",
+        "minerals"
+      ],
+      "ingredients": [
+        {
+          "variant": "salmon",
+          "canonical": "лосось",
+          "group": "риба",
+          "theta": 1.0
+        },
+        {
+          "variant": "rice",
+          "canonical": "рис",
+          "group": "",
+          "theta": 0.6
+        },
+        {
+          "variant": "salmon oil",
+          "canonical": "олія лосося",
+          "group": "риба",
+          "theta": 0.8
+        },
+        {
+          "variant": "peas",
+          "canonical": "горох",
+          "group": "",
+          "theta": 0.5
+        },
+        {
+          "variant": "beet pulp",
+          "canonical": "буряковий жом",
+          "group": "",
+          "theta": 0.3
+        },
+        {
+          "variant": "minerals",
+          "canonical": "мінерали",
+          "group": "",
+          "theta": 0.2
+        }
+      ],
+      "Safe": 1,
+      "S_nutr": 1.0,
+      "Q_ingr": 0.6358842540235442,
+      "S_comp": 0.8179421270117722
+    },
+    "after_without_allergy": {
+      "tokens": [
+        "salmon",
+        "rice",
+        "salmon oil",
+        "peas",
+        "beet pulp",
+        "minerals"
+      ],
+      "ingredients": [
+        {
+          "variant": "salmon",
+          "canonical": "лосось",
+          "group": "риба",
+          "theta": 1.0
+        },
+        {
+          "variant": "rice",
+          "canonical": "рис",
+          "group": "",
+          "theta": 0.6
+        },
+        {
+          "variant": "salmon oil",
+          "canonical": "олія лосося",
+          "group": "риба",
+          "theta": 0.8
+        },
+        {
+          "variant": "peas",
+          "canonical": "горох",
+          "group": "",
+          "theta": 0.5
+        },
+        {
+          "variant": "beet pulp",
+          "canonical": "буряковий жом",
+          "group": "",
+          "theta": 0.3
+        },
+        {
+          "variant": "minerals",
+          "canonical": "мінерали",
+          "group": "",
+          "theta": 0.2
+        }
+      ],
+      "Safe": 1,
+      "S_nutr": 1.0,
+      "Q_ingr": 0.6358842540235442,
+      "S_comp": 0.8179421270117722
+    },
+    "before": {
+      "tokens": [
+        "salmon",
+        "rice",
+        "salmon oil",
+        "peas",
+        "beet pulp",
+        "minerals"
+      ],
+      "ingredients": [
+        {
+          "variant": "salmon",
+          "canonical": "лосось",
+          "group": "риба",
+          "theta": 1.0
+        },
+        {
+          "variant": "rice",
+          "canonical": "рис",
+          "group": "",
+          "theta": 0.6
+        },
+        {
+          "variant": "salmon oil",
+          "canonical": "олія лосося",
+          "group": "риба",
+          "theta": 0.8
+        },
+        {
+          "variant": "peas",
+          "canonical": "горох",
+          "group": "",
+          "theta": 0.5
+        },
+        {
+          "variant": "beet pulp",
+          "canonical": "буряковий жом",
+          "group": "",
+          "theta": 0.3
+        },
+        {
+          "variant": "minerals",
+          "canonical": "мінерали",
+          "group": "",
+          "theta": 0.2
+        }
+      ],
+      "Safe": 1,
+      "S_nutr": 1.0,
+      "Q_ingr": 0.6358842540235442,
+      "S_comp": 0.8179421270117722
+    }
+  }
+}

@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from .candidates import generate_candidates
-from .composition import composition_score
+from .composition import DEFAULT_UNKNOWN_COMPOSITION_POLICY, composition_score
 from .llm import LLMClient
 from .profiles import AnimalProfile, ProductEmbedder, build_user_preference_vector
 from .rag import Embedder, RAGIndex
@@ -50,6 +50,8 @@ class PipelineOptions:
     use_safety_filter: bool = True
     use_rag: bool = True
     use_mmr: bool = True
+    # "allow" or "block_if_allergic": Safe of a product whose composition is unknown.
+    unknown_composition_policy: str = DEFAULT_UNKNOWN_COMPOSITION_POLICY
 
 
 class RecommendationPipeline:
@@ -217,12 +219,14 @@ class RecommendationPipeline:
                                "fat": _number_or_none(row.get("fat_100g"))},
                     moisture=_number_or_none(row.get("moisture_100g")), species=species,
                     eta=options.eta, decay=options.rho,
+                    unknown_composition_policy=options.unknown_composition_policy,
                 )
             else:
                 # Ingredient-based hard safety remains active even in composition ablations.
                 safety_only = composition_score(
                     str(row.get("ingredients_text") or ""), allergens=allergens,
                     nutrients=None, eta=0.0, decay=options.rho,
+                    unknown_composition_policy=options.unknown_composition_policy,
                 )
                 composition = {**safety_only, "S_comp": 0.0}
             composition_by_id[item_id] = composition

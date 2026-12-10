@@ -212,15 +212,22 @@ def build_pet_profiles(
     products: pd.DataFrame,
     random_state: int = 42,
     profile_rate: float = 0.3,
+    train_only: bool = True,
 ) -> pd.DataFrame:
-    """Infer species and age group, and model allergies absent from each user's history."""
+    """Infer species and age group, and model allergies absent from each user's history.
+
+    With ``train_only`` (default) the history is the training part of :func:`temporal_split`
+    only, so the held-out validation and test interactions never shape the profile. Every user
+    still gets a profile; the random draws follow the same user order either way.
+    """
     if not 0 <= profile_rate <= 1:
         raise ValueError("profile_rate must be between 0 and 1")
     product_fields = products.copy()
     for column in ("parent_asin", "categories", "title", "ingredients_text"):
         if column not in product_fields:
             product_fields[column] = None
-    history = reviews[["user_id", "parent_asin"]].merge(
+    source = temporal_split(reviews)["train"] if train_only else reviews
+    history = source[["user_id", "parent_asin"]].merge(
         product_fields[["parent_asin", "categories", "title", "ingredients_text"]],
         on="parent_asin",
         how="left",

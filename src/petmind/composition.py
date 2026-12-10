@@ -7,7 +7,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterable, Mapping
+from typing import Any, Callable, Iterable, Mapping
 
 from . import config
 
@@ -23,14 +23,59 @@ class Ingredient:
     theta: float
 
 
-def tokenize(text: str | None) -> list[str]:
-    """Lowercase and split an ingredient declaration at commas and semicolons."""
+UNKNOWN_COMPOSITION_POLICIES = ("allow", "block_if_allergic")
+DEFAULT_UNKNOWN_COMPOSITION_POLICY = "block_if_allergic"
+_PERCENT = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)?\s*%")
+_PARENTHESIS = re.compile(r"[(\[]([^()\[\]]*)[)\]]")
+_NUMBER = re.compile(r"(?<![\w.,])\d+(?:[.,]\d+)?(?![\w.,]*\w)")
+_SEPARATORS = re.compile(r"[,;]|(?<!\d)\.|\.(?!\d)")
+_CONJUNCTION = re.compile(r"\s+(?:and|&)\s+")
+_STRIP = " \t\r\n.,;:-"
+
+
+def _unwrap_parentheses(value: str) -> str:
+    """Drop numbers inside (…)/[…] and turn the brackets into separators, keeping the names."""
+    while True:
+        unwrapped = _PARENTHESIS.sub(lambda match: ", " + _NUMBER.sub(" ", match.group(1)) + ", ", value)
+        if unwrapped == value:
+            return unwrapped
+        value = unwrapped
+
+
+def _split_conjunction(part: str, known: Mapping[str, Any] | None,
+                       recognize: Callable[[str], bool] | None = None) -> list[str]:
+    """Split "X and Y" into two ingredients unless the whole phrase is a dictionary variant."""
+    if (known is None and recognize is None) or (known is not None and part in known) or not _CONJUNCTION.search(part):
+        return [part]
+    pieces = [piece.strip(_STRIP) for piece in _CONJUNCTION.split(part) if piece.strip(_STRIP)]
+    test = recognize or (lambda piece: piece in known)
+    # Only a split that yields at least one recognized ingredient is treated as two ingredients.
+    return pieces if any(test(piece) for piece in pieces) else [part]
+
+
+def tokenize(text: str | None, dictionary: Mapping[str, Any] | None = None, *,
+             recognize: Callable[[str], bool] | None = None) -> list[str]:
+    """Lowercase and split an ingredient declaration into ordered ingredient names.
+
+    Percentages and numbers inside brackets are removed while the ingredient names next to them
+    are kept ("chicken (14 %)" → "chicken"; "derivatives (4 % chicken)" → "derivatives", "chicken").
+    Commas, semicolons, brackets and full stops (not decimal points) separate ingredients. When a
+    dictionary (or a ``recognize`` predicate, see ``petmind.normalizer``) is given, "X and Y" is
+    split into two ingredients unless the phrase itself is a dictionary variant ("meat and animal
+    derivatives") or neither part is recognized.
+    """
     if not text:
         return []
     value = str(text).lower()
-    value = re.sub(r"\([^)]*\d[^)]*\)", " ", value)
-    value = re.sub(r"\b\d+(?:[.,]\d+)?\s*%", " ", value)
-    return [part.strip(" \t\r\n.,;:-") for part in re.split(r"[,;]", value) if part.strip(" \t\r\n.,;:-")]
+    value = _PERCENT.sub(" ", value)
+    value = _unwrap_parentheses(value)
+    value = value.replace("(", ",").replace(")", ",").replace("[", ",").replace("]", ",")
+    tokens: list[str] = []
+    for part in _SEPARATORS.split(value):
+        part = re.sub(r"\s+", " ", part).strip(_STRIP)
+        if part:
+            tokens.extend(_split_conjunction(part, dictionary, recognize))
+    return tokens
 
 
 def load_dictionary(path: str | Path = DEFAULT_DICTIONARY) -> dict[str, Ingredient]:
@@ -73,10 +118,27 @@ def build_dictionary_from_counter(
     return selected
 
 
-def ingredient_list(text: str | None, dictionary: Mapping[str, Ingredient] | None = None) -> list[Ingredient | str]:
-    """Return ordered I_i = N(T(c_i)); unknown terms remain visible as strings."""
-    mappings = dictionary if dictionary is not None else load_dictionary()
-    return [mappings.get(token, token) for token in tokenize(text)]
+def ingredient_list(text: str | None, dictionary: Mapping[str, Ingredient] | None = None, *,
+                    normalizer: Any = None) -> list[Ingredient | str]:
+    """Return ordered I_i = N(T(c_i)); unknown terms remain visible as strings.
+
+    N is the shared ``petmind.normalizer.IngredientNormalizer`` (whole-word dictionary variants and
+    regex synonyms); with a custom ``dictionary`` only the patterns of its variants are used.
+    """
+    from .normalizer import normalizer_for
+    return (normalizer or normalizer_for(dictionary)).items(text)
+
+
+def allergen_groups(allergens: Iterable[str] = (), *, normalizer: Any = None) -> set[str]:
+    """Profile allergens (keys such as "dairy", dictionary variants or group names) → lowercase groups."""
+    from .normalizer import default_normalizer
+    values = [str(value) for value in allergens if str(value).strip()]
+    return {group.lower() for group in (normalizer or default_normalizer()).allergen_groups(values)}
+
+
+def composition_unknown(items: Iterable[Ingredient | str]) -> bool:
+    """True when no ingredient of the declaration is recognized (empty or unmatched text)."""
+    return not any(isinstance(item, Ingredient) for item in items)
 
 
 def suggest_canonical(variant: str, llm_client: Any) -> dict[str, Any]:
@@ -111,22 +173,23 @@ def _groups(items: Iterable[Ingredient | str]) -> set[str]:
     return result
 
 
-def safety_explanation(items: Iterable[Ingredient | str], allergens: Iterable[str] = ()) -> str | None:
-    """Return a deterministic Ukrainian explanation when known data marks an item unsafe."""
-    groups = {group.lower() for group in _groups(items)}
-    dictionary = load_dictionary()
-    allergy_groups = set()
-    for allergen in allergens:
-        value = str(allergen).strip().lower()
-        normalized = dictionary.get(value)
-        allergy_groups.add(normalized.allergen_group.lower() if normalized and normalized.allergen_group else value)
-    aliases = {"chicken": "птиця", "poultry": "птиця", "птицю": "птиця"}
-    allergy_groups = {aliases.get(value, value) for value in allergy_groups}
+def safety_explanation(items: Iterable[Ingredient | str], allergens: Iterable[str] = (), *,
+                       unknown_composition_policy: str = "allow") -> str | None:
+    """Return a deterministic Ukrainian explanation when known data marks an item unsafe.
+
+    The unknown-composition reason is given only for ``"block_if_allergic"``; the default keeps
+    single-ingredient checks (an unrecognized term is not an allergen by itself) unchanged.
+    """
+    listed = list(items)
+    groups = {group.lower() for group in _groups(listed)}
+    allergy_groups = allergen_groups(allergens)
     if UNSPECIFIED_RISK.lower() in groups and allergy_groups:
         return "Склад містить невизначені тваринні похідні за наявності алергії."
     matches = groups & allergy_groups
     if matches:
         return "Склад містить групу алергенів: " + ", ".join(sorted(matches)) + "."
+    if unknown_composition_policy == "block_if_allergic" and allergy_groups and composition_unknown(listed):
+        return "Склад товару невідомий, тому його неможливо перевірити на алергени."
     return None
 
 
@@ -134,21 +197,23 @@ def is_safe(
     items: Iterable[Ingredient | str], allergens: Iterable[str] = (), *,
     species: str | None = None, supported_species: Iterable[str] | None = None,
     age_group: str | None = None, supported_age_groups: Iterable[str] | None = None,
+    unknown_composition_policy: str = DEFAULT_UNKNOWN_COMPOSITION_POLICY,
 ) -> bool:
-    """Apply allergy, species and age suitability indicators in the safety equation."""
+    """Apply allergy, species and age suitability indicators in the safety equation.
+
+    ``unknown_composition_policy`` decides a declaration with no recognized ingredient:
+    ``"allow"`` keeps it safe; ``"block_if_allergic"`` makes it unsafe for a pet with at least
+    one allergen (it cannot be checked) and keeps it allowed for a pet without allergens.
+    """
+    if unknown_composition_policy not in UNKNOWN_COMPOSITION_POLICIES:
+        raise ValueError(f"unknown_composition_policy must be one of {UNKNOWN_COMPOSITION_POLICIES}")
     listed = list(items)
     groups = {value.lower() for value in _groups(listed)}
-    dictionary = load_dictionary()
-    allergy_set = {
-        dictionary[value.strip().lower()].allergen_group.lower()
-        if value.strip().lower() in dictionary and dictionary[value.strip().lower()].allergen_group
-        else value.strip().lower()
-        for value in allergens
-    }
+    allergy_set = allergen_groups(allergens)
+    if unknown_composition_policy == "block_if_allergic" and allergy_set and composition_unknown(listed):
+        return False
     if UNSPECIFIED_RISK.lower() in groups and allergy_set:
         return False
-    aliases = {"chicken": "птиця", "poultry": "птиця", "птицю": "птиця", "птиця": "птиця"}
-    allergy_set = {aliases.get(value, value) for value in allergy_set}
     if groups & allergy_set:
         return False
     if species is not None and supported_species is not None and species not in supported_species:
@@ -200,13 +265,15 @@ def composition_score(
     dictionary: Mapping[str, Ingredient] | None = None,
     minimums: Mapping[str, float] | None = None,
     eta: float = config.COMPOSITION_NUTRIENT_WEIGHT, decay: float = config.COMPOSITION_DECAY,
+    unknown_composition_policy: str = DEFAULT_UNKNOWN_COMPOSITION_POLICY,
 ) -> dict[str, Any]:
     """Return Safe, S_nutr, Q_ingr and S_comp along with ordered normalized ingredients."""
     if not 0 <= eta <= 1:
         raise ValueError("eta must be between 0 and 1")
     items = ingredient_list(ingredients, dictionary) if isinstance(ingredients, str) else list(ingredients)
     safe = is_safe(items, allergens, species=species, supported_species=supported_species,
-                   age_group=age_group, supported_age_groups=supported_age_groups)
+                   age_group=age_group, supported_age_groups=supported_age_groups,
+                   unknown_composition_policy=unknown_composition_policy)
     species_minimums = minimums
     if species_minimums is None and species in config.FEDIAF_MINIMUMS_DRY_MATTER:
         species_minimums = config.FEDIAF_MINIMUMS_DRY_MATTER[species]
@@ -214,4 +281,5 @@ def composition_score(
     quality = ingredient_quality(items, decay)
     score = float(safe) * (eta * nutr + (1 - eta) * quality)
     return {"safe": safe, "S_nutr": nutr, "nutrient_data_missing": missing,
-            "Q_ingr": quality, "S_comp": score, "ingredients": items}
+            "Q_ingr": quality, "S_comp": score, "ingredients": items,
+            "composition_unknown": composition_unknown(items)}

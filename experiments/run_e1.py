@@ -37,11 +37,18 @@ sys.path.insert(0, str(ROOT / "src"))
 import petmind.pipeline as core_pipeline  # noqa: E402
 from petmind.baselines import BPRRecommender, ContentBased, ImplicitALS, ItemBasedCF, Popularity  # noqa: E402
 from petmind.candidates import generate_candidates as core_generate_candidates  # noqa: E402
+from petmind.composition import DEFAULT_UNKNOWN_COMPOSITION_POLICY  # noqa: E402
 from petmind.evaluate import evaluate  # noqa: E402
 from petmind.pipeline import PipelineOptions, RecommendationPipeline  # noqa: E402
 from petmind.profiles import ProductEmbedder  # noqa: E402
 
-METRICS = ("Precision@K", "Recall@K", "NDCG@K", "HR@K", "Safety@K", "Coverage", "Diversity")
+METRICS = ("Precision@K", "Recall@K", "NDCG@K", "HR@K", "Safety@K", "Safety@K_strict", "Unknown@K",
+           "Safety@K_allergic", "Safety@K_strict_allergic", "Unknown@K_allergic", "EmptyList@K", "ShortList@K", "MeanListLength", "Coverage", "Diversity")
+MAIN = "Запропонований метод (без LLM-переранжування)"
+# Table 4.7 ablations: λ = 0 (no time decay), γ2 = 0 with the safety filter kept, μ = 1 (no MMR).
+ABLATIONS = (("λ = 0 (без часового згасання)", {"time_decay_half_life_days": None}),
+             ("γ2 = 0 з фільтром", {"gamma2": 0.0}),
+             ("μ = 1 (без MMR)", {"use_mmr": False}))
 SPECIES = {"cats": "cat", "cat": "cat", "dogs": "dog", "dog": "dog"}
 
 
@@ -64,7 +71,18 @@ class FastCandidates:
         self.positions = {item: index for index, item in enumerate(items)}
         self.column = column
         self.histories = {user: group for user, group in interactions.groupby("user_id", sort=False)}
-        self._key = id(interactions)
+        self._key = self._fingerprint(interactions)
+
+    @staticmethod
+    def _fingerprint(interactions: pd.DataFrame) -> tuple:
+        # The core passes a fresh renamed copy of the same table on every call, so id() never
+        # matches; this cheap fingerprint identifies the (unchanged) table instead.
+        column = "item_id" if "item_id" in interactions else "parent_asin"
+        if interactions.empty:
+            return (0, column)
+        first, last = interactions.iloc[0], interactions.iloc[-1]
+        stamp = float(pd.to_numeric(interactions["timestamp"], errors="coerce").sum()) if "timestamp" in interactions else 0.0
+        return (len(interactions), column, first["user_id"], first[column], last["user_id"], last[column], stamp)
 
     def _cf(self, candidate_ids: list[Any], weights: dict[Any, float]) -> np.ndarray:
         seen = [(self.positions[item], weight) for item, weight in weights.items() if item in self.positions]
@@ -84,7 +102,7 @@ class FastCandidates:
                  beta=0.5, top_n=50, time_decay_half_life_days=None, **unused) -> pd.DataFrame:
         if unused.get("purchases") is not None:
             raise NotImplementedError("purchases are not used by the pipeline")
-        if self._key != id(interactions):
+        if self._key != self._fingerprint(interactions):
             self._prepare(interactions)
         history = self.histories.get(user_id, interactions.iloc[0:0])
         candidate_ids = (candidate_items["item_id" if "item_id" in candidate_items else "parent_asin"].tolist()
@@ -126,19 +144,43 @@ class FastCandidates:
 
 
 from petmind.candidates import _minmax as core_pipeline_minmax  # noqa: E402
+import petmind.rerank as core_rerank  # noqa: E402
+
+
+def fast_cosine_similarity(left: np.ndarray, right: np.ndarray) -> np.ndarray:
+    """sklearn.metrics.pairwise.cosine_similarity for dense float rows, without input validation.
+
+    Same arithmetic as sklearn (row norms via einsum, zero norms left as 1, then a dot product), so
+    the result is bit-identical; MMR in the core calls it ~1 500 times per user.
+    """
+    def normalize(matrix: np.ndarray) -> np.ndarray:
+        matrix = np.asarray(matrix, dtype=np.float64)
+        norms = np.sqrt(np.einsum("ij,ij->i", matrix, matrix))
+        norms[norms == 0.0] = 1.0
+        return matrix / norms[:, np.newaxis]
+    return normalize(left) @ normalize(right).T
+
+
+def install_fast_helpers() -> None:
+    """Swap the slow pure helpers of the core for the numerically identical fast versions."""
+    core_pipeline.generate_candidates = FastCandidates()
+    core_pipeline.composition_score = _cached_composition()
+    core_rerank.cosine_similarity = fast_cosine_similarity
 
 
 def _cached_composition():
     original = core_pipeline.composition_score
 
     @functools.lru_cache(maxsize=2_000_000)
-    def cached(text, allergens, nutrients, moisture, species, eta, decay):
+    def cached(text, allergens, nutrients, moisture, species, eta, decay, policy):
         return original(text, allergens=list(allergens), nutrients=dict(nutrients) if nutrients is not None else None,
-                        moisture=moisture, species=species, eta=eta, decay=decay)
+                        moisture=moisture, species=species, eta=eta, decay=decay,
+                        unknown_composition_policy=policy)
 
-    def wrapper(text, *, allergens=(), nutrients=None, moisture=None, species=None, eta=0.5, decay=0.85):
+    def wrapper(text, *, allergens=(), nutrients=None, moisture=None, species=None, eta=0.5, decay=0.85,
+                unknown_composition_policy=DEFAULT_UNKNOWN_COMPOSITION_POLICY):
         key_nutrients = tuple(sorted(nutrients.items())) if nutrients is not None else None
-        return cached(text, tuple(allergens), key_nutrients, moisture, species, eta, decay)
+        return cached(text, tuple(allergens), key_nutrients, moisture, species, eta, decay, unknown_composition_policy)
 
     return wrapper
 
@@ -160,6 +202,70 @@ def self_check() -> None:
             assert expected.item_id.tolist() == actual.item_id.tolist(), (user, half_life)
             assert np.allclose(expected[["s_cf", "s_content", "s_cand"]], actual[["s_cf", "s_content", "s_cand"]])
     print("self-check: fast candidate generation matches the core function")
+    from sklearn.metrics.pairwise import cosine_similarity
+    vectors = np.vstack([rng.normal(size=(200, 384)), np.zeros((1, 384))])
+    for left in range(0, 201, 7):
+        for right in range(0, 201, 11):
+            a, b = vectors[left:left + 1], vectors[right:right + 1]
+            assert np.array_equal(cosine_similarity(a, b), fast_cosine_similarity(a, b)), (left, right)
+    print("self-check: fast cosine similarity is bit-identical to sklearn")
+
+
+def load_data(data: Path, seed: int = 42, n_users: int = 2000):
+    """Splits, profiles, the candidate catalog and the evaluated users shared by E1, sensitivity and E2.
+
+    The catalog is every product of the sample (train ∪ val ∪ test, 34 833 items, all of
+    products.parquet): a store knows its assortment in advance, only interactions are split by time.
+    """
+    train, val, test = (pd.read_parquet(data / f"{name}.parquet") for name in ("train", "val", "test"))
+    products, profiles = pd.read_parquet(data / "products.parquet"), pd.read_parquet(data / "profiles.parquet")
+    sample_items = set(train.parent_asin) | set(val.parent_asin) | set(test.parent_asin)
+    products = products.loc[products.parent_asin.isin(sample_items)].reset_index(drop=True)
+    # Parquet returns list columns as numpy arrays; the core expects plain lists.
+    products["categories"] = products.categories.map(lambda value: list(value) if value is not None else [])
+    profiles["allergen_groups"] = profiles.allergen_groups.map(lambda value: list(value) if value is not None else [])
+    users = sorted(set(test.user_id) & set(train.user_id), key=str)
+    users = sorted(np.random.default_rng(seed).choice(users, size=min(n_users, len(users)), replace=False).tolist(), key=str)
+    return train, val, test, products, profiles, users
+
+
+def extend_embedding_cache(embedder: ProductEmbedder, products: pd.DataFrame) -> None:
+    """Reuse cached product vectors and encode only products missing from the cache (same model).
+
+    ProductEmbedder accepts a cache only for the exact item order and document fingerprints, so the
+    order/fingerprints are taken from the embedder itself and the merged cache is written back.
+    """
+    captured = {}
+
+    class Probe(ProductEmbedder):
+        def _read_cache(self, item_ids, fingerprints):
+            captured.update(item_ids=item_ids, fingerprints=fingerprints)
+            raise StopIteration
+
+    try:
+        Probe(model_name=embedder.model_name, cache_path=None).embed_products(products)
+    except StopIteration:
+        pass
+    if embedder._read_cache(captured["item_ids"], captured["fingerprints"]) is not None:
+        return
+    manifest_path = embedder.cache_path.with_suffix(".json")
+    old_vectors, old = None, {}
+    if embedder.cache_path.exists() and manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if manifest.get("model_name") == embedder.model_name:
+            old_vectors = np.load(embedder.cache_path, allow_pickle=False)
+            old = {(item, fp): index for index, (item, fp) in enumerate(zip(manifest["item_ids"], manifest["fingerprints"]))}
+    keys = list(zip(map(str, captured["item_ids"]), captured["fingerprints"]))
+    missing = [index for index, key in enumerate(keys) if key not in old]
+    started = time.perf_counter()
+    fresh = ProductEmbedder(model_name=embedder.model_name, cache_path=None, model=embedder._get_model()).embed_products(
+        products.set_index(products.parent_asin.astype(str)).loc[[keys[index][0] for index in missing]].reset_index(drop=True))
+    vectors = np.zeros((len(keys), old_vectors.shape[1] if old_vectors is not None else 384), dtype=np.float32)
+    for index, key in enumerate(keys):
+        vectors[index] = old_vectors[old[key]] if key in old else fresh[captured["item_ids"][index]]
+    embedder._write_cache(captured["item_ids"], captured["fingerprints"], vectors)
+    print(f"  embedding cache: reused {len(keys) - len(missing):,}, encoded {len(missing):,} "
+          f"in {time.perf_counter() - started:.0f}s", flush=True)
 
 
 def _pipeline_recs(pipeline: RecommendationPipeline, users: list[Any], options: PipelineOptions | None,
@@ -181,20 +287,15 @@ def main() -> None:
     parser.add_argument("--users", type=int, default=2000, help="evaluated test users (fixed random sample)")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--self-check", action="store_true")
+    parser.add_argument("--only", default=None, help="build (and cache) the lists of this one model, then exit;"
+                        " a later run without --only reads every cached list and writes the tables")
     args = parser.parse_args()
     self_check()
     if args.self_check:
         return
 
     data = Path(args.data)
-    train, test = pd.read_parquet(data / "train.parquet"), pd.read_parquet(data / "test.parquet")
-    products, profiles = pd.read_parquet(data / "products.parquet"), pd.read_parquet(data / "profiles.parquet")
-    products = products.loc[products.parent_asin.isin(set(train.parent_asin) | set(test.parent_asin))].reset_index(drop=True)
-    # Parquet returns list columns as numpy arrays; the core expects plain lists.
-    products["categories"] = products.categories.map(lambda value: list(value) if value is not None else [])
-    profiles["allergen_groups"] = profiles.allergen_groups.map(lambda value: list(value) if value is not None else [])
-    users = sorted(set(test.user_id) & set(train.user_id), key=str)
-    users = sorted(np.random.default_rng(args.seed).choice(users, size=min(args.users, len(users)), replace=False).tolist(), key=str)
+    train, _, test, products, profiles, users = load_data(data, args.seed, args.users)
     test_users = test.loc[test.user_id.isin(users)].merge(profiles[["user_id", "allergen_groups", "pet_species"]],
                                                           on="user_id", how="left")
     pet_species = test_users.pet_species.map(SPECIES)
@@ -222,7 +323,8 @@ def main() -> None:
             group_users = test_users.loc[mask]
             result = evaluate(recs.loc[recs.user_id.isin(set(group_users.user_id))], group_users, k=10,
                               output_path=output / "_scratch.csv").iloc[0]
-            row = {"Модель": name, **{key: float(result[key]) for key in METRICS}}
+            row = {"Модель": name, **{key: float(result[key]) for key in METRICS},
+                   "Алергічних користувачів": int(result["allergic_users"])}
             subset_rows.append({"Підвибірка": group, "Користувачів": int(mask.sum()), **row})
         print(json.dumps(subset_rows[-len(groups)], ensure_ascii=False), flush=True)
         return subset_rows[-len(groups)]
@@ -234,33 +336,46 @@ def main() -> None:
         started = time.perf_counter()
         recs = build()
         recs.to_parquet(path, index=False)
-        print(f"  {name}: {time.perf_counter() - started:.0f}s", flush=True)
+        elapsed = time.perf_counter() - started
+        path.with_suffix(".time.json").write_text(json.dumps({"model": name, "build_s": elapsed}, ensure_ascii=False),
+                                                  encoding="utf-8")
+        print(f"  {name}: {elapsed:.0f}s", flush=True)
         return recs
+
+    def wanted(name: str) -> bool:
+        return args.only is None or args.only == name
 
     rows = []
     for name, model in (("Popularity", Popularity()), ("ItemKNN", ItemBasedCF()), ("ALS", ImplicitALS()),
                         ("BPR", BPRRecommender()), ("Content (TF-IDF)", ContentBased())):
+        if not wanted(name):
+            continue
         def build(model=model):
             fitted = model.fit(train, products) if isinstance(model, ContentBased) else model.fit(train)
             return fitted.recommend(users, k=10)
-        row = measure(name, cached_recs(name, build))
+        recs = cached_recs(name, build)
+        if args.only:
+            return
+        row = measure(name, recs)
         rows.append({key: value for key, value in row.items() if key not in ("Підвибірка", "Користувачів")})
 
-    core_pipeline.generate_candidates = FastCandidates()
-    core_pipeline.composition_score = _cached_composition()
+    install_fast_helpers()
     started = time.perf_counter()
     # RAG passages only enter the LLM prompt (petmind.rerank), so without the LLM the index does
     # not change any score; skipping it saves hours of CPU encoding. Product vectors are cached.
     embedder = ProductEmbedder(cache_path=data / "product_embeddings.npy")
+    extend_embedding_cache(embedder, products)
     pipeline = RecommendationPipeline(train, products, profiles, llm_client=None, product_embedder=embedder,
                                       build_rag_index=False)
     pipeline._product_embeddings()
     print(f"  embeddings and RAG index: {time.perf_counter() - started:.0f}s", flush=True)
-    for name, options in (("Запропонований метод (без LLM-переранжування)", None),
-                          ("Без складу", PipelineOptions(use_composition=False)),
-                          ("Без часового згасання", PipelineOptions(time_decay_half_life_days=None)),
-                          ("Без MMR", PipelineOptions(use_mmr=False))):
-        row = measure(name, cached_recs(name, lambda options=options: _pipeline_recs(pipeline, users, options, use_llm=False)))
+    for name, options in ((MAIN, None), *((label, PipelineOptions(**change)) for label, change in ABLATIONS)):
+        if not wanted(name):
+            continue
+        recs = cached_recs(name, lambda options=options: _pipeline_recs(pipeline, users, options, use_llm=False))
+        if args.only:
+            return
+        row = measure(name, recs)
         rows.append({key: value for key, value in row.items() if key not in ("Підвибірка", "Користувачів")})
 
     table = pd.DataFrame(rows)

@@ -1,0 +1,87 @@
+{
+  "catalog_products": 34833,
+  "before": {
+    "tokens": 78961,
+    "recognized_tokens": 6653,
+    "recognized_token_share": 0.08425678499512418,
+    "products_with_text": 4308,
+    "products_with_at_least_one_recognized": 1680,
+    "share_of_products_with_text": 0.38997214484679665
+  },
+  "after": {
+    "tokens": 95176,
+    "recognized_tokens": 16842,
+    "recognized_token_share": 0.17695637555686308,
+    "products_with_text": 4308,
+    "products_with_at_least_one_recognized": 2075,
+    "share_of_products_with_text": 0.4816620241411328
+  },
+  "unsafe_products_per_allergen": {
+    "chicken": {
+      "before (v1)": 1269,
+      "after, allow": 1581,
+      "after, block_if_allergic": 34339
+    },
+    "beef": {
+      "before (v1)": 73,
+      "after, allow": 398,
+      "after, block_if_allergic": 33156
+    },
+    "fish": {
+      "before (v1)": 1219,
+      "after, allow": 1580,
+      "after, block_if_allergic": 34338
+    },
+    "dairy": {
+      "before (v1)": 27,
+      "after, allow": 359,
+      "after, block_if_allergic": 33117
+    },
+    "wheat": {
+      "before (v1)": 178,
+      "after, allow": 1649,
+      "after, block_if_allergic": 34407
+    },
+    "soy": {
+      "before (v1)": 97,
+      "after, allow": 428,
+      "after, block_if_allergic": 33186
+    },
+    "egg": {
+      "before (v1)": 64,
+      "after, allow": 379,
+      "after, block_if_allergic": 33137
+    },
+    "corn": {
+      "before (v1)": 141,
+      "after, allow": 404,
+      "after, block_if_allergic": 33162
+    }
+  },
+  "allergen_key_groups": {
+    "chicken": [
+      "птиця"
+    ],
+    "beef": [
+      "яловичина"
+    ],
+    "fish": [
+      "риба"
+    ],
+    "dairy": [
+      "молочні продукти"
+    ],
+    "wheat": [
+      "злаки з глютеном"
+    ],
+    "soy": [
+      "соя"
+    ],
+    "egg": [
+      "яйця"
+    ],
+    "corn": [
+      "кукурудза"
+    ]
+  }
+}

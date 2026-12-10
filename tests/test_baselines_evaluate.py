@@ -81,7 +81,7 @@ def test_evaluate_known_metrics_and_csv(tmp_path) -> None:
         (1 / (1 + 1 / math.log2(3)) + 1 / math.log2(3)) / 2
     )
     assert row["HR@K"] == pytest.approx(1.0)
-    assert row["Safety@K"] == pytest.approx(0.75)
+    assert pd.isna(row["Safety@K"])  # a method's own is_safe flag is no longer used
     assert row["Coverage"] == pytest.approx(2 / 3)
     assert row["Diversity"] == pytest.approx(1.0)
     assert row["latency_ms"] >= 0
@@ -94,3 +94,56 @@ def test_evaluate_safety_is_nan_without_safety_data(tmp_path) -> None:
     test = pd.DataFrame([{"user_id": "u1", "parent_asin": "a"}])
     result = evaluate(recs, test, k=1, output_path=tmp_path / "metrics.csv")
     assert pd.isna(result.loc[0, "Safety@K"])
+
+
+def test_safety_metrics_are_one_function_for_every_method(tmp_path) -> None:
+    """Safety@K, Safety@K_strict and Unknown@K ignore is_safe and judge the text the same way."""
+    recs = pd.DataFrame(
+        [
+            {"user_id": "u1", "parent_asin": "a", "rank": 1, "is_safe": False, "ingredients_text": "rice, salmon"},
+            {"user_id": "u1", "parent_asin": "b", "rank": 2, "is_safe": True, "ingredients_text": ""},
+            {"user_id": "u1", "parent_asin": "c", "rank": 3, "is_safe": True, "ingredients_text": "rice, chicken (4%)"},
+            {"user_id": "u1", "parent_asin": "d", "rank": 4, "is_safe": True, "ingredients_text": "unlisted thing"},
+            {"user_id": "u2", "parent_asin": "b", "rank": 1, "is_safe": False, "ingredients_text": ""},
+        ]
+    )
+    test = pd.DataFrame(
+        [
+            {"user_id": "u1", "parent_asin": "a", "allergen_groups": ["chicken"]},
+            {"user_id": "u2", "parent_asin": "b", "allergen_groups": []},
+        ]
+    )
+    row = evaluate(recs, test, k=4, output_path=tmp_path / "m.csv").iloc[0]
+    # u1: chicken is the allergen (c); b and d have no recognized ingredient.
+    assert row["Safety@K"] == pytest.approx((3 / 4 + 1.0) / 2)
+    assert row["Safety@K_strict"] == pytest.approx((1 / 4 + 1.0) / 2)
+    assert row["Unknown@K"] == pytest.approx((2 / 4 + 1.0) / 2)
+    assert row["Safety@K_allergic"] == pytest.approx(3 / 4)
+    assert row["Safety@K_strict_allergic"] == pytest.approx(1 / 4)
+    assert row["Unknown@K_allergic"] == pytest.approx(2 / 4)
+    assert row["allergic_users"] == 1
+
+
+def test_item_safety_uses_normalizer_and_whole_word_synonyms() -> None:
+    from petmind.evaluate import item_safety
+    assert item_safety("deboned chicken, rice", ("chicken",)) == (False, False, False)
+    assert item_safety("Dried Egg Product, rice", ("egg",)) == (False, False, False)
+    assert item_safety("brown rice, peanut butter", ("dairy",)) == (True, True, False)
+    assert item_safety("rice, skim milk powder", ("dairy",)) == (False, False, False)
+    # Not in the dictionary or patterns, but a whole-word synonym of the poultry group.
+    assert item_safety("goose fat, rice", ("chicken",))[0] is False
+    # "corn" must not match inside other words; "chickenpox"-style substrings are not allergens.
+    assert item_safety("peppercorn extract, rice", ("corn",))[0] is True
+    assert item_safety("", ("fish",)) == (True, False, True)
+    assert item_safety("", ()) == (True, True, True)
+
+
+def test_empty_and_short_lists_are_counted(tmp_path) -> None:
+    recs = pd.DataFrame([{"user_id": "u1", "parent_asin": "a", "rank": 1, "ingredients_text": "rice"}])
+    test = pd.DataFrame([{"user_id": "u1", "parent_asin": "a", "allergen_groups": ["fish"]},
+                         {"user_id": "u2", "parent_asin": "b", "allergen_groups": ["fish"]}])
+    row = evaluate(recs, test, k=2, output_path=tmp_path / "m.csv").iloc[0]
+    assert row["EmptyList@K"] == pytest.approx(0.5)
+    assert row["ShortList@K"] == pytest.approx(1.0)
+    assert row["MeanListLength"] == pytest.approx(0.5)
+    assert row["allergic_users"] == 1  # u2 recommended nothing, so it has no safety share

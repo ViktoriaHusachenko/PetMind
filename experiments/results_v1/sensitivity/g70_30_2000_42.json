@@ -1,0 +1,12 @@
+{
+  "name": "g70_30",
+  "t_half_days": 90.0,
+  "gamma1": 0.7,
+  "gamma2": 0.3,
+  "gamma1_effective": 0.7,
+  "gamma2_effective": 0.3,
+  "users": 2000,
+  "seed": 42,
+  "setup_s": 35.47708920005243,
+  "recommend_s": 9538.947419099859
+}

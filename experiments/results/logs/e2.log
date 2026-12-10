@@ -1,0 +1,207 @@
+START 2026-12-10 15:42:29
+LLM: gemini / gemini-3.5-flash-lite
+users=200; Усі користувачі: 200, Вид товару збігається з видом тварини: 125
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  54%|█████▍    | 107/199 [00:00<00:00, 1057.76it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1823.71it/s]
+  RAG index: +11,312 chunks for 2,424 products, 533s
+  25/200 users, LLM accepted for 0
+  50/200 users, LLM accepted for 0
+  75/200 users, LLM accepted for 0
+  100/200 users, LLM accepted for 0
+  125/200 users, LLM accepted for 0
+  150/200 users, LLM accepted for 0
+  175/200 users, LLM accepted for 0
+  200/200 users, LLM accepted for 0
+  Без LLM-переранжування: 208s
+{"Підвибірка": "Усі користувачі", "Користувачів": 200, "Модель": "Без LLM-переранжування", "Precision@K": 0.001, "Recall@K": 0.01, "NDCG@K": 0.004166666666666667, "HR@K": 0.01, "Safety@K": 1.0, "Safety@K_strict": 1.0, "Unknown@K": 0.6841772151898734, "Safety@K_allergic": 1.0, "Safety@K_strict_allergic": 1.0, "Unknown@K_allergic": 0.0, "EmptyList@K": 0.21, "ShortList@K": 0.265, "MeanListLength": 7.45, "Coverage": 0.10050251256281408, "Diversity": 0.5025036695424386, "Алергічних користувачів": 15, "LLM success": 0.0, "Latency, s": 1.031841150004766}
+{"Підвибірка": "Вид товару збігається з видом тварини", "Користувачів": 125, "Модель": "Без LLM-переранжування", "Precision@K": 0.0008, "Recall@K": 0.008, "NDCG@K": 0.0026666666666666666, "HR@K": 0.008, "Safety@K": 1.0, "Safety@K_strict": 1.0, "Unknown@K": 0.7051020408163267, "Safety@K_allergic": 1.0, "Safety@K_strict_allergic": 1.0, "Unknown@K_allergic": 0.0, "EmptyList@K": 0.216, "ShortList@K": 0.28, "MeanListLength": 7.304, "Coverage": 0.08064516129032258, "Diversity": 0.4818416688180118, "Алергічних користувачів": 10, "LLM success": 0.0, "Latency, s": 1.0087401000055252}
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM circuit opened for 60s: LLMUnavailable
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+  25/200 users, LLM accepted for 18
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+  50/200 users, LLM accepted for 37
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+  75/200 users, LLM accepted for 58
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+  100/200 users, LLM accepted for 80
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+  125/200 users, LLM accepted for 101
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+  150/200 users, LLM accepted for 117
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+LLM transient failure; retry 2/2 in 1.0s
+LLM transient failure; retry 1/2 in 0.5s
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+  175/200 users, LLM accepted for 121
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+LLM circuit opened for 60s: LLMQuotaExceeded
+  200/200 users, LLM accepted for 121
+  З LLM-переранжуванням: 19988s
+{"Підвибірка": "Усі користувачі", "Користувачів": 200, "Модель": "З LLM-переранжуванням", "Precision@K": 0.001, "Recall@K": 0.01, "NDCG@K": 0.0037152999717128187, "HR@K": 0.01, "Safety@K": 1.0, "Safety@K_strict": 1.0, "Unknown@K": 0.7107594936708862, "Safety@K_allergic": 1.0, "Safety@K_strict_allergic": 1.0, "Unknown@K_allergic": 0.0, "EmptyList@K": 0.21, "ShortList@K": 0.265, "MeanListLength": 7.45, "Coverage": 0.10552763819095477, "Diversity": 0.4929208360570557, "Алергічних користувачів": 15, "LLM success": 0.605, "Latency, s": 3.3468957000004593}
+{"Підвибірка": "Вид товару збігається з видом тварини", "Користувачів": 125, "Модель": "З LLM-переранжуванням", "Precision@K": 0.0008, "Recall@K": 0.008, "NDCG@K": 0.0028496574968641776, "HR@K": 0.008, "Safety@K": 1.0, "Safety@K_strict": 1.0, "Unknown@K": 0.7306122448979593, "Safety@K_allergic": 1.0, "Safety@K_strict_allergic": 1.0, "Unknown@K_allergic": 0.0, "EmptyList@K": 0.216, "ShortList@K": 0.28, "MeanListLength": 7.304, "Coverage": 0.08870967741935484, "Diversity": 0.47429983493315186, "Алергічних користувачів": 10, "LLM success": 0.624, "Latency, s": 3.341391499998281}
+                           Підвибірка  Користувачів                 Модель  Precision@K  Recall@K   NDCG@K  HR@K  Safety@K  Safety@K_strict  Unknown@K  Safety@K_allergic  Safety@K_strict_allergic  Unknown@K_allergic  EmptyList@K  ShortList@K  MeanListLength  Coverage  Diversity  Алергічних користувачів  LLM success  Latency, s
+                      Усі користувачі           200 Без LLM-переранжування       0.0010     0.010 0.004167 0.010       1.0              1.0   0.684177                1.0                       1.0                 0.0        0.210        0.265           7.450  0.100503   0.502504                       15        0.000    1.031841
+Вид товару збігається з видом тварини           125 Без LLM-переранжування       0.0008     0.008 0.002667 0.008       1.0              1.0   0.705102                1.0                       1.0                 0.0        0.216        0.280           7.304  0.080645   0.481842                       10        0.000    1.008740
+                      Усі користувачі           200  З LLM-переранжуванням       0.0010     0.010 0.003715 0.010       1.0              1.0   0.710759                1.0                       1.0                 0.0        0.210        0.265           7.450  0.105528   0.492921                       15        0.605    3.346896
+Вид товару збігається з видом тварини           125  З LLM-переранжуванням       0.0008     0.008 0.002850 0.008       1.0              1.0   0.730612                1.0                       1.0                 0.0        0.216        0.280           7.304  0.088710   0.474300                       10        0.624    3.341391
+END 2026-12-10 21:28:35 rc=0 wall_s=20766

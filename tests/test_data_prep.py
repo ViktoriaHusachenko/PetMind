@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 
 from petmind.data_prep import (
+    ALLERGEN_GROUPS,
     build_pet_profiles,
     extract_ingredients,
     filter_5_core,
@@ -104,3 +105,35 @@ def test_processed_tables_are_saved_as_parquet(tmp_path) -> None:
     assert {"train.parquet", "val.parquet", "test.parquet"}.issubset(
         {path.name for path in tmp_path.glob("*.parquet")}
     )
+
+def test_profiles_use_training_history_only() -> None:
+    """Held-out (validation/test) interactions never shape species, age group or allergens."""
+    reviews = pd.DataFrame(
+        [
+            {"user_id": "u1", "parent_asin": "cat1", "rating": 5, "timestamp": 1.0},
+            {"user_id": "u1", "parent_asin": "cat2", "rating": 5, "timestamp": 2.0},
+            {"user_id": "u1", "parent_asin": "cat3", "rating": 5, "timestamp": 3.0},
+            {"user_id": "u1", "parent_asin": "dog1", "rating": 5, "timestamp": 4.0},
+            {"user_id": "u1", "parent_asin": "dog2", "rating": 5, "timestamp": 5.0},
+        ]
+    )
+    products = pd.DataFrame(
+        [
+            {"parent_asin": "cat1", "title": "Cat food", "categories": ["Cats"], "ingredients_text": "rice"},
+            {"parent_asin": "cat2", "title": "Cat food", "categories": ["Cats"], "ingredients_text": "rice"},
+            {"parent_asin": "cat3", "title": "Cat food", "categories": ["Cats"], "ingredients_text": "rice"},
+            {"parent_asin": "dog1", "title": "Puppy food", "categories": ["Dogs"], "ingredients_text": "chicken"},
+            {"parent_asin": "dog2", "title": "Puppy food", "categories": ["Dogs"], "ingredients_text": "chicken"},
+        ]
+    )
+    train_only = build_pet_profiles(reviews, products, profile_rate=0.0).iloc[0]
+    full = build_pet_profiles(reviews, products, profile_rate=0.0, train_only=False).iloc[0]
+    assert train_only["pet_species"] == "cats" and train_only["age_group"] == "adult"
+    assert full["age_group"] == "puppy"
+    # Only the training history excludes allergens: the held-out chicken items no longer do.
+    def modeled(train_only: bool) -> set[str]:
+        return {group for seed in range(30) for group in build_pet_profiles(
+            reviews, products, random_state=seed, profile_rate=1.0, train_only=train_only).iloc[0]["allergen_groups"]}
+    assert "chicken" in modeled(True)
+    assert "chicken" not in modeled(False)
+    assert modeled(True) <= set(ALLERGEN_GROUPS)

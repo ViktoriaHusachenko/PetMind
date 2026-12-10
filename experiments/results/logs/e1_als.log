@@ -1,0 +1,11 @@
+START 2026-12-09 16:40:52
+self-check: fast candidate generation matches the core function
+self-check: fast cosine similarity is bit-identical to sklearn
+train=69,544 test users=2,000 products=34,833
+  Усі користувачі: 2,000 users
+  Вид тварини визначений: 1,782 users
+  Вид товару збігається з видом тварини: 1,288 users
+  Історія 3–5 покупок: 1,184 users
+  Історія 6+ покупок: 816 users
+  ALS: 113s
+END 2026-12-09 16:42:50 rc=0 wall_s=118

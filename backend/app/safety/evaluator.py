@@ -27,7 +27,7 @@ class SafetyEvaluator:
         self.normalizer = normalizer or default_normalizer()
 
     def items(self, ingredients_text: str | None) -> list[Ingredient | str]:
-        return ingredient_list(self.normalizer.canonical_text(ingredients_text), self.normalizer.dictionary)
+        return ingredient_list(ingredients_text, normalizer=self.normalizer)
 
     def allergen_groups(self, allergens: Iterable[str] | None) -> list[str]:
         return self.normalizer.allergen_groups(allergens)
@@ -39,7 +39,8 @@ class SafetyEvaluator:
         if pet_species and product_species and pet_species != product_species:
             return SafetyDecision(False, SPECIES_MISMATCH, items, groups)
         safe = bool(is_safe(items, groups))
-        reason = None if safe else (self._named_allergens(items, groups) or safety_explanation(items, groups)
+        reason = None if safe else (self._named_allergens(items, groups)
+                                    or safety_explanation(items, groups, unknown_composition_policy="block_if_allergic")
                                     or "Склад не пройшов перевірку безпечності.")
         return SafetyDecision(safe, reason, items, groups)
 

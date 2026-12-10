@@ -58,7 +58,8 @@ pattern,variant
 \bхек\w*,fish
 \bкриль\w*,fish
 \bморепродукт\w*,fish
-\b(?:milk|dairy|lactose|casein\w*|yogh?urt|butter|cream)\b,milk
+\b(?:milk|dairy|lactose|casein\w*|yogh?urt|cream)\b,milk
+(?<!peanut )(?<!shea )(?<!cocoa )(?<!nut )\bbutter\b,milk
 \bcheese\b,cheese
 \bwhey\b,whey
 \bмолок\w*,milk

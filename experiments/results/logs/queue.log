@@ -1,0 +1,26 @@
+QUEUE START 2026-12-09 16:40:30
+e1_popularity rc=0 wall_s=6 end=2026-12-09 16:40:36
+e1_itemknn rc=0 wall_s=16 end=2026-12-09 16:40:52
+e1_als rc=0 wall_s=118 end=2026-12-09 16:42:50
+e1_bpr rc=0 wall_s=145 end=2026-12-09 16:45:15
+e1_tfidf rc=0 wall_s=184 end=2026-12-09 16:48:19
+e1_main rc=0 wall_s=2086 end=2026-12-09 17:23:05
+e1_lambda0 rc=0 wall_s=2155 end=2026-12-09 17:59:00
+e1_gamma2_0 rc=0 wall_s=2532 end=2026-12-09 18:41:12
+e1_mu1 rc=0 wall_s=2398 end=2026-12-09 19:21:10
+sens_t30 rc=0 wall_s=1945 end=2026-12-09 19:53:35
+sens_t90_default rc=0 wall_s=3041 end=2026-12-09 20:44:16
+RESUME after session stop (sens_t180 interrupted at 1000/2000 on 2026-12-09 ~21:05)
+QUEUE START 2026-12-10 13:34:39
+sens_t180 rc=0 wall_s=1792 end=2026-12-10 14:04:31
+sens_g70_30 rc=0 wall_s=1752 end=2026-12-10 14:33:44
+sens_g50_50 rc=0 wall_s=1740 end=2026-12-10 15:02:44
+sens_g30_70 rc=0 wall_s=2060 end=2026-12-10 15:37:04
+e1_tables rc=0 wall_s=117 end=2026-12-10 15:39:01
+sens_summarize rc=0 wall_s=39 end=2026-12-10 15:39:40
+e2 rc=1 wall_s=28 end=2026-12-10 15:40:08
+QUEUE END 2026-12-10 15:40:08
+RESUME e2 after fix: rag_index.pkl was pickled under old package name petrec
+QUEUE START 2026-12-10 15:42:29
+e2 rc=0 wall_s=20767 end=2026-12-10 21:28:36
+QUEUE END 2026-12-10 21:28:36

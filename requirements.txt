@@ -13,3 +13,4 @@ anthropic
 requests
 PyYAML
 pyarrow
+openpyxl

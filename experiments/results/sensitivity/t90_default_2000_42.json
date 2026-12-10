@@ -1,0 +1,12 @@
+{
+  "name": "t90_default",
+  "t_half_days": 90.0,
+  "gamma1": 0.4,
+  "gamma2": 0.3,
+  "gamma1_effective": 0.5714285714285715,
+  "gamma2_effective": 0.4285714285714286,
+  "users": 2000,
+  "seed": 42,
+  "setup_s": 48.530502799898386,
+  "recommend_s": 2963.5405794999097
+}
