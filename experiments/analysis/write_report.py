@@ -287,8 +287,10 @@ def section_e2(v2: dict, times: dict) -> str:
     p = e2.get("llm_processed")
     if p:
         out += (f"\n\n**Скільки оброблено LLM.** Фінальний список справді переранжував Gemini для **{p['users']} із 200** "
-                f"користувачів; для {p['fallback_users']} спрацював детермінований fallback (квота, недоступність або "
-                "невалідна відповідь після повтору) — їхні списки збігаються з варіантом без LLM і в рядках «З LLM» "
+                f"користувачів. Решта {p['fallback_users']}: у "
+                f"{200 - (e2.get('llm_requests') or {}).get('users_with_requests', 200)} порожній список кандидатів "
+                "(запит до LLM не надсилався), для інших спрацював детермінований fallback (квота, недоступність або "
+                "невалідна відповідь після повтору). Їхні списки збігаються з варіантом без LLM і в рядках «З LLM» "
                 "нічим не підмінені, а позначені `llm_used = False` у `recs/E2_llm_200_42_per_user.csv`.")
         w2 = p.get("wilcoxon") or {}
         out += "\n\n" + table(
@@ -299,6 +301,7 @@ def section_e2(v2: dict, times: dict) -> str:
               f"{w2.get('changed_users')} ({w2.get('better')}/{w2.get('worse')})",
               f"{p['changed_top10_list']} / {p['changed_top10_set']}"]])
     stats = e2.get("llm_requests") or {}
+    out += "\n"
     for stem_name, label in (("E2_no_llm_200_42", "без LLM"), ("E2_llm_200_42", "з LLM")):
         run_s = e2.get(f"{stem_name}_run_s")
         if run_s:
