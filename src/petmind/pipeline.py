@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from .candidates import generate_candidates
-from .composition import DEFAULT_UNKNOWN_COMPOSITION_POLICY, composition_score
+from .composition import DEFAULT_UNKNOWN_COMPOSITION_POLICY, composition_score, ingredient_list, is_safe
 from .llm import LLMClient
 from .profiles import AnimalProfile, ProductEmbedder, build_user_preference_vector
 from .rag import Embedder, RAGIndex
@@ -75,6 +75,10 @@ class RecommendationPipeline:
         self.llm_client = llm_client
         self.product_embedder = product_embedder or ProductEmbedder()
         self._item_embeddings = dict(item_embeddings) if item_embeddings is not None else None
+        # Safe depends only on a product's declaration and (species, allergens, policy): each
+        # declaration is parsed once per catalog and each mask is built once per process.
+        self._ingredients_by_text: dict[str, list[Any]] = {}
+        self._safety_masks: dict[tuple[Any, frozenset[str], str], dict[Any, bool]] = {}
         self.rag_index = rag_index
         if self.rag_index is None and build_rag_index:
             self.rag_index = RAGIndex(embedder=Embedder())
@@ -124,6 +128,27 @@ class RecommendationPipeline:
         else:
             allergens, text = [], "домашня тварина корм рекомендації"
         return profile, list(allergens), text.strip()
+
+    def safety_mask(self, species: Any, allergens: list[str], policy: str) -> dict[Any, bool]:
+        """item_id → Safe for the whole catalog, cached by (species, allergens, policy).
+
+        The same rule as ``composition_score``: ``is_safe`` on the normalized declaration.
+        """
+        key = (species, frozenset(str(value) for value in allergens), policy)
+        mask = self._safety_masks.get(key)
+        if mask is None:
+            item_col = "item_id" if "item_id" in self.products else "parent_asin"
+            texts = (self.products["ingredients_text"] if "ingredients_text" in self.products
+                     else pd.Series("", index=self.products.index))
+            mask = {}
+            for item_id, text in zip(self.products[item_col], texts):
+                text = str(text or "")  # the same text composition_score receives below
+                items = self._ingredients_by_text.get(text)
+                if items is None:
+                    items = self._ingredients_by_text[text] = ingredient_list(text)
+                mask[item_id] = is_safe(items, allergens, unknown_composition_policy=policy)
+            self._safety_masks[key] = mask
+        return mask
 
     def _product_embeddings(self) -> dict[Any, np.ndarray]:
         if self._item_embeddings is None:
@@ -234,9 +259,16 @@ class RecommendationPipeline:
         _log_latency("composition_and_safety", stage_started)
 
         stage_started = time.perf_counter()
+        # Safe is applied before the top-N candidates are selected (2026-12, v3): otherwise an
+        # allergic pet could get N unsafe candidates and an empty list. The rerank filter below
+        # stays as the second line of defense. The γ2 = 0 / no-filter ablation keeps v2 selection.
+        if options.use_safety_filter:
+            candidate_safe = self.safety_mask(species, allergens, options.unknown_composition_policy)
+        else:
+            candidate_safe = {item_id: True for item_id in safe_by_id}
         candidates = generate_candidates(
             user_id, interactions, products, content_embeddings, user_vector,
-            safe={item_id: True for item_id in safe_by_id},
+            safe=candidate_safe,
             beta=options.beta, top_n=options.candidate_count,
             time_decay_half_life_days=options.time_decay_half_life_days,
         )

@@ -1,4 +1,4 @@
-"""Draw 50 recommendations (seed 42) of the full method in E1 v2 for pets with allergens.
+"""Draw 50 recommendations (seed 42) of the full method in E1 (current lists) for pets with allergens.
 
 Writes experiments/results/safety_manual_check_draft.csv with everything the code knows; the
 manual columns ("Оцінка за текстом", "Коментар") are filled in by hand in safety_manual_check.csv.

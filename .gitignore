@@ -39,3 +39,8 @@ data/processed/**
 logs/
 Thumbs.db
 Desktop.ini
+
+# v3 crash-safe runs: checkpoint parts and lock files stay local (backed up outside the repository)
+experiments/results*/checkpoints/
+experiments/**/task.lock
+experiments/**/queue.lock

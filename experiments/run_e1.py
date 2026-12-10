@@ -20,6 +20,7 @@ kept in ``results/recs`` so the subsets can be recomputed without refitting.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import functools
 import json
 import sys
@@ -42,6 +43,10 @@ from petmind.evaluate import evaluate  # noqa: E402
 from petmind.pipeline import PipelineOptions, RecommendationPipeline  # noqa: E402
 from petmind.profiles import ProductEmbedder  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from checkpoint import (MISMATCH_EXIT_CODE, CheckpointMismatch, TaskCheckpoint, atomic_write_csv,  # noqa: E402
+                        atomic_write_json, atomic_write_parquet)
+
 METRICS = ("Precision@K", "Recall@K", "NDCG@K", "HR@K", "Safety@K", "Safety@K_strict", "Unknown@K",
            "Safety@K_allergic", "Safety@K_strict_allergic", "Unknown@K_allergic", "EmptyList@K", "ShortList@K", "MeanListLength", "Coverage", "Diversity")
 MAIN = "Запропонований метод (без LLM-переранжування)"
@@ -50,6 +55,9 @@ ABLATIONS = (("λ = 0 (без часового згасання)", {"time_decay_
              ("γ2 = 0 з фільтром", {"gamma2": 0.0}),
              ("μ = 1 (без MMR)", {"use_mmr": False}))
 SPECIES = {"cats": "cat", "cat": "cat", "dogs": "dog", "dog": "dog"}
+# Checkpoint directory (queue job) of every pipeline variant.
+TASK_IDS = {MAIN: "e1_main", ABLATIONS[0][0]: "e1_lambda0", ABLATIONS[1][0]: "e1_gamma2_0", ABLATIONS[2][0]: "e1_mu1"}
+REC_COLUMNS = ["user_id", "parent_asin", "score", "rank", "is_safe", "llm_used"]
 
 
 class FastCandidates:
@@ -268,16 +276,60 @@ def extend_embedding_cache(embedder: ProductEmbedder, products: pd.DataFrame) ->
           f"in {time.perf_counter() - started:.0f}s", flush=True)
 
 
+def _user_rows(pipeline: RecommendationPipeline, user: Any, options: PipelineOptions | None,
+               use_llm: bool) -> list[dict[str, Any]]:
+    return [{"user_id": user, "parent_asin": item.item_id, "score": item.match_percent / 100, "rank": rank,
+             "is_safe": item.safe_badge, "llm_used": item.llm_used}
+            for rank, item in enumerate(pipeline.recommend(user, use_llm=use_llm, options=options), 1)]
+
+
 def _pipeline_recs(pipeline: RecommendationPipeline, users: list[Any], options: PipelineOptions | None,
-                   use_llm: bool) -> pd.DataFrame:
+                   use_llm: bool, checkpoint: TaskCheckpoint | None = None) -> pd.DataFrame:
+    """Lists of ``users``; with a checkpoint only unfinished users are computed, 25 per part file."""
+    if checkpoint is not None:
+        pending = checkpoint.pending_users()
+        if len(pending) < len(users):
+            print(f"  resuming: {len(users) - len(pending)}/{len(users)} users already in checkpoints", flush=True)
+        for user in pending:
+            started = time.perf_counter()
+            rows = _user_rows(pipeline, user, options, use_llm)
+            checkpoint.add(user, rows, {"compute_s": time.perf_counter() - started})
+        return checkpoint.rows()
     rows = []
     for number, user in enumerate(users, 1):
-        for rank, item in enumerate(pipeline.recommend(user, use_llm=use_llm, options=options), 1):
-            rows.append({"user_id": user, "parent_asin": item.item_id, "score": item.match_percent / 100, "rank": rank,
-                         "is_safe": item.safe_badge, "llm_used": item.llm_used})
+        rows.extend(_user_rows(pipeline, user, options, use_llm))
         if number % 250 == 0:
             print(f"  {number}/{len(users)} users", flush=True)
-    return pd.DataFrame(rows, columns=["user_id", "parent_asin", "score", "rank", "is_safe", "llm_used"])
+    return pd.DataFrame(rows, columns=REC_COLUMNS)
+
+
+def task_params(script: str, name: str, options: PipelineOptions | None, args: argparse.Namespace,
+                products: pd.DataFrame, **extra: Any) -> dict[str, Any]:
+    """Everything that defines a task's lists; a checkpoint is resumed only with identical values."""
+    return {"script": script, "name": name, "options": dataclasses.asdict(options or PipelineOptions()),
+            "n_users": args.users, "seed": args.seed, "limit_users": args.limit_users,
+            "catalog_items": int(len(products)), **extra}
+
+
+def checkpointed_recs(directory: Path, task: str, users: list[Any], params: dict[str, Any], setup,
+                      options: PipelineOptions | None, outputs: list[Path], write) -> pd.DataFrame:
+    """Build (or resume) one pipeline task; ``write(recs, timing)`` writes its final files atomically."""
+    try:
+        checkpoint = TaskCheckpoint(directory, task, users, params, columns=REC_COLUMNS)
+    except CheckpointMismatch as exc:
+        print(f"STOP: {exc}", flush=True)
+        sys.exit(MISMATCH_EXIT_CODE)
+    if checkpoint.complete:
+        print(f"  {task}: all {len(users)} users already in checkpoints; assembling", flush=True)
+        pipeline = None
+    else:
+        started = time.perf_counter()
+        pipeline = setup()
+        checkpoint.record_setup(time.perf_counter() - started)
+    recs = _pipeline_recs(pipeline, users, options, use_llm=False, checkpoint=checkpoint)
+    write(recs, checkpoint.timing())
+    checkpoint.finish(outputs)
+    return recs
 
 
 def main() -> None:
@@ -289,6 +341,11 @@ def main() -> None:
     parser.add_argument("--self-check", action="store_true")
     parser.add_argument("--only", default=None, help="build (and cache) the lists of this one model, then exit;"
                         " a later run without --only reads every cached list and writes the tables")
+    parser.add_argument("--tables-only", action="store_true",
+                        help="write the tables from the lists that already exist; build nothing")
+    parser.add_argument("--checkpoint-dir", default=None, help="default: <output-dir>/checkpoints")
+    parser.add_argument("--limit-users", type=int, default=None,
+                        help="only the first N users of the sample (resume checks)")
     args = parser.parse_args()
     self_check()
     if args.self_check:
@@ -296,6 +353,8 @@ def main() -> None:
 
     data = Path(args.data)
     train, _, test, products, profiles, users = load_data(data, args.seed, args.users)
+    if args.limit_users:
+        users = users[:args.limit_users]
     test_users = test.loc[test.user_id.isin(users)].merge(profiles[["user_id", "allergen_groups", "pet_species"]],
                                                           on="user_id", how="left")
     pet_species = test_users.pet_species.map(SPECIES)
@@ -312,6 +371,7 @@ def main() -> None:
 
     output = Path(args.output_dir)
     output.mkdir(parents=True, exist_ok=True)
+    checkpoints = Path(args.checkpoint_dir) if args.checkpoint_dir else output / "checkpoints"
 
     recs_dir = output / "recs"  # same users and data -> same lists
     recs_dir.mkdir(exist_ok=True)
@@ -329,10 +389,16 @@ def main() -> None:
         print(json.dumps(subset_rows[-len(groups)], ensure_ascii=False), flush=True)
         return subset_rows[-len(groups)]
 
-    def cached_recs(name: str, build) -> pd.DataFrame:
-        path = recs_dir / f"{''.join(ch if ch.isalnum() else '_' for ch in name)}_{args.users}_{args.seed}.parquet"
+    def recs_path(name: str) -> Path:
+        return recs_dir / f"{''.join(ch if ch.isalnum() else '_' for ch in name)}_{args.users}_{args.seed}.parquet"
+
+    def cached_recs(name: str, build) -> pd.DataFrame | None:
+        path = recs_path(name)
         if path.exists():
             return pd.read_parquet(path)
+        if args.tables_only:
+            print(f"  {name}: no lists yet ({path.name}); left out of the tables", flush=True)
+            return None
         started = time.perf_counter()
         recs = build()
         recs.to_parquet(path, index=False)
@@ -356,31 +422,51 @@ def main() -> None:
         recs = cached_recs(name, build)
         if args.only:
             return
+        if recs is None:
+            continue
         row = measure(name, recs)
         rows.append({key: value for key, value in row.items() if key not in ("Підвибірка", "Користувачів")})
 
     install_fast_helpers()
-    started = time.perf_counter()
-    # RAG passages only enter the LLM prompt (petmind.rerank), so without the LLM the index does
-    # not change any score; skipping it saves hours of CPU encoding. Product vectors are cached.
-    embedder = ProductEmbedder(cache_path=data / "product_embeddings.npy")
-    extend_embedding_cache(embedder, products)
-    pipeline = RecommendationPipeline(train, products, profiles, llm_client=None, product_embedder=embedder,
-                                      build_rag_index=False)
-    pipeline._product_embeddings()
-    print(f"  embeddings and RAG index: {time.perf_counter() - started:.0f}s", flush=True)
+
+    def setup() -> RecommendationPipeline:
+        started = time.perf_counter()
+        # RAG passages only enter the LLM prompt (petmind.rerank), so without the LLM the index does
+        # not change any score; skipping it saves hours of CPU encoding. Product vectors are cached.
+        embedder = ProductEmbedder(cache_path=data / "product_embeddings.npy")
+        extend_embedding_cache(embedder, products)
+        pipeline = RecommendationPipeline(train, products, profiles, llm_client=None, product_embedder=embedder,
+                                          build_rag_index=False)
+        pipeline._product_embeddings()
+        print(f"  embeddings: {time.perf_counter() - started:.0f}s", flush=True)
+        return pipeline
+
     for name, options in ((MAIN, None), *((label, PipelineOptions(**change)) for label, change in ABLATIONS)):
         if not wanted(name):
             continue
-        recs = cached_recs(name, lambda options=options: _pipeline_recs(pipeline, users, options, use_llm=False))
+        path = recs_path(name)
+        if path.exists() or args.tables_only:
+            recs = cached_recs(name, None)
+        else:
+            def write(recs: pd.DataFrame, timing: dict[str, Any], name=name, path=path) -> None:
+                atomic_write_parquet(recs, path)
+                atomic_write_json(path.with_suffix(".time.json"),
+                                  {"model": name, "build_s": timing["compute_s"], **timing})
+                print(f"  {name}: {timing['compute_s']:.0f}s of computation, {timing['resumes']} resumes", flush=True)
+
+            recs = checkpointed_recs(checkpoints / TASK_IDS[name], TASK_IDS[name], users,
+                                     task_params("run_e1", name, options, args, products), setup, options,
+                                     [path, path.with_suffix(".time.json")], write)
         if args.only:
             return
+        if recs is None:
+            continue
         row = measure(name, recs)
         rows.append({key: value for key, value in row.items() if key not in ("Підвибірка", "Користувачів")})
 
     table = pd.DataFrame(rows)
-    table.to_csv(output / "E1_amazon_pet_supplies.csv", index=False, encoding="utf-8-sig")
-    pd.DataFrame(subset_rows).to_csv(output / "E1_subsets.csv", index=False, encoding="utf-8-sig")
+    atomic_write_csv(table, output / "E1_amazon_pet_supplies.csv", index=False, encoding="utf-8-sig")
+    atomic_write_csv(pd.DataFrame(subset_rows), output / "E1_subsets.csv", index=False, encoding="utf-8-sig")
     (output / "_scratch.csv").unlink(missing_ok=True)
     print(table.to_string(index=False))
 

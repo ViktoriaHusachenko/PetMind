@@ -4,12 +4,16 @@ A fixed random subset of the E1 test users (default 200 of 2000) is scored twice
 unchanged core pipeline: ``use_llm=False`` and ``use_llm=True``. The LLM is the application's
 rerank client (backend settings and decorators: rate limit, retries, circuit breaker), and the
 RAG index covers the whole catalog, so the prompt is the one the store sends. A user counts as
-LLM-reranked only when the core accepted the model's JSON; otherwise the core falls back to the
-deterministic score and the user is reported in ``LLM success``. Both variants are also scored
-on the users whose held-out item has the pet's species (see run_e1.py).
+LLM-reranked only when the core accepted the model's JSON. Both variants are also scored on the
+users whose held-out item has the pet's species (see run_e1.py).
 
-The RAG index is cached in data/processed/rag_index.pkl, LLM answers in the client cache, so a
-rerun after a quota error only asks the model again for users that fell back.
+Crash safety (v3): every finished user is journaled with its LLM requests and raw answers
+(experiments/checkpoint.py), so after a power cut no accepted answer is requested again. Network
+and quota errors (LLMUnavailable, LLMQuotaExceeded) are not a fallback: the user is retried after an
+exponential pause (60 s doubling up to 15 min), also on the next day after the quota resets. A user
+falls back to the deterministic score (``llm_used = False``) only when the answers stay invalid after
+the core's one retry, when the list is empty (no request is sent), or when network/quota stay
+unavailable past ``--deadline-hours`` from the first start of E2; the cause is kept per user.
 """
 
 from __future__ import annotations
@@ -18,8 +22,10 @@ import argparse
 import json
 import os
 import pickle
+import socket
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -37,6 +43,8 @@ from petmind.profiles import ProductEmbedder  # noqa: E402
 from petmind.rag import Embedder, RAGIndex  # noqa: E402
 from run_e1 import METRICS, SPECIES, extend_embedding_cache, install_fast_helpers, load_data  # noqa: E402
 from petmind.rerank import _parse_response  # noqa: E402
+from checkpoint import (MISMATCH_EXIT_CODE, CheckpointMismatch, TaskCheckpoint, atomic_write_bytes,  # noqa: E402
+                        atomic_write_csv, atomic_write_json, atomic_write_parquet)
 
 
 def strip_fence(text: str) -> str:
@@ -125,55 +133,128 @@ def rag_index(pipeline: RecommendationPipeline, path: Path) -> RAGIndex:
             index.embedder.model = pipeline.product_embedder._get_model()
             before = len(index.store.ids)
             index.add_documents(missing)
-            path.write_bytes(pickle.dumps(index.store))
+            atomic_write_bytes(path, pickle.dumps(index.store))
             print(f"  RAG index: +{len(index.store.ids) - before:,} chunks for {len(missing):,} products, "
                   f"{time.perf_counter() - started:.0f}s", flush=True)
     else:
         started = time.perf_counter()
         index.embedder.model = pipeline.product_embedder._get_model()
         index.add_documents(pipeline._rag_documents())
-        path.write_bytes(pickle.dumps(index.store))
+        atomic_write_bytes(path, pickle.dumps(index.store))
         print(f"  RAG index: {len(index.store.ids):,} chunks, {time.perf_counter() - started:.0f}s", flush=True)
     index.embedder.model = pipeline.product_embedder._get_model()
     return index
 
 
-def recommend(pipeline: RecommendationPipeline, users: list, use_llm: bool,
-              attempts: int = 1, wait_s: float = 0.0) -> tuple[pd.DataFrame, pd.DataFrame]:
-    rows, per_user = [], []
-    for number, user in enumerate(users, 1):
-        for attempt in range(attempts):
-            started = time.perf_counter()
-            if hasattr(pipeline.llm_client, "current_user"):
-                pipeline.llm_client.current_user = user
-            items = pipeline.recommend(user, use_llm=use_llm)
-            # A per-minute quota error makes the core fall back; wait past the circuit-breaker
-            # cooldown and ask again so the comparison measures the model, not the free tier.
-            if not use_llm or any(item.llm_used for item in items) or attempt == attempts - 1:
+E2_COLUMNS = ["user_id", "parent_asin", "score", "rank", "is_safe", "llm_used", "reason"]
+# Network and quota failures are not a property of the model: the user is retried later, not fallen back.
+TRANSIENT_ERRORS = {"LLMUnavailable", "LLMQuotaExceeded"}
+FALLBACK_REASONS = {"invalid_response": "невалідна відповідь після повтору",
+                    "network": "мережа недоступна довше за граничний строк",
+                    "quota": "квота вичерпана довше за граничний строк",
+                    "empty_list": "порожній список (запит до LLM не надсилався)"}
+
+
+def network_up(host: str = "generativelanguage.googleapis.com", port: int = 443, timeout: float = 5.0) -> bool:
+    try:
+        with socket.create_connection((host, port), timeout=timeout):
+            return True
+    except OSError:
+        return False
+
+
+def _sleep(seconds: float) -> None:
+    time.sleep(seconds)
+
+
+def recommend_user(pipeline: RecommendationPipeline, user, use_llm: bool, *, deadline_at: float | None,
+                   first_wait_s: float = 60.0, max_wait_s: float = 900.0,
+                   sleep=_sleep, is_network_up=network_up, clock=time.time) -> tuple[list, dict]:
+    """One user's list; quota/network failures wait (exponential pause up to 15 min) and retry the user.
+
+    Returns (items, meta). ``meta["fallback_reason"]`` is "" when the LLM list was used, otherwise one of
+    FALLBACK_REASONS. Any other LLM error (configuration, disabled provider) stops the task.
+    """
+    llm = pipeline.llm_client
+    tries, compute_s, wait_s, requests = 0, 0.0, 0.0, []
+    while True:
+        tries += 1
+        if hasattr(llm, "current_user"):
+            llm.current_user = user
+        first_record = len(llm.records) if hasattr(llm, "records") else 0
+        started = time.perf_counter()
+        items = pipeline.recommend(user, use_llm=use_llm)
+        latency = time.perf_counter() - started
+        compute_s += latency
+        new = [dict(record, attempt=tries) for record in getattr(llm, "records", [])[first_record:]]
+        requests.extend(new)
+        used = any(item.llm_used for item in items)
+        reason = ""
+        if not use_llm or used:
+            break
+        if not items:
+            reason = "empty_list"
+            break
+        errors = [record["error"] for record in new if record.get("error")]
+        if not new or not errors:
+            reason = "invalid_response"  # answers came back but stayed invalid after the core's one retry
+            break
+        unexpected = [error for error in errors if error not in TRANSIENT_ERRORS]
+        if unexpected:
+            raise RuntimeError(f"LLM error that waiting will not fix: {unexpected}")
+        kind = "quota" if errors[-1] == "LLMQuotaExceeded" else "network"
+        if deadline_at is not None and clock() >= deadline_at:
+            reason = kind
+            print(f"  {user}: {kind} still unavailable after the deadline; deterministic fallback", flush=True)
+            break
+        delay = min(max_wait_s, first_wait_s * 2 ** min(tries - 1, 10))
+        print(f"  {user}: {errors[-1]}; try {tries} failed, waiting {delay:.0f}s", flush=True)
+        sleep(delay)
+        wait_s += delay
+        while not is_network_up():
+            if deadline_at is not None and clock() >= deadline_at:
                 break
-            time.sleep(wait_s)
-        per_user.append({"user_id": user, "latency_s": time.perf_counter() - started,
-                         "llm_used": any(item.llm_used for item in items)})
-        for rank, item in enumerate(items, 1):
-            rows.append({"user_id": user, "parent_asin": item.item_id, "score": item.match_percent / 100,
-                         "rank": rank, "is_safe": item.safe_badge, "llm_used": item.llm_used,
-                         "reason": item.reason})
-        if number % 25 == 0:
-            done = sum(row["llm_used"] for row in per_user)
-            print(f"  {number}/{len(users)} users, LLM accepted for {done}", flush=True)
-    return (pd.DataFrame(rows, columns=["user_id", "parent_asin", "score", "rank", "is_safe", "llm_used", "reason"]),
-            pd.DataFrame(per_user))
+            sleep(60.0)
+            wait_s += 60.0
+    meta = {"compute_s": compute_s, "wait_s": wait_s, "latency_s": latency, "tries": tries,
+            "llm_used": used, "fallback_reason": reason, "requests": requests}
+    return items, meta
+
+
+def item_rows(user, items) -> list[dict]:
+    return [{"user_id": user, "parent_asin": item.item_id, "score": item.match_percent / 100, "rank": rank,
+             "is_safe": item.safe_badge, "llm_used": item.llm_used, "reason": item.reason}
+            for rank, item in enumerate(items, 1)]
+
+
+def run_pass(pipeline: RecommendationPipeline, checkpoint: TaskCheckpoint, use_llm: bool,
+             deadline_at: float | None, **kwargs) -> None:
+    pending = checkpoint.pending_users()
+    total = len(checkpoint.users)
+    if len(pending) < total:
+        print(f"  resuming {checkpoint.task}: {total - len(pending)}/{total} users already done", flush=True)
+    for user in pending:
+        items, meta = recommend_user(pipeline, user, use_llm, deadline_at=deadline_at, **kwargs)
+        checkpoint.add(user, item_rows(user, items), meta)
+        done = checkpoint.next_index
+        if done % 25 == 0 or done == total:
+            accepted = sum(entry["meta"]["llm_used"] for entry in checkpoint.journal_entries())
+            print(f"  {done}/{total} users, LLM accepted for {accepted}", flush=True)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", default=str(ROOT / "data" / "processed"))
     parser.add_argument("--output-dir", default=str(ROOT / "experiments" / "results"))
+    parser.add_argument("--checkpoint-dir", default=None, help="default: <output-dir>/checkpoints")
     parser.add_argument("--e1-users", type=int, default=2000, help="E1 sample the subset is drawn from")
     parser.add_argument("--users", type=int, default=200)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--llm-attempts", type=int, default=4, help="tries per user when the LLM falls back")
-    parser.add_argument("--llm-wait", type=float, default=65.0, help="seconds between tries (> breaker cooldown)")
+    parser.add_argument("--limit-users", type=int, default=None, help="only the first N users (resume checks)")
+    parser.add_argument("--deadline-hours", type=float, default=36.0,
+                        help="after this many hours from the E2 start, users still blocked by network/quota "
+                             "errors are finalized with the deterministic fallback")
+    parser.add_argument("--max-wait", type=float, default=900.0, help="longest pause between tries, s")
     args = parser.parse_args()
 
     # Experiment budget only: the store's daily rerank cap would stop the run at 200 calls.
@@ -193,6 +274,8 @@ def main() -> None:
     data = Path(args.data)
     train, _, test, products, profiles, users = load_data(data, args.seed, args.e1_users)
     users = sorted(np.random.default_rng(args.seed).choice(users, size=min(args.users, len(users)), replace=False).tolist(), key=str)
+    if args.limit_users:
+        users = users[:args.limit_users]
     test_users = test.loc[test.user_id.isin(users)].merge(profiles[["user_id", "allergen_groups", "pet_species"]],
                                                           on="user_id", how="left")
     pet_species = test_users.pet_species.map(SPECIES)
@@ -202,39 +285,67 @@ def main() -> None:
               "Вид товару збігається з видом тварини": pet_species.notna() & (pet_species.to_numpy() == item_species)}
     print(f"users={len(users)}; " + ", ".join(f"{name}: {int(mask.sum())}" for name, mask in groups.items()), flush=True)
 
-    install_fast_helpers()
-    embedder = ProductEmbedder(cache_path=data / "product_embeddings.npy")
-    extend_embedding_cache(embedder, products)
-    pipeline = RecommendationPipeline(train, products, profiles, llm_client=llm, product_embedder=embedder,
-                                      build_rag_index=False)
-    pipeline._product_embeddings()
-    pipeline.rag_index = rag_index(pipeline, data / "rag_index.pkl")
-
     output = Path(args.output_dir)
-    output.mkdir(parents=True, exist_ok=True)
-    (output / "recs").mkdir(exist_ok=True)
-    rows = []
-    for name, use_llm in (("Без LLM-переранжування", False), ("З LLM-переранжуванням", True)):
+    (output / "recs").mkdir(parents=True, exist_ok=True)
+    checkpoints = Path(args.checkpoint_dir) if args.checkpoint_dir else output / "checkpoints"
+    base_params = {"script": "run_e2_llm", "e1_users": args.e1_users, "n_users": args.users, "seed": args.seed,
+                   "limit_users": args.limit_users, "catalog_items": int(len(products)),
+                   "provider": get_settings().llm.provider, "model": llm.model, "temperature": 0}
+    passes = []
+    try:
+        for name, use_llm in (("Без LLM-переранжування", False), ("З LLM-переранжуванням", True)):
+            task = "e2_llm" if use_llm else "e2_no_llm"
+            passes.append((name, use_llm, TaskCheckpoint(checkpoints / task, task, users,
+                                                         {**base_params, "use_llm": use_llm},
+                                                         columns=E2_COLUMNS, fmt="jsonl")))
+    except CheckpointMismatch as exc:
+        print(f"STOP: {exc}", flush=True)
+        sys.exit(MISMATCH_EXIT_CODE)
+    # The deadline counts from the first start of E2 (kept in the first pass's progress.json).
+    e2_started = datetime.fromisoformat(passes[0][2].progress["first_started_at"]).timestamp()
+    deadline_at = e2_started + args.deadline_hours * 3600
+    print(f"E2 started {passes[0][2].progress['first_started_at']}; network/quota deadline "
+          f"{datetime.fromtimestamp(deadline_at):%Y-%m-%d %H:%M} ({args.deadline_hours:g} h)", flush=True)
+
+    pipeline = None
+    if not all(checkpoint.complete for *_, checkpoint in passes):
         started = time.perf_counter()
-        llm.records.clear()
-        recs, per_user = recommend(pipeline, users, use_llm, attempts=args.llm_attempts if use_llm else 1,
-                                   wait_s=args.llm_wait)
-        elapsed = time.perf_counter() - started
-        if use_llm:
-            pd.DataFrame(llm.records).to_csv(output / "recs" / f"E2_llm_requests_{args.users}_{args.seed}.csv",
-                                             index=False, encoding="utf-8-sig")
-        print(f"  {name}: {elapsed:.0f}s", flush=True)
-        # Lists are kept so paired tests (Wilcoxon) can be computed later.
-        (output / "recs").mkdir(exist_ok=True)
+        install_fast_helpers()
+        embedder = ProductEmbedder(cache_path=data / "product_embeddings.npy")
+        extend_embedding_cache(embedder, products)
+        pipeline = RecommendationPipeline(train, products, profiles, llm_client=llm, product_embedder=embedder,
+                                          build_rag_index=False)
+        pipeline._product_embeddings()
+        pipeline.rag_index = rag_index(pipeline, data / "rag_index.pkl")
+        for *_, checkpoint in passes:
+            if not checkpoint.complete:
+                checkpoint.record_setup(time.perf_counter() - started)
+
+    rows = []
+    for name, use_llm, checkpoint in passes:
+        if not checkpoint.complete:
+            run_pass(pipeline, checkpoint, use_llm, deadline_at if use_llm else None, max_wait_s=args.max_wait)
+        recs = checkpoint.rows()
+        metas = checkpoint.metas()
+        per_user = metas.drop(columns=["requests"])
+        timing = checkpoint.timing()
         stem = f"E2_{'llm' if use_llm else 'no_llm'}_{args.users}_{args.seed}"
-        recs.to_parquet(output / "recs" / f"{stem}.parquet", index=False)
-        per_user.to_csv(output / "recs" / f"{stem}_per_user.csv", index=False, encoding="utf-8-sig")
-        (output / "recs" / f"{stem}.time.json").write_text(json.dumps({"model": name, "run_s": elapsed}), encoding="utf-8")
-        recs = recs.merge(products[["parent_asin", "ingredients_text", "categories"]], on="parent_asin", how="left")
+        outputs = [output / "recs" / f"{stem}.parquet", output / "recs" / f"{stem}_per_user.csv",
+                   output / "recs" / f"{stem}.time.json"]
+        atomic_write_parquet(recs, outputs[0])
+        atomic_write_csv(per_user, outputs[1], index=False, encoding="utf-8-sig")
+        atomic_write_json(outputs[2], {"model": name, "run_s": timing["compute_s"], **timing})
+        if use_llm:
+            requests = pd.DataFrame([request for value in metas.requests for request in value])
+            outputs.append(output / "recs" / f"E2_llm_requests_{args.users}_{args.seed}.csv")
+            atomic_write_csv(requests, outputs[-1], index=False, encoding="utf-8-sig")
+        print(f"  {name}: {timing['compute_s']:.0f}s of computation, {timing['wait_s']:.0f}s waiting, "
+              f"{timing['resumes']} resumes", flush=True)
+        scored = recs.merge(products[["parent_asin", "ingredients_text", "categories"]], on="parent_asin", how="left")
         for group, mask in groups.items():
             group_users = test_users.loc[mask]
             ids = set(group_users.user_id)
-            result = evaluate(recs.loc[recs.user_id.isin(ids)], group_users, k=10,
+            result = evaluate(scored.loc[scored.user_id.isin(ids)], group_users, k=10,
                               output_path=output / "_scratch.csv").iloc[0]
             group_stats = per_user.loc[per_user.user_id.isin(ids)]
             rows.append({"Підвибірка": group, "Користувачів": len(ids), "Модель": name,
@@ -243,10 +354,14 @@ def main() -> None:
                          "LLM success": float(group_stats.llm_used.mean()),
                          "Latency, s": float(group_stats.latency_s.median())})
             print(json.dumps(rows[-1], ensure_ascii=False), flush=True)
+        checkpoint.outputs = outputs
 
     table = pd.DataFrame(rows)
-    table.to_csv(output / f"E2_llm_{args.users}.csv", index=False, encoding="utf-8-sig")
+    table_path = output / f"E2_llm_{args.users}.csv"
+    atomic_write_csv(table, table_path, index=False, encoding="utf-8-sig")
     (output / "_scratch.csv").unlink(missing_ok=True)
+    for *_, checkpoint in passes:
+        checkpoint.finish([*checkpoint.outputs, table_path])
     print(table.to_string(index=False))
 
 

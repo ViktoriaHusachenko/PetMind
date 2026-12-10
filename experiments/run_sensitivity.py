@@ -30,7 +30,9 @@ from scipy.stats import wilcoxon
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_e1  # noqa: E402  (adds src/ to sys.path)
-from run_e1 import ROOT, _pipeline_recs, extend_embedding_cache, install_fast_helpers, load_data  # noqa: E402
+from run_e1 import (ROOT, checkpointed_recs, extend_embedding_cache, install_fast_helpers, load_data,  # noqa: E402
+                    task_params)
+from checkpoint import atomic_write_csv, atomic_write_json, atomic_write_parquet  # noqa: E402
 
 import petmind.pipeline as core_pipeline  # noqa: E402
 from petmind.evaluate import evaluate  # noqa: E402
@@ -71,27 +73,42 @@ def run(args: argparse.Namespace) -> None:
     out = Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
     train, _, products, profiles, users = _load(Path(args.data), args.users, args.seed)
+    if args.limit_users:
+        users = users[:args.limit_users]
     options = _options(args.t_half, args.gamma1, args.gamma2)
     print(f"{args.name}: users={len(users)} options={options}", flush=True)
     install_fast_helpers()
-    started = time.perf_counter()
-    embedder = ProductEmbedder(cache_path=Path(args.data) / "product_embeddings.npy")
-    extend_embedding_cache(embedder, products)
-    pipeline = RecommendationPipeline(train, products, profiles, llm_client=None, product_embedder=embedder,
-                                      build_rag_index=False)
-    pipeline._product_embeddings()
-    setup_s = time.perf_counter() - started
-    started = time.perf_counter()
-    recs = _pipeline_recs(pipeline, users, options, use_llm=False)
-    recs_s = time.perf_counter() - started
-    recs.to_parquet(out / f"{args.name}_{args.users}_{args.seed}.parquet", index=False)
+
+    def setup() -> RecommendationPipeline:
+        embedder = ProductEmbedder(cache_path=Path(args.data) / "product_embeddings.npy")
+        extend_embedding_cache(embedder, products)
+        pipeline = RecommendationPipeline(train, products, profiles, llm_client=None, product_embedder=embedder,
+                                          build_rag_index=False)
+        pipeline._product_embeddings()
+        return pipeline
+
+    path = out / f"{args.name}_{args.users}_{args.seed}.parquet"
+    if path.exists():
+        print(f"{path.name} already exists", flush=True)
+        return
     total = options.gamma1 + options.gamma2
-    meta = {"name": args.name, "t_half_days": options.time_decay_half_life_days,
-            "gamma1": options.gamma1, "gamma2": options.gamma2,
-            "gamma1_effective": options.gamma1 / total, "gamma2_effective": options.gamma2 / total,
-            "users": len(users), "seed": args.seed, "setup_s": setup_s, "recommend_s": recs_s}
-    (out / f"{args.name}_{args.users}_{args.seed}.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print(json.dumps(meta), flush=True)
+
+    def write(recs: pd.DataFrame, timing: dict[str, Any]) -> None:
+        atomic_write_parquet(recs, path)
+        # recommend_s is computation only (no downtime); wall_s spans resumes after failures.
+        setup_s = next((value for value in timing["setup_s"] if value is not None), 0.0)
+        meta = {"name": args.name, "t_half_days": options.time_decay_half_life_days,
+                "gamma1": options.gamma1, "gamma2": options.gamma2,
+                "gamma1_effective": options.gamma1 / total, "gamma2_effective": options.gamma2 / total,
+                "users": len(users), "seed": args.seed, "setup_s": setup_s, "recommend_s": timing["compute_s"],
+                **{key: value for key, value in timing.items() if key not in ("compute_s", "setup_s")},
+                "setup_s_runs": timing["setup_s"]}
+        atomic_write_json(path.with_suffix(".json"), meta)
+        print(json.dumps(meta), flush=True)
+
+    checkpointed_recs(Path(args.checkpoint_dir) / f"sens_{args.name}", f"sens_{args.name}", users,
+                      task_params("run_sensitivity", args.name, options, args, products), setup, options,
+                      [path, path.with_suffix(".json")], write)
 
 
 def _per_user_ndcg(recs: pd.DataFrame, truth: pd.DataFrame, users: list[Any]) -> np.ndarray:
@@ -163,10 +180,10 @@ def summarize(args: argparse.Namespace) -> None:
         row["Wilcoxon p, точний"] = float(wilcoxon(own, base, method="exact").pvalue) if changed else 1.0
     (out / "_scratch.csv").unlink(missing_ok=True)
     table = pd.DataFrame(rows)
-    table.to_csv(ROOT / "experiments" / "results" / "sensitivity_t_half_gamma.csv", index=False, encoding="utf-8-sig")
-    pd.DataFrame({f"{split}|{name}": values for (split, name), values in per_user.items()
-                  if len(values) == len(users)}).assign(user_id=users).to_csv(
-        out / "per_user_ndcg.csv", index=False, encoding="utf-8-sig")
+    atomic_write_csv(table, Path(args.summary_csv), index=False, encoding="utf-8-sig")
+    atomic_write_csv(pd.DataFrame({f"{split}|{name}": values for (split, name), values in per_user.items()
+                                   if len(values) == len(users)}).assign(user_id=users),
+                     out / "per_user_ndcg.csv", index=False, encoding="utf-8-sig")
     print(table.to_string(index=False))
 
 
@@ -181,6 +198,9 @@ def main() -> None:
     parser.add_argument("--output-dir", default=str(ROOT / "experiments" / "results" / "sensitivity"))
     parser.add_argument("--users", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--checkpoint-dir", default=str(ROOT / "experiments" / "results" / "checkpoints"))
+    parser.add_argument("--summary-csv", default=str(ROOT / "experiments" / "results" / "sensitivity_t_half_gamma.csv"))
+    parser.add_argument("--limit-users", type=int, default=None, help="only the first N users (resume checks)")
     args = parser.parse_args()
     run(args) if args.command == "run" else summarize(args)
 
