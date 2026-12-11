@@ -1,0 +1,12 @@
+{
+  "name": "g50_50",
+  "t_half_days": 90.0,
+  "gamma1": 0.5,
+  "gamma2": 0.5,
+  "gamma1_effective": 0.5,
+  "gamma2_effective": 0.5,
+  "users": 2000,
+  "seed": 42,
+  "setup_s": 23.43875449999905,
+  "recommend_s": 1708.6887862000003
+}

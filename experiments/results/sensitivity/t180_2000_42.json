@@ -1,12 +1,20 @@
 {
-  "name": "t180",
-  "t_half_days": 180.0,
-  "gamma1": 0.4,
-  "gamma2": 0.3,
-  "gamma1_effective": 0.5714285714285715,
-  "gamma2_effective": 0.4285714285714286,
-  "users": 2000,
-  "seed": 42,
-  "setup_s": 47.33515859999898,
-  "recommend_s": 1727.2426247999974
+ "name": "t180",
+ "t_half_days": 180.0,
+ "gamma1": 0.4,
+ "gamma2": 0.3,
+ "gamma1_effective": 0.5714285714285715,
+ "gamma2_effective": 0.4285714285714286,
+ "users": 2000,
+ "seed": 42,
+ "setup_s": 24.425219099997776,
+ "recommend_s": 1338.9564497006359,
+ "wait_s": 0.0,
+ "wall_s": 1364.991455,
+ "first_started_at": "2026-12-11T15:11:00+02:00",
+ "resumes": 0,
+ "runs": 1,
+ "setup_s_runs": [
+  24.425219099997776
+ ]
 }

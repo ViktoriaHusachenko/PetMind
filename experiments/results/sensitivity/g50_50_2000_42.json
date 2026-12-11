@@ -1,12 +1,20 @@
 {
-  "name": "g50_50",
-  "t_half_days": 90.0,
-  "gamma1": 0.5,
-  "gamma2": 0.5,
-  "gamma1_effective": 0.5,
-  "gamma2_effective": 0.5,
-  "users": 2000,
-  "seed": 42,
-  "setup_s": 23.43875449999905,
-  "recommend_s": 1708.6887862000003
+ "name": "g50_50",
+ "t_half_days": 90.0,
+ "gamma1": 0.5,
+ "gamma2": 0.5,
+ "gamma1_effective": 0.5,
+ "gamma2_effective": 0.5,
+ "users": 2000,
+ "seed": 42,
+ "setup_s": 21.372657200001413,
+ "recommend_s": 1252.9044985005166,
+ "wait_s": 0.0,
+ "wall_s": 1274.999918,
+ "first_started_at": "2026-12-11T15:56:27+02:00",
+ "resumes": 0,
+ "runs": 1,
+ "setup_s_runs": [
+  21.372657200001413
+ ]
 }

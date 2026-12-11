@@ -1,0 +1,14 @@
+{
+  "modules": 23,
+  "functions": 137,
+  "cases": 226,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 1,
+  "time_s": 16.3,
+  "skipped_reasons": [
+    "tests.test_backend_migration::test_alembic_migration_and_pgvector_cosine_search — TEST_DATABASE_URL must point to a disposable PostgreSQL 16 + pgvector database"
+  ],
+  "pytest_tail": "225 passed, 1 skipped in 16.32s",
+  "passed": 225
+}

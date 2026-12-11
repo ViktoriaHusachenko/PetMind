@@ -1,0 +1,2931 @@
+{
+  "v2": {
+    "users": 2000,
+    "groups": {
+      "all": 2000,
+      "species_match": 1288,
+      "history_3_5": 1184,
+      "history_6_plus": 816
+    },
+    "group_share": {
+      "all": 1.0,
+      "species_match": 0.644,
+      "history_3_5": 0.592,
+      "history_6_plus": 0.408
+    },
+    "species_match_reasons": {
+      "species_match": 1288,
+      "pet_species_unknown": 218,
+      "item_species_differs": 309,
+      "item_species_unknown": 185,
+      "outside_subset_total": 712
+    },
+    "models": {
+      "Popularity": {
+        "all": {
+          "Precision@K": 0.001,
+          "Recall@K": 0.01,
+          "NDCG@K": 0.005584880390313655,
+          "HR@K": 0.01,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 0.724,
+          "Unknown@K": 1.0,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 0.0,
+          "Unknown@K_allergic": 1.0,
+          "allergic_users": 552.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.006586169045005488,
+          "Diversity": 0.7184104629629631,
+          "hits": 20
+        },
+        "species_match": {
+          "Precision@K": 0.0012422360248447205,
+          "Recall@K": 0.012422360248447204,
+          "NDCG@K": 0.007112542367948868,
+          "HR@K": 0.012422360248447204,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 0.7228260869565217,
+          "Unknown@K": 1.0,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 0.0,
+          "Unknown@K_allergic": 1.0,
+          "allergic_users": 357.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.008333333333333333,
+          "Diversity": 0.7186703679056163,
+          "hits": 16
+        },
+        "history_3_5": {
+          "Precision@K": 0.001097972972972973,
+          "Recall@K": 0.01097972972972973,
+          "NDCG@K": 0.006084356386298063,
+          "HR@K": 0.01097972972972973,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 0.7128378378378378,
+          "Unknown@K": 1.0,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 0.0,
+          "Unknown@K_allergic": 1.0,
+          "allergic_users": 340.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.008100810081008101,
+          "Diversity": 0.7180769608894609,
+          "hits": 13
+        },
+        "history_6_plus": {
+          "Precision@K": 0.000857843137254902,
+          "Recall@K": 0.00857843137254902,
+          "NDCG@K": 0.004860150513787258,
+          "HR@K": 0.00857843137254902,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 0.7401960784313726,
+          "Unknown@K": 1.0,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 0.0,
+          "Unknown@K_allergic": 1.0,
+          "allergic_users": 212.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.006418485237483954,
+          "Diversity": 0.7188943679323583,
+          "hits": 7
+        },
+        "build_s": 0.44664099998772144,
+        "s_per_user": 0.0002233204999938607
+      },
+      "ItemKNN": {
+        "all": {
+          "Precision@K": 0.00025,
+          "Recall@K": 0.0025,
+          "NDCG@K": 0.001544585245627406,
+          "HR@K": 0.0025,
+          "Safety@K": 0.9836703741152679,
+          "Safety@K_strict": 0.7312942366026289,
+          "Unknown@K": 0.922366868891136,
+          "Safety@K_allergic": 0.9404059040590407,
+          "Safety@K_strict_allergic": 0.019372693726937274,
+          "Unknown@K_allergic": 0.9210332103321034,
+          "allergic_users": 542.0,
+          "EmptyList@K": 0.011,
+          "ShortList@K": 0.0245,
+          "MeanListLength": 9.8185,
+          "Coverage": 0.16739846322722282,
+          "Diversity": 0.7244938577515144,
+          "hits": 5
+        },
+        "species_match": {
+          "Precision@K": 0.00023291925465838512,
+          "Recall@K": 0.002329192546583851,
+          "NDCG@K": 0.0018531465894678118,
+          "HR@K": 0.002329192546583851,
+          "Safety@K": 0.98432757718472,
+          "Safety@K_strict": 0.7314756671899529,
+          "Unknown@K": 0.9247514390371532,
+          "Safety@K_allergic": 0.9427889207258836,
+          "Safety@K_strict_allergic": 0.01977077363896848,
+          "Unknown@K_allergic": 0.923018147086915,
+          "allergic_users": 349.0,
+          "EmptyList@K": 0.010869565217391304,
+          "ShortList@K": 0.020186335403726708,
+          "MeanListLength": 9.83695652173913,
+          "Coverage": 0.13083333333333333,
+          "Diversity": 0.7231192665158246,
+          "hits": 3
+        },
+        "history_3_5": {
+          "Precision@K": 0.0004222972972972973,
+          "Recall@K": 0.004222972972972973,
+          "NDCG@K": 0.0026090966986949426,
+          "HR@K": 0.004222972972972973,
+          "Safety@K": 0.9824440619621344,
+          "Safety@K_strict": 0.7203098106712564,
+          "Unknown@K": 0.9200014343086631,
+          "Safety@K_allergic": 0.9381818181818182,
+          "Safety@K_strict_allergic": 0.015151515151515152,
+          "Unknown@K_allergic": 0.9230303030303031,
+          "allergic_users": 330.0,
+          "EmptyList@K": 0.018581081081081082,
+          "ShortList@K": 0.04054054054054054,
+          "MeanListLength": 9.69847972972973,
+          "Coverage": 0.11341134113411341,
+          "Diversity": 0.7248282427488076,
+          "hits": 5
+        },
+        "history_6_plus": {
+          "Precision@K": 0.0,
+          "Recall@K": 0.0,
+          "NDCG@K": 0.0,
+          "HR@K": 0.0,
+          "Safety@K": 0.9854166666666667,
+          "Safety@K_strict": 0.7469362745098039,
+          "Unknown@K": 0.9257352941176472,
+          "Safety@K_allergic": 0.943867924528302,
+          "Safety@K_strict_allergic": 0.025943396226415096,
+          "Unknown@K_allergic": 0.9179245283018869,
+          "allergic_users": 212.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0012254901960784314,
+          "MeanListLength": 9.992647058823529,
+          "Coverage": 0.0834403080872914,
+          "Diversity": 0.724025175440077,
+          "hits": 0
+        },
+        "build_s": 11.296999900136143,
+        "s_per_user": 0.0056484999500680715
+      },
+      "Content (TF-IDF)": {
+        "all": {
+          "Precision@K": 0.0013,
+          "Recall@K": 0.013,
+          "NDCG@K": 0.007032978588007454,
+          "HR@K": 0.013,
+          "Safety@K": 0.987,
+          "Safety@K_strict": 0.7367999999999999,
+          "Unknown@K": 0.91155,
+          "Safety@K_allergic": 0.9528985507246377,
+          "Safety@K_strict_allergic": 0.0463768115942029,
+          "Unknown@K_allergic": 0.9065217391304348,
+          "allergic_users": 552.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.34851811196487376,
+          "Diversity": 0.4121902292768959,
+          "hits": 26
+        },
+        "species_match": {
+          "Precision@K": 0.0014751552795031055,
+          "Recall@K": 0.014751552795031056,
+          "NDCG@K": 0.008108353273574292,
+          "HR@K": 0.014751552795031056,
+          "Safety@K": 0.9861801242236024,
+          "Safety@K_strict": 0.7330745341614906,
+          "Unknown@K": 0.9197204968944098,
+          "Safety@K_allergic": 0.9501400560224091,
+          "Safety@K_strict_allergic": 0.03697478991596639,
+          "Unknown@K_allergic": 0.9131652661064426,
+          "allergic_users": 357.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.3125,
+          "Diversity": 0.40978280039874243,
+          "hits": 19
+        },
+        "history_3_5": {
+          "Precision@K": 0.0014358108108108107,
+          "Recall@K": 0.014358108108108109,
+          "NDCG@K": 0.007898161889532587,
+          "HR@K": 0.014358108108108109,
+          "Safety@K": 0.9852195945945946,
+          "Safety@K_strict": 0.7241554054054054,
+          "Unknown@K": 0.9131756756756757,
+          "Safety@K_allergic": 0.9485294117647058,
+          "Safety@K_strict_allergic": 0.039411764705882354,
+          "Unknown@K_allergic": 0.9091176470588236,
+          "allergic_users": 340.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.29792979297929795,
+          "Diversity": 0.4087415391582059,
+          "hits": 17
+        },
+        "history_6_plus": {
+          "Precision@K": 0.0011029411764705882,
+          "Recall@K": 0.011029411764705883,
+          "NDCG@K": 0.005777614581872946,
+          "HR@K": 0.011029411764705883,
+          "Safety@K": 0.9895833333333334,
+          "Safety@K_strict": 0.7551470588235295,
+          "Unknown@K": 0.9091911764705883,
+          "Safety@K_allergic": 0.9599056603773585,
+          "Safety@K_strict_allergic": 0.05754716981132075,
+          "Unknown@K_allergic": 0.9023584905660378,
+          "allergic_users": 212.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.17329910141206675,
+          "Diversity": 0.41719421101774046,
+          "hits": 9
+        },
+        "build_s": 173.1541724000126,
+        "s_per_user": 0.0865770862000063
+      },
+      "ALS": {
+        "all": {
+          "Precision@K": 0.0016,
+          "Recall@K": 0.016,
+          "NDCG@K": 0.00814438017877409,
+          "HR@K": 0.016,
+          "Safety@K": 0.9953500000000001,
+          "Safety@K_strict": 0.72525,
+          "Unknown@K": 0.9777,
+          "Safety@K_allergic": 0.9831521739130435,
+          "Safety@K_strict_allergic": 0.004528985507246377,
+          "Unknown@K_allergic": 0.9786231884057972,
+          "allergic_users": 552.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.13995609220636662,
+          "Diversity": 0.6915659920634922,
+          "hits": 32
+        },
+        "species_match": {
+          "Precision@K": 0.0017857142857142859,
+          "Recall@K": 0.017857142857142856,
+          "NDCG@K": 0.00918702296945266,
+          "HR@K": 0.017857142857142856,
+          "Safety@K": 0.9954968944099377,
+          "Safety@K_strict": 0.7243788819875776,
+          "Unknown@K": 0.9783385093167702,
+          "Safety@K_allergic": 0.9837535014005604,
+          "Safety@K_strict_allergic": 0.0056022408963585435,
+          "Unknown@K_allergic": 0.9781512605042018,
+          "allergic_users": 357.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.155,
+          "Diversity": 0.6898451312892306,
+          "hits": 23
+        },
+        "history_3_5": {
+          "Precision@K": 0.0015202702702702704,
+          "Recall@K": 0.015202702702702704,
+          "NDCG@K": 0.007633962267760351,
+          "HR@K": 0.015202702702702704,
+          "Safety@K": 0.9951858108108108,
+          "Safety@K_strict": 0.7141047297297297,
+          "Unknown@K": 0.9776182432432434,
+          "Safety@K_allergic": 0.9832352941176469,
+          "Safety@K_strict_allergic": 0.004411764705882353,
+          "Unknown@K_allergic": 0.9788235294117649,
+          "allergic_users": 340.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.14581458145814583,
+          "Diversity": 0.6913846063325231,
+          "hits": 18
+        },
+        "history_6_plus": {
+          "Precision@K": 0.001715686274509804,
+          "Recall@K": 0.01715686274509804,
+          "NDCG@K": 0.008884986559460692,
+          "HR@K": 0.01715686274509804,
+          "Safety@K": 0.9955882352941174,
+          "Safety@K_strict": 0.741421568627451,
+          "Unknown@K": 0.9778186274509805,
+          "Safety@K_allergic": 0.9830188679245284,
+          "Safety@K_strict_allergic": 0.0047169811320754715,
+          "Unknown@K_allergic": 0.9783018867924529,
+          "allergic_users": 212.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.1245186136071887,
+          "Diversity": 0.6918291792025453,
+          "hits": 14
+        },
+        "build_s": 112.89360240008682,
+        "s_per_user": 0.05644680120004341
+      },
+      "BPR": {
+        "all": {
+          "Precision@K": 0.00030000000000000003,
+          "Recall@K": 0.003,
+          "NDCG@K": 0.0013970351117724863,
+          "HR@K": 0.003,
+          "Safety@K": 0.9883,
+          "Safety@K_strict": 0.7295999999999999,
+          "Unknown@K": 0.9375500000000001,
+          "Safety@K_allergic": 0.957608695652174,
+          "Safety@K_strict_allergic": 0.02028985507246377,
+          "Unknown@K_allergic": 0.9373188405797103,
+          "allergic_users": 552.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.27716794731064764,
+          "Diversity": 0.7765007671957671,
+          "hits": 6
+        },
+        "species_match": {
+          "Precision@K": 0.00038819875776397513,
+          "Recall@K": 0.0038819875776397515,
+          "NDCG@K": 0.0018927508046870727,
+          "HR@K": 0.0038819875776397515,
+          "Safety@K": 0.9880434782608695,
+          "Safety@K_strict": 0.728416149068323,
+          "Unknown@K": 0.9372670807453418,
+          "Safety@K_allergic": 0.9568627450980393,
+          "Safety@K_strict_allergic": 0.020168067226890758,
+          "Unknown@K_allergic": 0.9366946778711486,
+          "allergic_users": 357.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.245,
+          "Diversity": 0.7774770572480201,
+          "hits": 5
+        },
+        "history_3_5": {
+          "Precision@K": 0.00033783783783783786,
+          "Recall@K": 0.0033783783783783786,
+          "NDCG@K": 0.0012144113483420183,
+          "HR@K": 0.0033783783783783786,
+          "Safety@K": 0.9877533783783784,
+          "Safety@K_strict": 0.7178209459459459,
+          "Unknown@K": 0.9378378378378379,
+          "Safety@K_allergic": 0.9573529411764707,
+          "Safety@K_strict_allergic": 0.01735294117647059,
+          "Unknown@K_allergic": 0.9400000000000001,
+          "allergic_users": 340.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.23672367236723674,
+          "Diversity": 0.7760779604008771,
+          "hits": 4
+        },
+        "history_6_plus": {
+          "Precision@K": 0.00024509803921568627,
+          "Recall@K": 0.0024509803921568627,
+          "NDCG@K": 0.0016620186116519879,
+          "HR@K": 0.0024509803921568627,
+          "Safety@K": 0.989093137254902,
+          "Safety@K_strict": 0.7466911764705884,
+          "Unknown@K": 0.9371323529411765,
+          "Safety@K_allergic": 0.9580188679245284,
+          "Safety@K_strict_allergic": 0.025000000000000005,
+          "Unknown@K_allergic": 0.9330188679245285,
+          "allergic_users": 212.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.18356867779204109,
+          "Diversity": 0.7771142515648236,
+          "hits": 2
+        },
+        "build_s": 137.11764699988998,
+        "s_per_user": 0.06855882349994499
+      },
+      "Запропонований метод (без LLM-переранжування)": {
+        "all": {
+          "Precision@K": 0.00055,
+          "Recall@K": 0.0055,
+          "NDCG@K": 0.002457366029118157,
+          "HR@K": 0.0055,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.6706748466257667,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 182.0,
+          "EmptyList@K": 0.185,
+          "ShortList@K": 0.2655,
+          "MeanListLength": 7.5315,
+          "Coverage": 0.36443468715697036,
+          "Diversity": 0.5072747409168321,
+          "hits": 11
+        },
+        "species_match": {
+          "Precision@K": 0.0006987577639751554,
+          "Recall@K": 0.006987577639751553,
+          "NDCG@K": 0.003151028626652401,
+          "HR@K": 0.006987577639751553,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.6964559386973179,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 113.0,
+          "EmptyList@K": 0.18944099378881987,
+          "ShortList@K": 0.27096273291925466,
+          "MeanListLength": 7.4728260869565215,
+          "Coverage": 0.3433333333333333,
+          "Diversity": 0.48952356887093507,
+          "hits": 9
+        },
+        "history_3_5": {
+          "Precision@K": 0.0007601351351351352,
+          "Recall@K": 0.007601351351351352,
+          "NDCG@K": 0.003039921605954886,
+          "HR@K": 0.007601351351351352,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.6668085106382979,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 96.0,
+          "EmptyList@K": 0.20608108108108109,
+          "ShortList@K": 0.2778716216216216,
+          "MeanListLength": 7.367398648648648,
+          "Coverage": 0.2556255625562556,
+          "Diversity": 0.4739456128274623,
+          "hits": 9
+        },
+        "history_6_plus": {
+          "Precision@K": 0.00024509803921568627,
+          "Recall@K": 0.0024509803921568627,
+          "NDCG@K": 0.0016120893097864325,
+          "HR@K": 0.0024509803921568627,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.6759420289855073,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 86.0,
+          "EmptyList@K": 0.15441176470588236,
+          "ShortList@K": 0.24754901960784315,
+          "MeanListLength": 7.769607843137255,
+          "Coverage": 0.2220795892169448,
+          "Diversity": 0.5534493087649324,
+          "hits": 2
+        },
+        "build_s": 2031.8894034000114,
+        "s_per_user": 1.0159447017000056
+      },
+      "λ = 0 (без часового згасання)": {
+        "all": {
+          "Precision@K": 0.00035,
+          "Recall@K": 0.0035,
+          "NDCG@K": 0.0012082341915980966,
+          "HR@K": 0.0035,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.6004146919431279,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 240.0,
+          "EmptyList@K": 0.156,
+          "ShortList@K": 0.2575,
+          "MeanListLength": 7.6665,
+          "Coverage": 0.35510428100987923,
+          "Diversity": 0.5439024795640647,
+          "hits": 7
+        },
+        "species_match": {
+          "Precision@K": 0.00046583850931677023,
+          "Recall@K": 0.004658385093167702,
+          "NDCG@K": 0.0015995816739814994,
+          "HR@K": 0.004658385093167702,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.6321658986175116,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 154.0,
+          "EmptyList@K": 0.15760869565217392,
+          "ShortList@K": 0.26319875776397517,
+          "MeanListLength": 7.611024844720497,
+          "Coverage": 0.345,
+          "Diversity": 0.5341605571335144,
+          "hits": 6
+        },
+        "history_3_5": {
+          "Precision@K": 0.0005912162162162161,
+          "Recall@K": 0.0059121621621621625,
+          "NDCG@K": 0.002040936134456244,
+          "HR@K": 0.0059121621621621625,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.5985477178423236,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 120.0,
+          "EmptyList@K": 0.1858108108108108,
+          "ShortList@K": 0.27364864864864863,
+          "MeanListLength": 7.462837837837838,
+          "Coverage": 0.2565256525652565,
+          "Diversity": 0.5134434408985009,
+          "hits": 7
+        },
+        "history_6_plus": {
+          "Precision@K": 0.0,
+          "Recall@K": 0.0,
+          "NDCG@K": 0.0,
+          "HR@K": 0.0,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.6029005524861878,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 120.0,
+          "EmptyList@K": 0.11274509803921569,
+          "ShortList@K": 0.2340686274509804,
+          "MeanListLength": 7.9620098039215685,
+          "Coverage": 0.21951219512195122,
+          "Diversity": 0.5856198147433724,
+          "hits": 0
+        },
+        "build_s": 2091.141532600159,
+        "s_per_user": 1.0455707663000795
+      },
+      "γ2 = 0 з фільтром": {
+        "all": {
+          "Precision@K": 0.00055,
+          "Recall@K": 0.0055,
+          "NDCG@K": 0.002311097835647675,
+          "HR@K": 0.0055,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.8224539877300614,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 182.0,
+          "EmptyList@K": 0.185,
+          "ShortList@K": 0.2655,
+          "MeanListLength": 7.5315,
+          "Coverage": 0.3880351262349067,
+          "Diversity": 0.49576232862082326,
+          "hits": 11
+        },
+        "species_match": {
+          "Precision@K": 0.0006987577639751553,
+          "Recall@K": 0.006987577639751553,
+          "NDCG@K": 0.002923904102629912,
+          "HR@K": 0.006987577639751553,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.8331417624521074,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 113.0,
+          "EmptyList@K": 0.18944099378881987,
+          "ShortList@K": 0.27096273291925466,
+          "MeanListLength": 7.4728260869565215,
+          "Coverage": 0.36583333333333334,
+          "Diversity": 0.48095574822709725,
+          "hits": 9
+        },
+        "history_3_5": {
+          "Precision@K": 0.0008445945945945946,
+          "Recall@K": 0.008445945945945946,
+          "NDCG@K": 0.0036223499476030537,
+          "HR@K": 0.008445945945945946,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.8251063829787234,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 96.0,
+          "EmptyList@K": 0.20608108108108109,
+          "ShortList@K": 0.2778716216216216,
+          "MeanListLength": 7.367398648648648,
+          "Coverage": 0.27542754275427545,
+          "Diversity": 0.4548640279640255,
+          "hits": 10
+        },
+        "history_6_plus": {
+          "Precision@K": 0.00012254901960784314,
+          "Recall@K": 0.0012254901960784314,
+          "NDCG@K": 0.00040849673202614375,
+          "HR@K": 0.0012254901960784314,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.8188405797101449,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 86.0,
+          "EmptyList@K": 0.15441176470588236,
+          "ShortList@K": 0.24754901960784315,
+          "MeanListLength": 7.769607843137255,
+          "Coverage": 0.23491655969191272,
+          "Diversity": 0.5524233175757556,
+          "hits": 1
+        },
+        "build_s": 2484.1601338000037,
+        "s_per_user": 1.2420800669000018
+      },
+      "μ = 1 (без MMR)": {
+        "all": {
+          "Precision@K": 0.0005,
+          "Recall@K": 0.005,
+          "NDCG@K": 0.0024137700798810514,
+          "HR@K": 0.005,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.6677300613496933,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 182.0,
+          "EmptyList@K": 0.185,
+          "ShortList@K": 0.2655,
+          "MeanListLength": 7.5315,
+          "Coverage": 0.362788144895719,
+          "Diversity": 0.47799961237648975,
+          "hits": 10
+        },
+        "species_match": {
+          "Precision@K": 0.0006211180124223603,
+          "Recall@K": 0.006211180124223602,
+          "NDCG@K": 0.0030833330533028575,
+          "HR@K": 0.006211180124223602,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.692816091954023,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 113.0,
+          "EmptyList@K": 0.18944099378881987,
+          "ShortList@K": 0.27096273291925466,
+          "MeanListLength": 7.4728260869565215,
+          "Coverage": 0.335,
+          "Diversity": 0.46066225618972256,
+          "hits": 8
+        },
+        "history_3_5": {
+          "Precision@K": 0.0006756756756756757,
+          "Recall@K": 0.006756756756756757,
+          "NDCG@K": 0.0029511881979972718,
+          "HR@K": 0.006756756756756757,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.6655319148936171,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 96.0,
+          "EmptyList@K": 0.20608108108108109,
+          "ShortList@K": 0.2778716216216216,
+          "MeanListLength": 7.367398648648648,
+          "Coverage": 0.25742574257425743,
+          "Diversity": 0.4419894650558456,
+          "hits": 8
+        },
+        "history_6_plus": {
+          "Precision@K": 0.00024509803921568627,
+          "Recall@K": 0.0024509803921568627,
+          "NDCG@K": 0.001633986928104575,
+          "HR@K": 0.0024509803921568627,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.6707246376811594,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 86.0,
+          "EmptyList@K": 0.15441176470588236,
+          "ShortList@K": 0.24754901960784315,
+          "MeanListLength": 7.769607843137255,
+          "Coverage": 0.2092426187419769,
+          "Diversity": 0.5278884959445989,
+          "hits": 2
+        },
+        "build_s": 2335.9056059001014,
+        "s_per_user": 1.1679528029500508
+      }
+    },
+    "tests": {
+      "Popularity": {
+        "delta_percent": -55.99966593053307,
+        "changed_users": 31,
+        "better": 11,
+        "worse": 20,
+        "p_approx": 0.08577403128449558,
+        "p_exact": 0.09026811271905899,
+        "species_match": {
+          "changed_users": 25,
+          "better": 9,
+          "worse": 16,
+          "p_approx": 0.08935136606104067,
+          "p_exact": 0.09573346376419067
+        },
+        "history_3_5": {
+          "changed_users": 22,
+          "better": 9,
+          "worse": 13,
+          "p_approx": 0.2617096951025316,
+          "p_exact": 0.27562665939331055
+        },
+        "history_6_plus": {
+          "changed_users": 9,
+          "better": 2,
+          "worse": 7,
+          "p_approx": 0.15295273384413882,
+          "p_exact": 0.203125
+        }
+      },
+      "ItemKNN": {
+        "delta_percent": 59.09552652239547,
+        "changed_users": 13,
+        "better": 10,
+        "worse": 3,
+        "p_approx": 0.3268410954384985,
+        "p_exact": 0.375732421875,
+        "species_match": {
+          "changed_users": 10,
+          "better": 8,
+          "worse": 2,
+          "p_approx": 0.3064875566150794,
+          "p_exact": 0.375
+        },
+        "history_3_5": {
+          "changed_users": 11,
+          "better": 8,
+          "worse": 3,
+          "p_approx": 0.6556854020852556,
+          "p_exact": 0.7001953125
+        },
+        "history_6_plus": {
+          "changed_users": 2,
+          "better": 2,
+          "worse": 0,
+          "p_approx": 0.17971249487899976,
+          "p_exact": 0.5
+        }
+      },
+      "Content (TF-IDF)": {
+        "delta_percent": -65.0593841802899,
+        "changed_users": 31,
+        "better": 8,
+        "worse": 23,
+        "p_approx": 0.002582537212537986,
+        "p_exact": 0.0020003607496619225,
+        "species_match": {
+          "changed_users": 24,
+          "better": 7,
+          "worse": 17,
+          "p_approx": 0.016860247812872677,
+          "p_exact": 0.016406655311584473
+        },
+        "history_3_5": {
+          "changed_users": 20,
+          "better": 6,
+          "worse": 14,
+          "p_approx": 0.021381638388032278,
+          "p_exact": 0.021484375
+        },
+        "history_6_plus": {
+          "changed_users": 11,
+          "better": 2,
+          "worse": 9,
+          "p_approx": 0.05471931313940773,
+          "p_exact": 0.0673828125
+        }
+      },
+      "ALS": {
+        "delta_percent": -69.82746415101604,
+        "changed_users": 41,
+        "better": 9,
+        "worse": 32,
+        "p_approx": 0.0014074315916189173,
+        "p_exact": 0.001076426800864283,
+        "species_match": {
+          "changed_users": 30,
+          "better": 7,
+          "worse": 23,
+          "p_approx": 0.013860972196938388,
+          "p_exact": 0.01283373311161995
+        },
+        "history_3_5": {
+          "changed_users": 26,
+          "better": 8,
+          "worse": 18,
+          "p_approx": 0.022628234984601148,
+          "p_exact": 0.021971672773361206
+        },
+        "history_6_plus": {
+          "changed_users": 15,
+          "better": 1,
+          "worse": 14,
+          "p_approx": 0.00884707036445663,
+          "p_exact": 0.0067138671875
+        }
+      },
+      "BPR": {
+        "delta_percent": 75.89865912535136,
+        "changed_users": 17,
+        "better": 11,
+        "worse": 6,
+        "p_approx": 0.17571217565537234,
+        "p_exact": 0.190093994140625,
+        "species_match": {
+          "changed_users": 14,
+          "better": 9,
+          "worse": 5,
+          "p_approx": 0.23111888182431528,
+          "p_exact": 0.267578125
+        },
+        "history_3_5": {
+          "changed_users": 13,
+          "better": 9,
+          "worse": 4,
+          "p_approx": 0.062327762294585955,
+          "p_exact": 0.068115234375
+        },
+        "history_6_plus": {
+          "changed_users": 4,
+          "better": 2,
+          "worse": 2,
+          "p_approx": 0.8539232992870668,
+          "p_exact": 1.0
+        }
+      }
+    },
+    "ablations": {
+      "λ = 0 (без часового згасання)": {
+        "all": {
+          "NDCG": 0.0012082341915980966,
+          "C_k_percent": 50.832143958965695
+        },
+        "species_match": {
+          "NDCG": 0.0015995816739814994,
+          "C_k_percent": 49.236206220034646
+        },
+        "history_3_5": {
+          "NDCG": 0.002040936134456244,
+          "C_k_percent": 32.86221162880434
+        },
+        "history_6_plus": {
+          "NDCG": 0.0,
+          "C_k_percent": 100.0
+        },
+        "wilcoxon_vs_full": {
+          "changed_users": 9,
+          "better": 8,
+          "worse": 1,
+          "p_approx": 0.04980366802257659,
+          "p_exact": 0.0546875
+        }
+      },
+      "γ2 = 0 з фільтром": {
+        "all": {
+          "NDCG": 0.002311097835647675,
+          "C_k_percent": 5.952234699157592
+        },
+        "species_match": {
+          "NDCG": 0.002923904102629912,
+          "C_k_percent": 7.207948607683143
+        },
+        "history_3_5": {
+          "NDCG": 0.0036223499476030537,
+          "C_k_percent": -19.15932109917742
+        },
+        "history_6_plus": {
+          "NDCG": 0.00040849673202614375,
+          "C_k_percent": 74.66041555227105
+        },
+        "wilcoxon_vs_full": {
+          "changed_users": 8,
+          "better": 1,
+          "worse": 7,
+          "p_approx": 0.16142946236708333,
+          "p_exact": 0.1953125
+        }
+      },
+      "μ = 1 (без MMR)": {
+        "all": {
+          "NDCG": 0.0024137700798810514,
+          "C_k_percent": 1.7740926146338198
+        },
+        "species_match": {
+          "NDCG": 0.0030833330533028575,
+          "C_k_percent": 2.1483642762542035
+        },
+        "history_3_5": {
+          "NDCG": 0.0029511881979972718,
+          "C_k_percent": 2.9189373760097967
+        },
+        "history_6_plus": {
+          "NDCG": 0.001633986928104575,
+          "C_k_percent": -1.3583377909157788
+        },
+        "wilcoxon_vs_full": {
+          "changed_users": 7,
+          "better": 2,
+          "worse": 5,
+          "p_approx": 0.4460595493707439,
+          "p_exact": 0.578125
+        }
+      }
+    },
+    "E2": {
+      "rows": [
+        {
+          "Підвибірка": "Усі користувачі",
+          "Користувачів": 200,
+          "Модель": "Без LLM-переранжування",
+          "Precision@K": 0.001,
+          "Recall@K": 0.01,
+          "NDCG@K": 0.0041666666666666,
+          "HR@K": 0.01,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.6841772151898734,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "EmptyList@K": 0.21,
+          "ShortList@K": 0.265,
+          "MeanListLength": 7.45,
+          "Coverage": 0.100502512562814,
+          "Diversity": 0.5025036695424386,
+          "Алергічних користувачів": 15,
+          "LLM success": 0.0,
+          "Latency, s": 1.031841150004766
+        },
+        {
+          "Підвибірка": "Вид товару збігається з видом тварини",
+          "Користувачів": 125,
+          "Модель": "Без LLM-переранжування",
+          "Precision@K": 0.0008,
+          "Recall@K": 0.008,
+          "NDCG@K": 0.0026666666666666,
+          "HR@K": 0.008,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.7051020408163267,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "EmptyList@K": 0.216,
+          "ShortList@K": 0.28,
+          "MeanListLength": 7.304,
+          "Coverage": 0.0806451612903225,
+          "Diversity": 0.4818416688180118,
+          "Алергічних користувачів": 10,
+          "LLM success": 0.0,
+          "Latency, s": 1.0087401000055252
+        },
+        {
+          "Підвибірка": "Усі користувачі",
+          "Користувачів": 200,
+          "Модель": "З LLM-переранжуванням",
+          "Precision@K": 0.001,
+          "Recall@K": 0.01,
+          "NDCG@K": 0.0037152999717128,
+          "HR@K": 0.01,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.7107594936708862,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "EmptyList@K": 0.21,
+          "ShortList@K": 0.265,
+          "MeanListLength": 7.45,
+          "Coverage": 0.1055276381909547,
+          "Diversity": 0.4929208360570557,
+          "Алергічних користувачів": 15,
+          "LLM success": 0.605,
+          "Latency, s": 3.3468957000004598
+        },
+        {
+          "Підвибірка": "Вид товару збігається з видом тварини",
+          "Користувачів": 125,
+          "Модель": "З LLM-переранжуванням",
+          "Precision@K": 0.0008,
+          "Recall@K": 0.008,
+          "NDCG@K": 0.0028496574968641,
+          "HR@K": 0.008,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.7306122448979593,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "EmptyList@K": 0.216,
+          "ShortList@K": 0.28,
+          "MeanListLength": 7.304,
+          "Coverage": 0.0887096774193548,
+          "Diversity": 0.4742998349331518,
+          "Алергічних користувачів": 10,
+          "LLM success": 0.624,
+          "Latency, s": 3.341391499998281
+        }
+      ],
+      "wilcoxon_llm_vs_no_llm": {
+        "changed_users": 2,
+        "better": 1,
+        "worse": 1,
+        "p_approx": 0.6547208460185769,
+        "p_exact": 1.0
+      },
+      "users_with_changed_top10_list": 105,
+      "users_with_changed_top10_set": 69,
+      "llm_processed": {
+        "users": 121,
+        "fallback_users": 79,
+        "ndcg_llm": 0.006140991688781519,
+        "ndcg_no_llm": 0.0068870523415977955,
+        "hits_llm": 2,
+        "hits_no_llm": 2,
+        "wilcoxon": {
+          "changed_users": 2,
+          "better": 1,
+          "worse": 1,
+          "p_approx": 0.6547208460185769,
+          "p_exact": 1.0
+        },
+        "changed_top10_list": 105,
+        "changed_top10_set": 69
+      },
+      "llm_requests": {
+        "answer_latency_median_s": 6.020147799994447,
+        "answer_latency_mean_s": 8.267863278293238,
+        "users_with_quota_error": 60,
+        "first_quota_error_request": 8,
+        "requests": 479,
+        "first_attempts": 295,
+        "retries": 184,
+        "served_from_cache": 13,
+        "errors": 339,
+        "error_types": {
+          "LLMUnavailable": 178,
+          "LLMQuotaExceeded": 161
+        },
+        "answers": 140,
+        "wrapped_in_markdown": 93,
+        "valid_json_after_unwrap": 134,
+        "schema_and_candidate_ids_valid": 121,
+        "validation_errors": {
+          "ValidationError: 1 validation error for RankedResponse\nitems.45.reason\n  Field required [type=missing, input_value={'id': 'B087WNN4NJ', 'sco...для кошенят.'}, input_type=dict]\n    For further information visit https:/": 4,
+          "JSONDecodeError: Invalid \\escape: line 1 column 1395 (char 1394)": 4,
+          "ValidationError: 1 validation error for RankedResponse\nitems.2.reason\n  Field required [type=missing, input_value={'id': 'B06XR74XX6', 'sco...ослих собак.'}, input_type=dict]\n    For further information visit https://": 3,
+          "ValueError: response contains IDs outside candidate set": 2,
+          "ValidationError: 1 validation error for RankedResponse\nitems.17.reason\n  Field required [type=missing, input_value={'id': 'B00AP8TOR2', 'sco...для кошенят.'}, input_type=dict]\n    For further information visit https:/": 2,
+          "JSONDecodeError: Expecting property name enclosed in double quotes: line 140 column 7 (char 3197)": 1,
+          "JSONDecodeError: Expecting property name enclosed in double quotes: line 70 column 7 (char 1495)": 1,
+          "ValidationError: 1 validation error for RankedResponse\nitems.13.reason\n  Field required [type=missing, input_value={'id': 'B0B2RD2NZ2', 'sco...ослих собак.'}, input_type=dict]\n    For further information visit https:/": 1,
+          "ValidationError: 1 validation error for RankedResponse\nitems.9.reason\n  Field required [type=missing, input_value={'id': 'B000R4G6CU', 'sco...ослих кішок.'}, input_type=dict]\n    For further information visit https://": 1
+        },
+        "users_with_requests": 158
+      },
+      "E2_no_llm_200_42_run_s": 207.58215419999033,
+      "E2_llm_200_42_run_s": 19988.4748826
+    }
+  },
+  "v3": {
+    "users": 2000,
+    "groups": {
+      "all": 2000,
+      "species_match": 1288,
+      "history_3_5": 1184,
+      "history_6_plus": 816
+    },
+    "group_share": {
+      "all": 1.0,
+      "species_match": 0.644,
+      "history_3_5": 0.592,
+      "history_6_plus": 0.408
+    },
+    "species_match_reasons": {
+      "species_match": 1288,
+      "pet_species_unknown": 218,
+      "item_species_differs": 309,
+      "item_species_unknown": 185,
+      "outside_subset_total": 712
+    },
+    "models": {
+      "Popularity": {
+        "all": {
+          "Precision@K": 0.001,
+          "Recall@K": 0.01,
+          "NDCG@K": 0.005584880390313655,
+          "HR@K": 0.01,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 0.724,
+          "Unknown@K": 1.0,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 0.0,
+          "Unknown@K_allergic": 1.0,
+          "allergic_users": 552.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.006586169045005488,
+          "Diversity": 0.7184104629629631,
+          "hits": 20
+        },
+        "species_match": {
+          "Precision@K": 0.0012422360248447205,
+          "Recall@K": 0.012422360248447204,
+          "NDCG@K": 0.007112542367948868,
+          "HR@K": 0.012422360248447204,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 0.7228260869565217,
+          "Unknown@K": 1.0,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 0.0,
+          "Unknown@K_allergic": 1.0,
+          "allergic_users": 357.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.008333333333333333,
+          "Diversity": 0.7186703679056163,
+          "hits": 16
+        },
+        "history_3_5": {
+          "Precision@K": 0.001097972972972973,
+          "Recall@K": 0.01097972972972973,
+          "NDCG@K": 0.006084356386298063,
+          "HR@K": 0.01097972972972973,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 0.7128378378378378,
+          "Unknown@K": 1.0,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 0.0,
+          "Unknown@K_allergic": 1.0,
+          "allergic_users": 340.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.008100810081008101,
+          "Diversity": 0.7180769608894609,
+          "hits": 13
+        },
+        "history_6_plus": {
+          "Precision@K": 0.000857843137254902,
+          "Recall@K": 0.00857843137254902,
+          "NDCG@K": 0.004860150513787258,
+          "HR@K": 0.00857843137254902,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 0.7401960784313726,
+          "Unknown@K": 1.0,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 0.0,
+          "Unknown@K_allergic": 1.0,
+          "allergic_users": 212.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.006418485237483954,
+          "Diversity": 0.7188943679323583,
+          "hits": 7
+        },
+        "build_s": 0.44664099998772144,
+        "s_per_user": 0.0002233204999938607
+      },
+      "ItemKNN": {
+        "all": {
+          "Precision@K": 0.00025,
+          "Recall@K": 0.0025,
+          "NDCG@K": 0.001544585245627406,
+          "HR@K": 0.0025,
+          "Safety@K": 0.9836703741152679,
+          "Safety@K_strict": 0.7312942366026289,
+          "Unknown@K": 0.922366868891136,
+          "Safety@K_allergic": 0.9404059040590407,
+          "Safety@K_strict_allergic": 0.019372693726937274,
+          "Unknown@K_allergic": 0.9210332103321034,
+          "allergic_users": 542.0,
+          "EmptyList@K": 0.011,
+          "ShortList@K": 0.0245,
+          "MeanListLength": 9.8185,
+          "Coverage": 0.16739846322722282,
+          "Diversity": 0.7244938577515144,
+          "hits": 5
+        },
+        "species_match": {
+          "Precision@K": 0.00023291925465838512,
+          "Recall@K": 0.002329192546583851,
+          "NDCG@K": 0.0018531465894678118,
+          "HR@K": 0.002329192546583851,
+          "Safety@K": 0.98432757718472,
+          "Safety@K_strict": 0.7314756671899529,
+          "Unknown@K": 0.9247514390371532,
+          "Safety@K_allergic": 0.9427889207258836,
+          "Safety@K_strict_allergic": 0.01977077363896848,
+          "Unknown@K_allergic": 0.923018147086915,
+          "allergic_users": 349.0,
+          "EmptyList@K": 0.010869565217391304,
+          "ShortList@K": 0.020186335403726708,
+          "MeanListLength": 9.83695652173913,
+          "Coverage": 0.13083333333333333,
+          "Diversity": 0.7231192665158246,
+          "hits": 3
+        },
+        "history_3_5": {
+          "Precision@K": 0.0004222972972972973,
+          "Recall@K": 0.004222972972972973,
+          "NDCG@K": 0.0026090966986949426,
+          "HR@K": 0.004222972972972973,
+          "Safety@K": 0.9824440619621344,
+          "Safety@K_strict": 0.7203098106712564,
+          "Unknown@K": 0.9200014343086631,
+          "Safety@K_allergic": 0.9381818181818182,
+          "Safety@K_strict_allergic": 0.015151515151515152,
+          "Unknown@K_allergic": 0.9230303030303031,
+          "allergic_users": 330.0,
+          "EmptyList@K": 0.018581081081081082,
+          "ShortList@K": 0.04054054054054054,
+          "MeanListLength": 9.69847972972973,
+          "Coverage": 0.11341134113411341,
+          "Diversity": 0.7248282427488076,
+          "hits": 5
+        },
+        "history_6_plus": {
+          "Precision@K": 0.0,
+          "Recall@K": 0.0,
+          "NDCG@K": 0.0,
+          "HR@K": 0.0,
+          "Safety@K": 0.9854166666666667,
+          "Safety@K_strict": 0.7469362745098039,
+          "Unknown@K": 0.9257352941176472,
+          "Safety@K_allergic": 0.943867924528302,
+          "Safety@K_strict_allergic": 0.025943396226415096,
+          "Unknown@K_allergic": 0.9179245283018869,
+          "allergic_users": 212.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0012254901960784314,
+          "MeanListLength": 9.992647058823529,
+          "Coverage": 0.0834403080872914,
+          "Diversity": 0.724025175440077,
+          "hits": 0
+        },
+        "build_s": 11.296999900136143,
+        "s_per_user": 0.0056484999500680715
+      },
+      "Content (TF-IDF)": {
+        "all": {
+          "Precision@K": 0.0013,
+          "Recall@K": 0.013,
+          "NDCG@K": 0.007032978588007454,
+          "HR@K": 0.013,
+          "Safety@K": 0.987,
+          "Safety@K_strict": 0.7367999999999999,
+          "Unknown@K": 0.91155,
+          "Safety@K_allergic": 0.9528985507246377,
+          "Safety@K_strict_allergic": 0.0463768115942029,
+          "Unknown@K_allergic": 0.9065217391304348,
+          "allergic_users": 552.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.34851811196487376,
+          "Diversity": 0.4121902292768959,
+          "hits": 26
+        },
+        "species_match": {
+          "Precision@K": 0.0014751552795031055,
+          "Recall@K": 0.014751552795031056,
+          "NDCG@K": 0.008108353273574292,
+          "HR@K": 0.014751552795031056,
+          "Safety@K": 0.9861801242236024,
+          "Safety@K_strict": 0.7330745341614906,
+          "Unknown@K": 0.9197204968944098,
+          "Safety@K_allergic": 0.9501400560224091,
+          "Safety@K_strict_allergic": 0.03697478991596639,
+          "Unknown@K_allergic": 0.9131652661064426,
+          "allergic_users": 357.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.3125,
+          "Diversity": 0.40978280039874243,
+          "hits": 19
+        },
+        "history_3_5": {
+          "Precision@K": 0.0014358108108108107,
+          "Recall@K": 0.014358108108108109,
+          "NDCG@K": 0.007898161889532587,
+          "HR@K": 0.014358108108108109,
+          "Safety@K": 0.9852195945945946,
+          "Safety@K_strict": 0.7241554054054054,
+          "Unknown@K": 0.9131756756756757,
+          "Safety@K_allergic": 0.9485294117647058,
+          "Safety@K_strict_allergic": 0.039411764705882354,
+          "Unknown@K_allergic": 0.9091176470588236,
+          "allergic_users": 340.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.29792979297929795,
+          "Diversity": 0.4087415391582059,
+          "hits": 17
+        },
+        "history_6_plus": {
+          "Precision@K": 0.0011029411764705882,
+          "Recall@K": 0.011029411764705883,
+          "NDCG@K": 0.005777614581872946,
+          "HR@K": 0.011029411764705883,
+          "Safety@K": 0.9895833333333334,
+          "Safety@K_strict": 0.7551470588235295,
+          "Unknown@K": 0.9091911764705883,
+          "Safety@K_allergic": 0.9599056603773585,
+          "Safety@K_strict_allergic": 0.05754716981132075,
+          "Unknown@K_allergic": 0.9023584905660378,
+          "allergic_users": 212.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.17329910141206675,
+          "Diversity": 0.41719421101774046,
+          "hits": 9
+        },
+        "build_s": 173.1541724000126,
+        "s_per_user": 0.0865770862000063
+      },
+      "ALS": {
+        "all": {
+          "Precision@K": 0.0016,
+          "Recall@K": 0.016,
+          "NDCG@K": 0.00814438017877409,
+          "HR@K": 0.016,
+          "Safety@K": 0.9953500000000001,
+          "Safety@K_strict": 0.72525,
+          "Unknown@K": 0.9777,
+          "Safety@K_allergic": 0.9831521739130435,
+          "Safety@K_strict_allergic": 0.004528985507246377,
+          "Unknown@K_allergic": 0.9786231884057972,
+          "allergic_users": 552.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.13995609220636662,
+          "Diversity": 0.6915659920634922,
+          "hits": 32
+        },
+        "species_match": {
+          "Precision@K": 0.0017857142857142859,
+          "Recall@K": 0.017857142857142856,
+          "NDCG@K": 0.00918702296945266,
+          "HR@K": 0.017857142857142856,
+          "Safety@K": 0.9954968944099377,
+          "Safety@K_strict": 0.7243788819875776,
+          "Unknown@K": 0.9783385093167702,
+          "Safety@K_allergic": 0.9837535014005604,
+          "Safety@K_strict_allergic": 0.0056022408963585435,
+          "Unknown@K_allergic": 0.9781512605042018,
+          "allergic_users": 357.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.155,
+          "Diversity": 0.6898451312892306,
+          "hits": 23
+        },
+        "history_3_5": {
+          "Precision@K": 0.0015202702702702704,
+          "Recall@K": 0.015202702702702704,
+          "NDCG@K": 0.007633962267760351,
+          "HR@K": 0.015202702702702704,
+          "Safety@K": 0.9951858108108108,
+          "Safety@K_strict": 0.7141047297297297,
+          "Unknown@K": 0.9776182432432434,
+          "Safety@K_allergic": 0.9832352941176469,
+          "Safety@K_strict_allergic": 0.004411764705882353,
+          "Unknown@K_allergic": 0.9788235294117649,
+          "allergic_users": 340.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.14581458145814583,
+          "Diversity": 0.6913846063325231,
+          "hits": 18
+        },
+        "history_6_plus": {
+          "Precision@K": 0.001715686274509804,
+          "Recall@K": 0.01715686274509804,
+          "NDCG@K": 0.008884986559460692,
+          "HR@K": 0.01715686274509804,
+          "Safety@K": 0.9955882352941174,
+          "Safety@K_strict": 0.741421568627451,
+          "Unknown@K": 0.9778186274509805,
+          "Safety@K_allergic": 0.9830188679245284,
+          "Safety@K_strict_allergic": 0.0047169811320754715,
+          "Unknown@K_allergic": 0.9783018867924529,
+          "allergic_users": 212.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.1245186136071887,
+          "Diversity": 0.6918291792025453,
+          "hits": 14
+        },
+        "build_s": 112.89360240008682,
+        "s_per_user": 0.05644680120004341
+      },
+      "BPR": {
+        "all": {
+          "Precision@K": 0.00030000000000000003,
+          "Recall@K": 0.003,
+          "NDCG@K": 0.0013970351117724863,
+          "HR@K": 0.003,
+          "Safety@K": 0.9883,
+          "Safety@K_strict": 0.7295999999999999,
+          "Unknown@K": 0.9375500000000001,
+          "Safety@K_allergic": 0.957608695652174,
+          "Safety@K_strict_allergic": 0.02028985507246377,
+          "Unknown@K_allergic": 0.9373188405797103,
+          "allergic_users": 552.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.27716794731064764,
+          "Diversity": 0.7765007671957671,
+          "hits": 6
+        },
+        "species_match": {
+          "Precision@K": 0.00038819875776397513,
+          "Recall@K": 0.0038819875776397515,
+          "NDCG@K": 0.0018927508046870727,
+          "HR@K": 0.0038819875776397515,
+          "Safety@K": 0.9880434782608695,
+          "Safety@K_strict": 0.728416149068323,
+          "Unknown@K": 0.9372670807453418,
+          "Safety@K_allergic": 0.9568627450980393,
+          "Safety@K_strict_allergic": 0.020168067226890758,
+          "Unknown@K_allergic": 0.9366946778711486,
+          "allergic_users": 357.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.245,
+          "Diversity": 0.7774770572480201,
+          "hits": 5
+        },
+        "history_3_5": {
+          "Precision@K": 0.00033783783783783786,
+          "Recall@K": 0.0033783783783783786,
+          "NDCG@K": 0.0012144113483420183,
+          "HR@K": 0.0033783783783783786,
+          "Safety@K": 0.9877533783783784,
+          "Safety@K_strict": 0.7178209459459459,
+          "Unknown@K": 0.9378378378378379,
+          "Safety@K_allergic": 0.9573529411764707,
+          "Safety@K_strict_allergic": 0.01735294117647059,
+          "Unknown@K_allergic": 0.9400000000000001,
+          "allergic_users": 340.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.23672367236723674,
+          "Diversity": 0.7760779604008771,
+          "hits": 4
+        },
+        "history_6_plus": {
+          "Precision@K": 0.00024509803921568627,
+          "Recall@K": 0.0024509803921568627,
+          "NDCG@K": 0.0016620186116519879,
+          "HR@K": 0.0024509803921568627,
+          "Safety@K": 0.989093137254902,
+          "Safety@K_strict": 0.7466911764705884,
+          "Unknown@K": 0.9371323529411765,
+          "Safety@K_allergic": 0.9580188679245284,
+          "Safety@K_strict_allergic": 0.025000000000000005,
+          "Unknown@K_allergic": 0.9330188679245285,
+          "allergic_users": 212.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0,
+          "MeanListLength": 10.0,
+          "Coverage": 0.18356867779204109,
+          "Diversity": 0.7771142515648236,
+          "hits": 2
+        },
+        "build_s": 137.11764699988998,
+        "s_per_user": 0.06855882349994499
+      },
+      "Запропонований метод (без LLM-переранжування)": {
+        "all": {
+          "Precision@K": 0.00055,
+          "Recall@K": 0.0055,
+          "NDCG@K": 0.002457366029118157,
+          "HR@K": 0.0055,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.5466,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 552.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0105,
+          "MeanListLength": 9.9715,
+          "Coverage": 0.36663007683863885,
+          "Diversity": 0.5313061595754054,
+          "hits": 11
+        },
+        "species_match": {
+          "Precision@K": 0.0006987577639751554,
+          "Recall@K": 0.006987577639751553,
+          "NDCG@K": 0.003151028626652401,
+          "HR@K": 0.006987577639751553,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.5645186335403727,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 357.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.010093167701863354,
+          "MeanListLength": 9.972049689440993,
+          "Coverage": 0.345,
+          "Diversity": 0.5144312836777593,
+          "hits": 9
+        },
+        "history_3_5": {
+          "Precision@K": 0.0007601351351351352,
+          "Recall@K": 0.007601351351351352,
+          "NDCG@K": 0.003039921605954886,
+          "HR@K": 0.007601351351351352,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.529391891891892,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 340.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.010135135135135136,
+          "MeanListLength": 9.97043918918919,
+          "Coverage": 0.2583258325832583,
+          "Diversity": 0.5077774303618188,
+          "hits": 9
+        },
+        "history_6_plus": {
+          "Precision@K": 0.00024509803921568627,
+          "Recall@K": 0.0024509803921568627,
+          "NDCG@K": 0.0016120893097864325,
+          "HR@K": 0.0024509803921568627,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.5715686274509804,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 212.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.011029411764705883,
+          "MeanListLength": 9.973039215686274,
+          "Coverage": 0.2246469833119384,
+          "Diversity": 0.5654331196079965,
+          "hits": 2
+        },
+        "build_s": 1875.6868601001188,
+        "s_per_user": 0.9378434300500594
+      },
+      "λ = 0 (без часового згасання)": {
+        "all": {
+          "Precision@K": 0.00035,
+          "Recall@K": 0.0035,
+          "NDCG@K": 0.0012082341915980966,
+          "HR@K": 0.0035,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.5067499999999999,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 552.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0105,
+          "MeanListLength": 9.9715,
+          "Coverage": 0.3572996706915478,
+          "Diversity": 0.5590901331103926,
+          "hits": 7
+        },
+        "species_match": {
+          "Precision@K": 0.00046583850931677023,
+          "Recall@K": 0.004658385093167702,
+          "NDCG@K": 0.0015995816739814994,
+          "HR@K": 0.004658385093167702,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.5325310559006212,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 357.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.010093167701863354,
+          "MeanListLength": 9.972049689440993,
+          "Coverage": 0.3475,
+          "Diversity": 0.5488479271551633,
+          "hits": 6
+        },
+        "history_3_5": {
+          "Precision@K": 0.0005912162162162161,
+          "Recall@K": 0.0059121621621621625,
+          "NDCG@K": 0.002040936134456244,
+          "HR@K": 0.0059121621621621625,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.4873310810810811,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 340.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.010135135135135136,
+          "MeanListLength": 9.97043918918919,
+          "Coverage": 0.2583258325832583,
+          "Diversity": 0.5383390432344187,
+          "hits": 7
+        },
+        "history_6_plus": {
+          "Precision@K": 0.0,
+          "Recall@K": 0.0,
+          "NDCG@K": 0.0,
+          "HR@K": 0.0,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.5349264705882353,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 212.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.011029411764705883,
+          "MeanListLength": 9.973039215686274,
+          "Coverage": 0.22593068035943517,
+          "Diversity": 0.5891882998410093,
+          "hits": 0
+        },
+        "build_s": 1884.888952299938,
+        "s_per_user": 0.942444476149969
+      },
+      "γ2 = 0 з фільтром": {
+        "all": {
+          "Precision@K": 0.00055,
+          "Recall@K": 0.0055,
+          "NDCG@K": 0.002311097835647675,
+          "HR@K": 0.0055,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.6703000000000001,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 552.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0105,
+          "MeanListLength": 9.9715,
+          "Coverage": 0.3951701427003293,
+          "Diversity": 0.5222830230756945,
+          "hits": 11
+        },
+        "species_match": {
+          "Precision@K": 0.0006987577639751553,
+          "Recall@K": 0.006987577639751553,
+          "NDCG@K": 0.002923904102629912,
+          "HR@K": 0.006987577639751553,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.6753105590062112,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 357.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.010093167701863354,
+          "MeanListLength": 9.972049689440993,
+          "Coverage": 0.37583333333333335,
+          "Diversity": 0.5088111147168006,
+          "hits": 9
+        },
+        "history_3_5": {
+          "Precision@K": 0.0008445945945945946,
+          "Recall@K": 0.008445945945945946,
+          "NDCG@K": 0.0036223499476030537,
+          "HR@K": 0.008445945945945946,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.6550675675675676,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 340.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.010135135135135136,
+          "MeanListLength": 9.97043918918919,
+          "Coverage": 0.2826282628262826,
+          "Diversity": 0.4926760747507366,
+          "hits": 10
+        },
+        "history_6_plus": {
+          "Precision@K": 0.00012254901960784314,
+          "Recall@K": 0.0012254901960784314,
+          "NDCG@K": 0.00040849673202614375,
+          "HR@K": 0.0012254901960784314,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.6924019607843137,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 212.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.011029411764705883,
+          "MeanListLength": 9.973039215686274,
+          "Coverage": 0.24005134788189988,
+          "Diversity": 0.5652260623278687,
+          "hits": 1
+        },
+        "build_s": 1911.9163607999362,
+        "s_per_user": 0.9559581803999682
+      },
+      "μ = 1 (без MMR)": {
+        "all": {
+          "Precision@K": 0.0005,
+          "Recall@K": 0.005,
+          "NDCG@K": 0.0024137700798810514,
+          "HR@K": 0.005,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.5442,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 552.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.0105,
+          "MeanListLength": 9.9715,
+          "Coverage": 0.36498353457738747,
+          "Diversity": 0.5074550692373653,
+          "hits": 10
+        },
+        "species_match": {
+          "Precision@K": 0.0006211180124223603,
+          "Recall@K": 0.006211180124223602,
+          "NDCG@K": 0.0030833330533028575,
+          "HR@K": 0.006211180124223602,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.5615683229813664,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 357.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.010093167701863354,
+          "MeanListLength": 9.972049689440993,
+          "Coverage": 0.33666666666666667,
+          "Diversity": 0.4912271647692758,
+          "hits": 8
+        },
+        "history_3_5": {
+          "Precision@K": 0.0006756756756756757,
+          "Recall@K": 0.006756756756756757,
+          "NDCG@K": 0.0029511881979972718,
+          "HR@K": 0.006756756756756757,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.5283783783783783,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 340.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.010135135135135136,
+          "MeanListLength": 9.97043918918919,
+          "Coverage": 0.2601260126012601,
+          "Diversity": 0.4825825779282449,
+          "hits": 8
+        },
+        "history_6_plus": {
+          "Precision@K": 0.00024509803921568627,
+          "Recall@K": 0.0024509803921568627,
+          "NDCG@K": 0.001633986928104575,
+          "HR@K": 0.0024509803921568627,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.567156862745098,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "allergic_users": 212.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.011029411764705883,
+          "MeanListLength": 9.973039215686274,
+          "Coverage": 0.21181001283697048,
+          "Diversity": 0.5435310727100549,
+          "hits": 2
+        },
+        "build_s": 42008.33893079955,
+        "s_per_user": 21.004169465399777
+      }
+    },
+    "tests": {
+      "Popularity": {
+        "delta_percent": -55.99966593053307,
+        "changed_users": 31,
+        "better": 11,
+        "worse": 20,
+        "p_approx": 0.08577403128449558,
+        "p_exact": 0.09026811271905899,
+        "species_match": {
+          "changed_users": 25,
+          "better": 9,
+          "worse": 16,
+          "p_approx": 0.08935136606104067,
+          "p_exact": 0.09573346376419067
+        },
+        "history_3_5": {
+          "changed_users": 22,
+          "better": 9,
+          "worse": 13,
+          "p_approx": 0.2617096951025316,
+          "p_exact": 0.27562665939331055
+        },
+        "history_6_plus": {
+          "changed_users": 9,
+          "better": 2,
+          "worse": 7,
+          "p_approx": 0.15295273384413882,
+          "p_exact": 0.203125
+        }
+      },
+      "ItemKNN": {
+        "delta_percent": 59.09552652239547,
+        "changed_users": 13,
+        "better": 10,
+        "worse": 3,
+        "p_approx": 0.3268410954384985,
+        "p_exact": 0.375732421875,
+        "species_match": {
+          "changed_users": 10,
+          "better": 8,
+          "worse": 2,
+          "p_approx": 0.3064875566150794,
+          "p_exact": 0.375
+        },
+        "history_3_5": {
+          "changed_users": 11,
+          "better": 8,
+          "worse": 3,
+          "p_approx": 0.6556854020852556,
+          "p_exact": 0.7001953125
+        },
+        "history_6_plus": {
+          "changed_users": 2,
+          "better": 2,
+          "worse": 0,
+          "p_approx": 0.17971249487899976,
+          "p_exact": 0.5
+        }
+      },
+      "Content (TF-IDF)": {
+        "delta_percent": -65.0593841802899,
+        "changed_users": 31,
+        "better": 8,
+        "worse": 23,
+        "p_approx": 0.002582537212537986,
+        "p_exact": 0.0020003607496619225,
+        "species_match": {
+          "changed_users": 24,
+          "better": 7,
+          "worse": 17,
+          "p_approx": 0.016860247812872677,
+          "p_exact": 0.016406655311584473
+        },
+        "history_3_5": {
+          "changed_users": 20,
+          "better": 6,
+          "worse": 14,
+          "p_approx": 0.021381638388032278,
+          "p_exact": 0.021484375
+        },
+        "history_6_plus": {
+          "changed_users": 11,
+          "better": 2,
+          "worse": 9,
+          "p_approx": 0.05471931313940773,
+          "p_exact": 0.0673828125
+        }
+      },
+      "ALS": {
+        "delta_percent": -69.82746415101604,
+        "changed_users": 41,
+        "better": 9,
+        "worse": 32,
+        "p_approx": 0.0014074315916189173,
+        "p_exact": 0.001076426800864283,
+        "species_match": {
+          "changed_users": 30,
+          "better": 7,
+          "worse": 23,
+          "p_approx": 0.013860972196938388,
+          "p_exact": 0.01283373311161995
+        },
+        "history_3_5": {
+          "changed_users": 26,
+          "better": 8,
+          "worse": 18,
+          "p_approx": 0.022628234984601148,
+          "p_exact": 0.021971672773361206
+        },
+        "history_6_plus": {
+          "changed_users": 15,
+          "better": 1,
+          "worse": 14,
+          "p_approx": 0.00884707036445663,
+          "p_exact": 0.0067138671875
+        }
+      },
+      "BPR": {
+        "delta_percent": 75.89865912535136,
+        "changed_users": 17,
+        "better": 11,
+        "worse": 6,
+        "p_approx": 0.17571217565537234,
+        "p_exact": 0.190093994140625,
+        "species_match": {
+          "changed_users": 14,
+          "better": 9,
+          "worse": 5,
+          "p_approx": 0.23111888182431528,
+          "p_exact": 0.267578125
+        },
+        "history_3_5": {
+          "changed_users": 13,
+          "better": 9,
+          "worse": 4,
+          "p_approx": 0.062327762294585955,
+          "p_exact": 0.068115234375
+        },
+        "history_6_plus": {
+          "changed_users": 4,
+          "better": 2,
+          "worse": 2,
+          "p_approx": 0.8539232992870668,
+          "p_exact": 1.0
+        }
+      }
+    },
+    "ablations": {
+      "λ = 0 (без часового згасання)": {
+        "all": {
+          "NDCG": 0.0012082341915980966,
+          "C_k_percent": 50.832143958965695
+        },
+        "species_match": {
+          "NDCG": 0.0015995816739814994,
+          "C_k_percent": 49.236206220034646
+        },
+        "history_3_5": {
+          "NDCG": 0.002040936134456244,
+          "C_k_percent": 32.86221162880434
+        },
+        "history_6_plus": {
+          "NDCG": 0.0,
+          "C_k_percent": 100.0
+        },
+        "wilcoxon_vs_full": {
+          "changed_users": 9,
+          "better": 8,
+          "worse": 1,
+          "p_approx": 0.04980366802257659,
+          "p_exact": 0.0546875
+        }
+      },
+      "γ2 = 0 з фільтром": {
+        "all": {
+          "NDCG": 0.002311097835647675,
+          "C_k_percent": 5.952234699157592
+        },
+        "species_match": {
+          "NDCG": 0.002923904102629912,
+          "C_k_percent": 7.207948607683143
+        },
+        "history_3_5": {
+          "NDCG": 0.0036223499476030537,
+          "C_k_percent": -19.15932109917742
+        },
+        "history_6_plus": {
+          "NDCG": 0.00040849673202614375,
+          "C_k_percent": 74.66041555227105
+        },
+        "wilcoxon_vs_full": {
+          "changed_users": 8,
+          "better": 1,
+          "worse": 7,
+          "p_approx": 0.16142946236708333,
+          "p_exact": 0.1953125
+        }
+      },
+      "μ = 1 (без MMR)": {
+        "all": {
+          "NDCG": 0.0024137700798810514,
+          "C_k_percent": 1.7740926146338198
+        },
+        "species_match": {
+          "NDCG": 0.0030833330533028575,
+          "C_k_percent": 2.1483642762542035
+        },
+        "history_3_5": {
+          "NDCG": 0.0029511881979972718,
+          "C_k_percent": 2.9189373760097967
+        },
+        "history_6_plus": {
+          "NDCG": 0.001633986928104575,
+          "C_k_percent": -1.3583377909157788
+        },
+        "wilcoxon_vs_full": {
+          "changed_users": 7,
+          "better": 2,
+          "worse": 5,
+          "p_approx": 0.4460595493707439,
+          "p_exact": 0.578125
+        }
+      }
+    },
+    "E2": {
+      "rows": [
+        {
+          "Підвибірка": "Усі користувачі",
+          "Користувачів": 200,
+          "Модель": "Без LLM-переранжування",
+          "Precision@K": 0.001,
+          "Recall@K": 0.01,
+          "NDCG@K": 0.0041666666666666,
+          "HR@K": 0.01,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.5405000000000001,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.005,
+          "MeanListLength": 9.985,
+          "Coverage": 0.1055276381909547,
+          "Diversity": 0.5305031229663583,
+          "Алергічних користувачів": 57,
+          "LLM success": 0.0,
+          "Latency, s": 1.048325800002203
+        },
+        {
+          "Підвибірка": "Вид товару збігається з видом тварини",
+          "Користувачів": 125,
+          "Модель": "Без LLM-переранжування",
+          "Precision@K": 0.0008,
+          "Recall@K": 0.008,
+          "NDCG@K": 0.0026666666666666,
+          "HR@K": 0.008,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.5528,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.008,
+          "MeanListLength": 9.976,
+          "Coverage": 0.0887096774193548,
+          "Diversity": 0.5103873883065099,
+          "Алергічних користувачів": 37,
+          "LLM success": 0.0,
+          "Latency, s": 0.9539850000001024
+        },
+        {
+          "Підвибірка": "Усі користувачі",
+          "Користувачів": 200,
+          "Модель": "З LLM-переранжуванням",
+          "Precision@K": 0.001,
+          "Recall@K": 0.01,
+          "NDCG@K": 0.0037152999717128,
+          "HR@K": 0.01,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.5675,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.005,
+          "MeanListLength": 9.985,
+          "Coverage": 0.1105527638190954,
+          "Diversity": 0.52572061652944,
+          "Алергічних користувачів": 57,
+          "LLM success": 0.985,
+          "Latency, s": 1.310548050008947
+        },
+        {
+          "Підвибірка": "Вид товару збігається з видом тварини",
+          "Користувачів": 125,
+          "Модель": "З LLM-переранжуванням",
+          "Precision@K": 0.0008,
+          "Recall@K": 0.008,
+          "NDCG@K": 0.0028496574968641,
+          "HR@K": 0.008,
+          "Safety@K": 1.0,
+          "Safety@K_strict": 1.0,
+          "Unknown@K": 0.5776,
+          "Safety@K_allergic": 1.0,
+          "Safety@K_strict_allergic": 1.0,
+          "Unknown@K_allergic": 0.0,
+          "EmptyList@K": 0.0,
+          "ShortList@K": 0.008,
+          "MeanListLength": 9.976,
+          "Coverage": 0.0967741935483871,
+          "Diversity": 0.5039838407540604,
+          "Алергічних користувачів": 37,
+          "LLM success": 0.984,
+          "Latency, s": 1.147884999983944
+        }
+      ],
+      "wilcoxon_llm_vs_no_llm": {
+        "changed_users": 2,
+        "better": 1,
+        "worse": 1,
+        "p_approx": 0.6547208460185769,
+        "p_exact": 1.0
+      },
+      "users_with_changed_top10_list": 176,
+      "users_with_changed_top10_set": 113,
+      "llm_processed": {
+        "users": 197,
+        "fallback_users": 3,
+        "ndcg_llm": 0.003771878143870882,
+        "ndcg_no_llm": 0.004230118443316413,
+        "hits_llm": 2,
+        "hits_no_llm": 2,
+        "wilcoxon": {
+          "changed_users": 2,
+          "better": 1,
+          "worse": 1,
+          "p_approx": 0.6547208460185769,
+          "p_exact": 1.0
+        },
+        "changed_top10_list": 176,
+        "changed_top10_set": 113
+      },
+      "llm_requests": {
+        "answer_latency_median_s": 6.551144400000339,
+        "answer_latency_mean_s": 8.411209284535852,
+        "users_with_quota_error": 25,
+        "first_quota_error_request": 33,
+        "requests": 270,
+        "first_attempts": 225,
+        "retries": 45,
+        "served_from_cache": 126,
+        "errors": 47,
+        "error_types": {
+          "LLMQuotaExceeded": 44,
+          "LLMUnavailable": 3
+        },
+        "answers": 223,
+        "wrapped_in_markdown": 145,
+        "valid_json_after_unwrap": 218,
+        "schema_and_candidate_ids_valid": 197,
+        "validation_errors": {
+          "ValueError: response contains IDs outside candidate set": 3,
+          "ValidationError: 1 validation error for RankedResponse\nitems.3.reason\n  Field required [type=missing, input_value={'id': 'B07N1RNSMP', 'sco...для цуценят.'}, input_type=dict]\n    For further information visit https://": 2,
+          "ValidationError: 1 validation error for RankedResponse\nitems.17.reason\n  Field required [type=missing, input_value={'id': 'B07KWG5764', 'sco...ів за віком.'}, input_type=dict]\n    For further information visit https:/": 2,
+          "ValidationError: 1 validation error for RankedResponse\nitems.4.reason\n  Field required [type=missing, input_value={'id': 'B09G3L8PZT', 'sco...ослих собак.'}, input_type=dict]\n    For further information visit https://": 2,
+          "JSONDecodeError: Expecting property name enclosed in double quotes: line 45 column 7 (char 1071)": 2,
+          "ValidationError: 1 validation error for RankedResponse\nitems.8.reason\n  Field required [type=missing, input_value={'id': 'B085MDF2C7', 'sco...лими котами.'}, input_type=dict]\n    For further information visit https://": 2,
+          "JSONDecodeError: Expecting property name enclosed in double quotes: line 140 column 7 (char 3197)": 1,
+          "JSONDecodeError: Expecting property name enclosed in double quotes: line 70 column 7 (char 1495)": 1,
+          "ValidationError: 1 validation error for RankedResponse\nitems.13.reason\n  Field required [type=missing, input_value={'id': 'B0B2RD2NZ2', 'sco...ослих собак.'}, input_type=dict]\n    For further information visit https:/": 1,
+          "ValidationError: 1 validation error for RankedResponse\nitems.45.reason\n  Field required [type=missing, input_value={'id': 'B087WNN4NJ', 'sco...для кошенят.'}, input_type=dict]\n    For further information visit https:/": 1,
+          "ValidationError: 1 validation error for RankedResponse\nitems.17.reason\n  Field required [type=missing, input_value={'id': 'B00AP8TOR2', 'sco...для кошенят.'}, input_type=dict]\n    For further information visit https:/": 1,
+          "ValidationError: 2 validation errors for RankedResponse\nitems.3.reason\n  Field required [type=missing, input_value={'id': 'B07N1RNSMP', 'sco...бам цуценят.'}, input_type=dict]\n    For further information visit https:/": 1,
+          "ValidationError: 1 validation error for RankedResponse\nitems.11.reason\n  Field required [type=missing, input_value={'id': 'B0176N5Z4O', 'sco...ослих собак.'}, input_type=dict]\n    For further information visit https:/": 1,
+          "ValidationError: 1 validation error for RankedResponse\nitems.7.reason\n  Field required [type=missing, input_value={'id': 'B00CB9HU5G', 'sco... у переліку.'}, input_type=dict]\n    For further information visit https://": 1,
+          "ValidationError: 1 validation error for RankedResponse\nitems.9.reason\n  Field required [type=missing, input_value={'id': 'B000R4G6CU', 'sco...ослих кішок.'}, input_type=dict]\n    For further information visit https://": 1,
+          "JSONDecodeError: Invalid \\escape: line 1 column 1395 (char 1394)": 1,
+          "ValidationError: 1 validation error for RankedResponse\nitems.2.reason\n  Field required [type=missing, input_value={'id': 'B06XR74XX6', 'sco...ослих собак.'}, input_type=dict]\n    For further information visit https://": 1,
+          "ValidationError: 1 validation error for RankedResponse\nitems.8.reason\n  Field required [type=missing, input_value={'id': 'B008FNKRIO', 'sco...ослих собак.'}, input_type=dict]\n    For further information visit https://": 1,
+          "ValidationError: 2 validation errors for RankedResponse\nitems.5.reason\n  Field required [type=missing, input_value={'id': 'B0058B7KJU', 'sco...для цуценят.'}, input_type=dict]\n    For further information visit https:/": 1
+        },
+        "users_with_requests": 200
+      },
+      "E2_no_llm_200_42_run_s": 207.23349440004677,
+      "E2_llm_200_42_run_s": 1126.2470762000885
+    }
+  },
+  "lists": {
+    "v2": {
+      "all": {
+        "users": 2000,
+        "empty": 370,
+        "short_1_9": 161,
+        "full_10": 1469,
+        "mean_length": 7.5315
+      },
+      "allergic": {
+        "users": 552,
+        "empty": 370,
+        "short_1_9": 161,
+        "full_10": 21,
+        "mean_length": 1.056159420289855
+      },
+      "not_allergic": {
+        "users": 1448,
+        "empty": 0,
+        "short_1_9": 0,
+        "full_10": 1448,
+        "mean_length": 10.0
+      }
+    },
+    "v3": {
+      "all": {
+        "users": 2000,
+        "empty": 0,
+        "short_1_9": 21,
+        "full_10": 1979,
+        "mean_length": 9.9715
+      },
+      "allergic": {
+        "users": 552,
+        "empty": 0,
+        "short_1_9": 21,
+        "full_10": 531,
+        "mean_length": 9.896739130434783
+      },
+      "not_allergic": {
+        "users": 1448,
+        "empty": 0,
+        "short_1_9": 0,
+        "full_10": 1448,
+        "mean_length": 10.0
+      }
+    }
+  },
+  "safe_pool_v3": {
+    "allergic_users": 552,
+    "min": 7,
+    "median": 152.0,
+    "max": 1716,
+    "mean": 269.96920289855075,
+    "below_10": 21,
+    "zero": 0,
+    "below_50": 93,
+    "quantiles": {
+      "0.1": 21.1,
+      "0.25": 50.0,
+      "0.75": 336.75,
+      "0.9": 770.0
+    }
+  },
+  "e2_causes": {
+    "users": 200,
+    "causes": {
+      "llm_used": 197,
+      "invalid_response": 3
+    },
+    "users_waited": 25,
+    "wait_s_total": 1500.0,
+    "tries_max": 2,
+    "users_retried": 25
+  },
+  "run": {
+    "tasks": {
+      "e1_gamma2_0": {
+        "done": true,
+        "users": 2000,
+        "commit": "08281302249a5801a77b66d02c84857eb281d00a",
+        "compute_s": 1911.9163607999362,
+        "wait_s": 0.0,
+        "wall_s": 1939.320702,
+        "setup_s": [
+          25.676468100005877
+        ],
+        "resumes": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T02:08:04+02:00",
+            "pid": 3008,
+            "resumed": false,
+            "from_part": 0,
+            "from_user": 0,
+            "setup_s": 25.676468100005877
+          }
+        ],
+        "first_started_at": "2026-12-11T02:08:04+02:00",
+        "finished_at": "2026-12-11T02:40:23+02:00"
+      },
+      "e1_lambda0": {
+        "done": true,
+        "users": 2000,
+        "commit": "08281302249a5801a77b66d02c84857eb281d00a",
+        "compute_s": 1884.888952299938,
+        "wait_s": 0.0,
+        "wall_s": 1911.181822,
+        "setup_s": [
+          24.66821630000777
+        ],
+        "resumes": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T01:36:03+02:00",
+            "pid": 12420,
+            "resumed": false,
+            "from_part": 0,
+            "from_user": 0,
+            "setup_s": 24.66821630000777
+          }
+        ],
+        "first_started_at": "2026-12-11T01:36:03+02:00",
+        "finished_at": "2026-12-11T02:07:54+02:00"
+      },
+      "e1_main": {
+        "done": true,
+        "users": 2000,
+        "commit": "08281302249a5801a77b66d02c84857eb281d00a",
+        "compute_s": 1875.6868601001188,
+        "wait_s": 0.0,
+        "wall_s": 1903.352041,
+        "setup_s": [
+          25.8027921999892
+        ],
+        "resumes": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T01:02:58+02:00",
+            "pid": 14532,
+            "resumed": false,
+            "from_part": 0,
+            "from_user": 0,
+            "setup_s": 25.8027921999892
+          }
+        ],
+        "first_started_at": "2026-12-11T01:02:58+02:00",
+        "finished_at": "2026-12-11T01:34:41+02:00"
+      },
+      "e1_mu1": {
+        "done": true,
+        "users": 2000,
+        "commit": "08281302249a5801a77b66d02c84857eb281d00a",
+        "compute_s": 42008.33893079955,
+        "wait_s": 0.0,
+        "wall_s": 42036.486586,
+        "setup_s": [
+          26.085826499998802
+        ],
+        "resumes": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T02:40:34+02:00",
+            "pid": 6916,
+            "resumed": false,
+            "from_part": 0,
+            "from_user": 0,
+            "setup_s": 26.085826499998802
+          }
+        ],
+        "first_started_at": "2026-12-11T02:40:34+02:00",
+        "finished_at": "2026-12-11T14:21:10+02:00"
+      },
+      "e2_llm": {
+        "done": true,
+        "users": 200,
+        "commit": "08281302249a5801a77b66d02c84857eb281d00a",
+        "compute_s": 1126.2470762000885,
+        "wait_s": 1500.0,
+        "wall_s": 2860.801215,
+        "setup_s": [
+          23.363031299988506
+        ],
+        "resumes": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T16:40:45+02:00",
+            "pid": 17352,
+            "resumed": false,
+            "from_part": 0,
+            "from_user": 0,
+            "setup_s": 23.363031299988506
+          }
+        ],
+        "first_started_at": "2026-12-11T16:40:45+02:00",
+        "finished_at": "2026-12-11T17:28:25+02:00"
+      },
+      "e2_no_llm": {
+        "done": true,
+        "users": 200,
+        "commit": "08281302249a5801a77b66d02c84857eb281d00a",
+        "compute_s": 207.23349440004677,
+        "wait_s": 0.0,
+        "wall_s": 2860.753534,
+        "setup_s": [
+          23.359828399989055
+        ],
+        "resumes": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T16:40:45+02:00",
+            "pid": 17352,
+            "resumed": false,
+            "from_part": 0,
+            "from_user": 0,
+            "setup_s": 23.359828399989055
+          }
+        ],
+        "first_started_at": "2026-12-11T16:40:45+02:00",
+        "finished_at": "2026-12-11T17:28:25+02:00"
+      },
+      "sens_g30_70": {
+        "done": true,
+        "users": 2000,
+        "commit": "08281302249a5801a77b66d02c84857eb281d00a",
+        "compute_s": 1306.611650299019,
+        "wait_s": 0.0,
+        "wall_s": 1328.973007,
+        "setup_s": [
+          21.069308300007833
+        ],
+        "resumes": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T16:17:50+02:00",
+            "pid": 12800,
+            "resumed": false,
+            "from_part": 0,
+            "from_user": 0,
+            "setup_s": 21.069308300007833
+          }
+        ],
+        "first_started_at": "2026-12-11T16:17:50+02:00",
+        "finished_at": "2026-12-11T16:39:58+02:00"
+      },
+      "sens_g50_50": {
+        "done": true,
+        "users": 2000,
+        "commit": "08281302249a5801a77b66d02c84857eb281d00a",
+        "compute_s": 1252.9044985005166,
+        "wait_s": 0.0,
+        "wall_s": 1275.058991,
+        "setup_s": [
+          21.372657200001413
+        ],
+        "resumes": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T15:56:27+02:00",
+            "pid": 10884,
+            "resumed": false,
+            "from_part": 0,
+            "from_user": 0,
+            "setup_s": 21.372657200001413
+          }
+        ],
+        "first_started_at": "2026-12-11T15:56:27+02:00",
+        "finished_at": "2026-12-11T16:17:42+02:00"
+      },
+      "sens_g70_30": {
+        "done": true,
+        "users": 2000,
+        "commit": "08281302249a5801a77b66d02c84857eb281d00a",
+        "compute_s": 1319.5196955998836,
+        "wait_s": 0.0,
+        "wall_s": 1342.782615,
+        "setup_s": [
+          22.422404600016307
+        ],
+        "resumes": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T15:33:56+02:00",
+            "pid": 2696,
+            "resumed": false,
+            "from_part": 0,
+            "from_user": 0,
+            "setup_s": 22.422404600016307
+          }
+        ],
+        "first_started_at": "2026-12-11T15:33:56+02:00",
+        "finished_at": "2026-12-11T15:56:18+02:00"
+      },
+      "sens_t180": {
+        "done": true,
+        "users": 2000,
+        "commit": "08281302249a5801a77b66d02c84857eb281d00a",
+        "compute_s": 1338.9564497006359,
+        "wait_s": 0.0,
+        "wall_s": 1365.136178,
+        "setup_s": [
+          24.425219099997776
+        ],
+        "resumes": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T15:11:00+02:00",
+            "pid": 2820,
+            "resumed": false,
+            "from_part": 0,
+            "from_user": 0,
+            "setup_s": 24.425219099997776
+          }
+        ],
+        "first_started_at": "2026-12-11T15:11:00+02:00",
+        "finished_at": "2026-12-11T15:33:45+02:00"
+      },
+      "sens_t30": {
+        "done": true,
+        "users": 2000,
+        "commit": "08281302249a5801a77b66d02c84857eb281d00a",
+        "compute_s": 1349.4098246014619,
+        "wait_s": 0.0,
+        "wall_s": 1391.898916,
+        "setup_s": [
+          40.65039950000937
+        ],
+        "resumes": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T14:23:01+02:00",
+            "pid": 14968,
+            "resumed": false,
+            "from_part": 0,
+            "from_user": 0,
+            "setup_s": 40.65039950000937
+          }
+        ],
+        "first_started_at": "2026-12-11T14:23:01+02:00",
+        "finished_at": "2026-12-11T14:46:12+02:00"
+      },
+      "sens_t90_default": {
+        "done": true,
+        "users": 2000,
+        "commit": "08281302249a5801a77b66d02c84857eb281d00a",
+        "compute_s": 1439.2176692000066,
+        "wait_s": 0.0,
+        "wall_s": 1464.303086,
+        "setup_s": [
+          24.073626700002933
+        ],
+        "resumes": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T14:46:23+02:00",
+            "pid": 12008,
+            "resumed": false,
+            "from_part": 0,
+            "from_user": 0,
+            "setup_s": 24.073626700002933
+          }
+        ],
+        "first_started_at": "2026-12-11T14:46:23+02:00",
+        "finished_at": "2026-12-11T15:10:47+02:00"
+      }
+    },
+    "jobs": {
+      "e1_main": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T01:02:54+02:00",
+            "attempt": 1,
+            "resume_point": "e1_main: no checkpoint yet",
+            "pid": 16560,
+            "ended_at": "2026-12-11T01:34:46+02:00",
+            "rc": 0,
+            "wall_s": 1912.1,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 1912.1
+      },
+      "e1_tables_main": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T01:34:46+02:00",
+            "attempt": 1,
+            "resume_point": "no checkpoints (short job, rerun from the start)",
+            "pid": 16084,
+            "ended_at": "2026-12-11T01:35:59+02:00",
+            "rc": 0,
+            "wall_s": 73.1,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 73.1
+      },
+      "e1_lambda0": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T01:35:59+02:00",
+            "attempt": 1,
+            "resume_point": "e1_lambda0: no checkpoint yet",
+            "pid": 3260,
+            "ended_at": "2026-12-11T02:07:59+02:00",
+            "rc": 0,
+            "wall_s": 1919.9,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 1919.9
+      },
+      "e1_gamma2_0": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T02:07:59+02:00",
+            "attempt": 1,
+            "resume_point": "e1_gamma2_0: no checkpoint yet",
+            "pid": 12392,
+            "ended_at": "2026-12-11T02:40:28+02:00",
+            "rc": 0,
+            "wall_s": 1949.2,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 1949.2
+      },
+      "e1_mu1": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T02:40:29+02:00",
+            "attempt": 1,
+            "resume_point": "e1_mu1: no checkpoint yet",
+            "pid": 636,
+            "ended_at": "2026-12-11T14:21:21+02:00",
+            "rc": 0,
+            "wall_s": 42051.7,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 42051.7
+      },
+      "e1_tables": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T14:21:21+02:00",
+            "attempt": 1,
+            "resume_point": "no checkpoints (short job, rerun from the start)",
+            "pid": 16108,
+            "ended_at": "2026-12-11T14:22:57+02:00",
+            "rc": 0,
+            "wall_s": 96.2,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 96.2
+      },
+      "sens_t30": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T14:22:58+02:00",
+            "attempt": 1,
+            "resume_point": "sens_t30: no checkpoint yet",
+            "pid": 13708,
+            "ended_at": "2026-12-11T14:46:18+02:00",
+            "rc": 0,
+            "wall_s": 1400.2,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 1400.2
+      },
+      "sens_t90_default": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T14:46:18+02:00",
+            "attempt": 1,
+            "resume_point": "sens_t90_default: no checkpoint yet",
+            "pid": 13956,
+            "ended_at": "2026-12-11T15:10:55+02:00",
+            "rc": 0,
+            "wall_s": 1476.4,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 1476.4
+      },
+      "sens_t180": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T15:10:56+02:00",
+            "attempt": 1,
+            "resume_point": "sens_t180: no checkpoint yet",
+            "pid": 16952,
+            "ended_at": "2026-12-11T15:33:50+02:00",
+            "rc": 0,
+            "wall_s": 1374.6,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 1374.6
+      },
+      "sens_g70_30": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T15:33:51+02:00",
+            "attempt": 1,
+            "resume_point": "sens_g70_30: no checkpoint yet",
+            "pid": 2316,
+            "ended_at": "2026-12-11T15:56:22+02:00",
+            "rc": 0,
+            "wall_s": 1350.7,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 1350.7
+      },
+      "sens_g50_50": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T15:56:23+02:00",
+            "attempt": 1,
+            "resume_point": "sens_g50_50: no checkpoint yet",
+            "pid": 3672,
+            "ended_at": "2026-12-11T16:17:45+02:00",
+            "rc": 0,
+            "wall_s": 1282.6,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 1282.6
+      },
+      "sens_g30_70": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T16:17:46+02:00",
+            "attempt": 1,
+            "resume_point": "sens_g30_70: no checkpoint yet",
+            "pid": 11684,
+            "ended_at": "2026-12-11T16:40:05+02:00",
+            "rc": 0,
+            "wall_s": 1339.0,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 1339.0
+      },
+      "sens_summarize": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T16:40:06+02:00",
+            "attempt": 1,
+            "resume_point": "no checkpoints (short job, rerun from the start)",
+            "pid": 5376,
+            "ended_at": "2026-12-11T16:40:41+02:00",
+            "rc": 0,
+            "wall_s": 34.8,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 34.8
+      },
+      "e2": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T16:40:41+02:00",
+            "attempt": 1,
+            "resume_point": "e2_no_llm: no checkpoint yet; e2_llm: no checkpoint yet",
+            "pid": 2700,
+            "ended_at": "2026-12-11T17:28:30+02:00",
+            "rc": 0,
+            "wall_s": 2868.5,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 2868.5
+      },
+      "safety_manual_draft": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T17:28:31+02:00",
+            "attempt": 1,
+            "resume_point": "no checkpoints (short job, rerun from the start)",
+            "pid": 4384,
+            "ended_at": "2026-12-11T17:28:35+02:00",
+            "rc": 0,
+            "wall_s": 4.2,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 4.2
+      },
+      "expert_form": {
+        "status": "done",
+        "attempts": 1,
+        "interruptions": 0,
+        "runs": [
+          {
+            "started_at": "2026-12-11T17:28:36+02:00",
+            "attempt": 1,
+            "resume_point": "no checkpoints (short job, rerun from the start)",
+            "pid": 2696,
+            "ended_at": "2026-12-11T17:28:37+02:00",
+            "rc": 0,
+            "wall_s": 1.6,
+            "verify": "ok"
+          }
+        ],
+        "wall_s": 1.6
+      }
+    },
+    "failures": [],
+    "queue_log": [
+      "2026-12-11 01:02:54 QUEUE START plan=main pid=8876 done 0/16",
+      "2026-12-11 17:28:38 QUEUE END e1_main=done, e1_tables_main=done, e1_lambda0=done, e1_gamma2_0=done, e1_mu1=done, e1_tables=done, sens_t30=done, sens_t90_default=done, sens_t180=done, sens_g70_30=done, sens_g50_50=done, sens_g30_70=done, sens_summarize=done, e2=done, safety_manual_draft=done, expert_form=done"
+    ],
+    "queue_created_at": "2026-12-11T01:02:53+02:00",
+    "queue_finished_at": "2026-12-11T17:28:38+02:00",
+    "starts": [
+      {
+        "at": "2026-12-11T01:02:54+02:00",
+        "pid": 8876,
+        "commit": "08281302249a5801a77b66d02c84857eb281d00a",
+        "code_hash": "aa5fed0ec150be2aa8018b253a9a57b76a952aea4ff00fb603f20bea6e28fa15",
+        "interrupted": []
+      }
+    ]
+  }
+}

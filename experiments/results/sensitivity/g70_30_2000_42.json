@@ -1,12 +1,20 @@
 {
-  "name": "g70_30",
-  "t_half_days": 90.0,
-  "gamma1": 0.7,
-  "gamma2": 0.3,
-  "gamma1_effective": 0.7,
-  "gamma2_effective": 0.3,
-  "users": 2000,
-  "seed": 42,
-  "setup_s": 24.943444200005615,
-  "recommend_s": 1719.3980985999951
+ "name": "g70_30",
+ "t_half_days": 90.0,
+ "gamma1": 0.7,
+ "gamma2": 0.3,
+ "gamma1_effective": 0.7,
+ "gamma2_effective": 0.3,
+ "users": 2000,
+ "seed": 42,
+ "setup_s": 22.422404600016307,
+ "recommend_s": 1319.5196955998836,
+ "wait_s": 0.0,
+ "wall_s": 1342.72752,
+ "first_started_at": "2026-12-11T15:33:56+02:00",
+ "resumes": 0,
+ "runs": 1,
+ "setup_s_runs": [
+  22.422404600016307
+ ]
 }

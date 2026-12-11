@@ -1,0 +1,166 @@
+{
+ "started_at": "2026-12-11T00:52:57",
+ "reference_s": 124,
+ "resumed": {
+  "kills": [
+   {
+    "at": "2026-12-11T00:55:53",
+    "task": "e1_main",
+    "killed_pid": 16016,
+    "state": "part 0 written (25/40 users)"
+   },
+   {
+    "at": "2026-12-11T00:57:48",
+    "task": "e2_llm",
+    "killed_pid": 14436,
+    "state": "5/10 LLM users journaled"
+   }
+  ],
+  "comparison": {
+   "recs/Запропонований_метод__без_LLM_переранжування__2000_42.parquet": {
+    "values_identical": true,
+    "bytes_identical": true,
+    "rows": 400
+   },
+   "recs/E2_no_llm_200_42.parquet": {
+    "values_identical": true,
+    "bytes_identical": true,
+    "rows": 100
+   },
+   "recs/E2_llm_200_42.parquet": {
+    "values_identical": true,
+    "bytes_identical": true,
+    "rows": 100
+   }
+  },
+  "checkpoints": {
+   "e1_main": {
+    "runs": 2,
+    "resumes": 1,
+    "events": [
+     "resumed from part 1 (user 26 of 40)"
+    ],
+    "from_user": [
+     0,
+     25
+    ]
+   },
+   "e2_no_llm": {
+    "runs": 2,
+    "resumes": 0,
+    "events": [],
+    "from_user": [
+     0,
+     10
+    ]
+   },
+   "e2_llm": {
+    "runs": 2,
+    "resumes": 1,
+    "events": [
+     "resumed from part 0 (user 6 of 10)"
+    ],
+    "from_user": [
+     0,
+     5
+    ]
+   }
+  },
+  "queue": {
+   "e1_main": {
+    "status": "done",
+    "attempts": 1,
+    "interruptions": 1
+   },
+   "e2": {
+    "status": "done",
+    "attempts": 1,
+    "interruptions": 1
+   }
+  }
+ },
+ "truncated": {
+  "kills": [
+   {
+    "at": "2026-12-11T00:59:40",
+    "task": "e1_main",
+    "killed_pid": 5380,
+    "state": "part 0 written (25/40 users)",
+    "damage": "part_0000.parquet cut from 11748 to 5874 bytes"
+   },
+   {
+    "at": "2026-12-11T01:01:52",
+    "task": "e2_llm",
+    "killed_pid": 14996,
+    "state": "5/10 LLM users journaled",
+    "damage": "last journal line torn (30685 -> 26452 characters)"
+   }
+  ],
+  "comparison": {
+   "recs/Запропонований_метод__без_LLM_переранжування__2000_42.parquet": {
+    "values_identical": true,
+    "bytes_identical": true,
+    "rows": 400
+   },
+   "recs/E2_no_llm_200_42.parquet": {
+    "values_identical": true,
+    "bytes_identical": true,
+    "rows": 100
+   },
+   "recs/E2_llm_200_42.parquet": {
+    "values_identical": true,
+    "bytes_identical": true,
+    "rows": 100
+   }
+  },
+  "checkpoints": {
+   "e1_main": {
+    "runs": 2,
+    "resumes": 1,
+    "events": [
+     "part 0 is damaged (ArrowInvalid: Could not open Parquet input source 'C:/Users/vikto/source/repos/petrec/experiments/results_v3_verify/truncated/checkpoi); it and every later part are recomputed",
+     "resumed from part 0 (user 1 of 40)"
+    ],
+    "from_user": [
+     0,
+     0
+    ]
+   },
+   "e2_no_llm": {
+    "runs": 2,
+    "resumes": 0,
+    "events": [],
+    "from_user": [
+     0,
+     10
+    ]
+   },
+   "e2_llm": {
+    "runs": 2,
+    "resumes": 1,
+    "events": [
+     "journal: kept 4 users, dropped a damaged or unexpected line",
+     "resumed from part 0 (user 5 of 10)"
+    ],
+    "from_user": [
+     0,
+     4
+    ]
+   }
+  },
+  "queue": {
+   "e1_main": {
+    "status": "done",
+    "attempts": 1,
+    "interruptions": 1
+   },
+   "e2": {
+    "status": "done",
+    "attempts": 1,
+    "interruptions": 1
+   }
+  }
+ },
+ "all_identical": true,
+ "finished_at": "2026-12-11T01:02:38"
+}

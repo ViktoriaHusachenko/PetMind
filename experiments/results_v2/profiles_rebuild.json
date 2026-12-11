@@ -1,0 +1,40 @@
+{
+  "users": 10000,
+  "species_changed": 820,
+  "species_transitions": {
+    "cats->dogs": 72,
+    "cats->unknown": 151,
+    "dogs->cats": 133,
+    "dogs->unknown": 285,
+    "unknown->cats": 84,
+    "unknown->dogs": 95
+  },
+  "age_group_changed": 1140,
+  "allergen_set_changed": 2797,
+  "allergic_users_v1": 2999,
+  "allergic_users_v2": 2999,
+  "species_or_allergens_changed": 3382,
+  "any_field_changed": 4116,
+  "species_v1": {
+    "dogs": 6892,
+    "cats": 2376,
+    "unknown": 732
+  },
+  "species_v2": {
+    "dogs": 6641,
+    "cats": 2370,
+    "unknown": 989
+  },
+  "age_group_v1": {
+    "adult": 4954,
+    "puppy": 3007,
+    "kitten": 1844,
+    "senior": 195
+  },
+  "age_group_v2": {
+    "adult": 5986,
+    "puppy": 2431,
+    "kitten": 1418,
+    "senior": 165
+  }
+}

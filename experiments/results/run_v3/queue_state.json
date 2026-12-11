@@ -1,0 +1,273 @@
+{
+ "plan": "main",
+ "created_at": "2026-12-11T01:02:53+02:00",
+ "jobs": {
+  "e1_main": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T01:02:54+02:00",
+     "attempt": 1,
+     "resume_point": "e1_main: no checkpoint yet",
+     "pid": 16560,
+     "ended_at": "2026-12-11T01:34:46+02:00",
+     "rc": 0,
+     "wall_s": 1912.1,
+     "verify": "ok"
+    }
+   ]
+  },
+  "e1_tables_main": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T01:34:46+02:00",
+     "attempt": 1,
+     "resume_point": "no checkpoints (short job, rerun from the start)",
+     "pid": 16084,
+     "ended_at": "2026-12-11T01:35:59+02:00",
+     "rc": 0,
+     "wall_s": 73.1,
+     "verify": "ok"
+    }
+   ]
+  },
+  "e1_lambda0": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T01:35:59+02:00",
+     "attempt": 1,
+     "resume_point": "e1_lambda0: no checkpoint yet",
+     "pid": 3260,
+     "ended_at": "2026-12-11T02:07:59+02:00",
+     "rc": 0,
+     "wall_s": 1919.9,
+     "verify": "ok"
+    }
+   ]
+  },
+  "e1_gamma2_0": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T02:07:59+02:00",
+     "attempt": 1,
+     "resume_point": "e1_gamma2_0: no checkpoint yet",
+     "pid": 12392,
+     "ended_at": "2026-12-11T02:40:28+02:00",
+     "rc": 0,
+     "wall_s": 1949.2,
+     "verify": "ok"
+    }
+   ]
+  },
+  "e1_mu1": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T02:40:29+02:00",
+     "attempt": 1,
+     "resume_point": "e1_mu1: no checkpoint yet",
+     "pid": 636,
+     "ended_at": "2026-12-11T14:21:21+02:00",
+     "rc": 0,
+     "wall_s": 42051.7,
+     "verify": "ok"
+    }
+   ]
+  },
+  "e1_tables": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T14:21:21+02:00",
+     "attempt": 1,
+     "resume_point": "no checkpoints (short job, rerun from the start)",
+     "pid": 16108,
+     "ended_at": "2026-12-11T14:22:57+02:00",
+     "rc": 0,
+     "wall_s": 96.2,
+     "verify": "ok"
+    }
+   ]
+  },
+  "sens_t30": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T14:22:58+02:00",
+     "attempt": 1,
+     "resume_point": "sens_t30: no checkpoint yet",
+     "pid": 13708,
+     "ended_at": "2026-12-11T14:46:18+02:00",
+     "rc": 0,
+     "wall_s": 1400.2,
+     "verify": "ok"
+    }
+   ]
+  },
+  "sens_t90_default": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T14:46:18+02:00",
+     "attempt": 1,
+     "resume_point": "sens_t90_default: no checkpoint yet",
+     "pid": 13956,
+     "ended_at": "2026-12-11T15:10:55+02:00",
+     "rc": 0,
+     "wall_s": 1476.4,
+     "verify": "ok"
+    }
+   ]
+  },
+  "sens_t180": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T15:10:56+02:00",
+     "attempt": 1,
+     "resume_point": "sens_t180: no checkpoint yet",
+     "pid": 16952,
+     "ended_at": "2026-12-11T15:33:50+02:00",
+     "rc": 0,
+     "wall_s": 1374.6,
+     "verify": "ok"
+    }
+   ]
+  },
+  "sens_g70_30": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T15:33:51+02:00",
+     "attempt": 1,
+     "resume_point": "sens_g70_30: no checkpoint yet",
+     "pid": 2316,
+     "ended_at": "2026-12-11T15:56:22+02:00",
+     "rc": 0,
+     "wall_s": 1350.7,
+     "verify": "ok"
+    }
+   ]
+  },
+  "sens_g50_50": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T15:56:23+02:00",
+     "attempt": 1,
+     "resume_point": "sens_g50_50: no checkpoint yet",
+     "pid": 3672,
+     "ended_at": "2026-12-11T16:17:45+02:00",
+     "rc": 0,
+     "wall_s": 1282.6,
+     "verify": "ok"
+    }
+   ]
+  },
+  "sens_g30_70": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T16:17:46+02:00",
+     "attempt": 1,
+     "resume_point": "sens_g30_70: no checkpoint yet",
+     "pid": 11684,
+     "ended_at": "2026-12-11T16:40:05+02:00",
+     "rc": 0,
+     "wall_s": 1339.0,
+     "verify": "ok"
+    }
+   ]
+  },
+  "sens_summarize": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T16:40:06+02:00",
+     "attempt": 1,
+     "resume_point": "no checkpoints (short job, rerun from the start)",
+     "pid": 5376,
+     "ended_at": "2026-12-11T16:40:41+02:00",
+     "rc": 0,
+     "wall_s": 34.8,
+     "verify": "ok"
+    }
+   ]
+  },
+  "e2": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T16:40:41+02:00",
+     "attempt": 1,
+     "resume_point": "e2_no_llm: no checkpoint yet; e2_llm: no checkpoint yet",
+     "pid": 2700,
+     "ended_at": "2026-12-11T17:28:30+02:00",
+     "rc": 0,
+     "wall_s": 2868.5,
+     "verify": "ok"
+    }
+   ]
+  },
+  "safety_manual_draft": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T17:28:31+02:00",
+     "attempt": 1,
+     "resume_point": "no checkpoints (short job, rerun from the start)",
+     "pid": 4384,
+     "ended_at": "2026-12-11T17:28:35+02:00",
+     "rc": 0,
+     "wall_s": 4.2,
+     "verify": "ok"
+    }
+   ]
+  },
+  "expert_form": {
+   "status": "done",
+   "attempts": 1,
+   "runs": [
+    {
+     "started_at": "2026-12-11T17:28:36+02:00",
+     "attempt": 1,
+     "resume_point": "no checkpoints (short job, rerun from the start)",
+     "pid": 2696,
+     "ended_at": "2026-12-11T17:28:37+02:00",
+     "rc": 0,
+     "wall_s": 1.6,
+     "verify": "ok"
+    }
+   ]
+  }
+ },
+ "starts": [
+  {
+   "at": "2026-12-11T01:02:54+02:00",
+   "pid": 8876,
+   "commit": "08281302249a5801a77b66d02c84857eb281d00a",
+   "code_hash": "aa5fed0ec150be2aa8018b253a9a57b76a952aea4ff00fb603f20bea6e28fa15",
+   "interrupted": []
+  }
+ ],
+ "v2_outputs_cleared": "2026-12-11T01:02:54+02:00",
+ "finished_at": "2026-12-11T17:28:38+02:00"
+}

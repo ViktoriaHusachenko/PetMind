@@ -1,0 +1,12 @@
+{
+  "name": "t30",
+  "t_half_days": 30.0,
+  "gamma1": 0.4,
+  "gamma2": 0.3,
+  "gamma1_effective": 0.5714285714285715,
+  "gamma2_effective": 0.4285714285714286,
+  "users": 2000,
+  "seed": 42,
+  "setup_s": 30.53467130009085,
+  "recommend_s": 1898.9385937000625
+}
